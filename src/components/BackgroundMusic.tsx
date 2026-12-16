@@ -12,9 +12,9 @@ export function BackgroundMusic({ soundEnabled }: BackgroundMusicProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Inisialisasi audio musik latar bebas lisensi (Purrple Cat - Coffee Jelly, CC BY 4.0)
+    // Inisialisasi audio musik latar edisi Ramadan (the_mountain-ramadan-485571.mp3; bg-music.mp3 tetap disimpan sebagai cadangan)
     // Musik hanya berputar saat pengunjung mengklik tombol BGM secara langsung
-    const audio = new Audio('/bg-music.mp3');
+    const audio = new Audio('/bg-music-ramadan.mp3');
     audio.loop = true;
     audio.volume = 0.22; // Volume lembut & elegan standar ambient lounge
     audioRef.current = audio;

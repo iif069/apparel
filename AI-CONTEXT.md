@@ -26,6 +26,49 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-16 (16:23 WIB) — Pembuatan & Pemasangan Kaos Sablon THR BOSS (Depan, Samping, Belakang)
+* **Perintah Pengguna**:
+  * *"tinggal kaos, buat sablon itu, versi depan, samping, belakang"* (dengan grafis **THR BOSS** yang diunggah)
+* **Perubahan Dilakukan**:
+  * `public/products/kaos-04-front.webp`, `public/products/kaos-04-side.webp`, `public/products/kaos-04-back.webp`: Menghapus grafis lama (`ARCHIVE 24` & `NEVER SETTLE`) dan memasang sablon **THR BOSS** transparan berbayang lipatan kain alami pada kaos hitam standar kalibrasi rak (`708x925` untuk depan/belakang dan `238x925` untuk tampak samping hadap kiri dengan tepi sablon melengkung di belakang lengan, poros tengah `x = 50%` tetap terjaga sesuai `RULES.md` Bagian 10).
+  * `src/data/catalog.json`: Memperbarui entri `kaos-hitam` menjadi `Kaos Hitam THR Boss` (`colorName`: `Hitam · Edisi THR`).
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 4.6s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
+### 2026-12-16 (16:17 WIB) — Ganti Musik Latar ke Lagu Ramadan
+* **Perintah Pengguna**:
+  * *"ganti lagunya"* (dengan file `C:\Users\MIG_2\Downloads\the_mountain-ramadan-485571.mp3`)
+* **Perubahan Dilakukan**:
+  * `public/bg-music-ramadan.mp3` *(baru)*: Menyalin file `the_mountain-ramadan-485571.mp3` (3.441.475 byte) ke folder `public/`; file `public/bg-music.mp3` lama tetap dipertahankan sebagai cadangan.
+  * `src/components/BackgroundMusic.tsx`: Mengubah sumber audio menjadi `/bg-music-ramadan.mp3` dan memperbarui komentar inisialisasi.
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 6.6s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
+### 2026-12-16 (16:09 WIB) — Penyesuaian Copywriting Tema Ramadan, Lebaran & THR (Poin 1)
+* **Perintah Pengguna**:
+  * *"kan sebentar lagi puasa ya, websitenya jadi tema buat lebaran gimana? misal untuk thr jadi teks dan musik juga mungkin perlu di sesauikan lagi"*
+  * *"poin 1 dulu, sesuaikan semua copy writing nya"*
+* **Perubahan Dilakukan**:
+  * `src/app/layout.tsx`: Memperbarui `metadata.title` dan `metadata.description` ke edisi Ramadan & Lebaran (custom kaos keluarga, kaos THR, jersey bukber, kemeja seragam).
+  * `src/config/store.ts`: Memperbarui `tagline` dan template pesan default WhatsApp (`defaultMessage` & `customDesignMessage`) ke kebutuhan edisi Lebaran / THR.
+  * `src/components/CatalogPreloader.tsx`: Menyesuaikan teks status loading & subtitle ke *Edisi Lebaran*.
+  * `src/components/Topbar.tsx`: Memperbarui subtitle header menjadi `MIG Digital Printing · Edisi Lebaran`.
+  * `src/components/HangerRack.tsx`: Memperbarui callout desktop (`Rayakan LEBARAN` dan `Edisi THR` / `Seragam Lebaran`), petunjuk interaksi di bawah rak, subtitle kartu produk di footer, serta `title` CTA WhatsApp (tetap menjaga teks tombol CTA seragam `Desain custom? Chat via WhatsApp`).
+  * `src/data/catalog.json`: Memperbarui `kicker` dan `subtitle` untuk kategori `kaos`, `jersey`, dan `puffer` (kemeja) ke tema Lebaran, THR, bukber, dan panitia Ramadan.
+  * `src/data/categoryDetails.ts` & `src/components/DetailStage.tsx`: Menyesuaikan daftar **"Cocok untuk"** per kategori (menambahkan ikon `Gift` dan `Moon` dari `lucide-react`), badge sampel, deskripsi sampel, alur estimasi jadwal sebelum Lebaran, serta pesan tautan WhatsApp di header/detail.
+  * `src/components/OrderBottomBar.tsx` & `src/app/page.tsx`: Memperbarui `helperText` bar order dan template pesan WhatsApp order custom ke edisi Lebaran & THR, serta `h1.sr-only`.
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
 ### 2026-11-28 (10:00 WIB) — Hapus Shadow Ungu pada CTA
 * **Perintah Pengguna**:
   * *"cta nya gk usah di kasih shadow ungu"*

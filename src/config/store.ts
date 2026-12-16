@@ -1,7 +1,7 @@
 // Konfigurasi Terpusat Toko MIG Digital Printing
 export const STORE_CONFIG = {
   name: 'MIG Digital Printing',
-  tagline: 'Pusat Apparel & Percetakan Digital Rajadesa',
+  tagline: 'Pusat Apparel & Percetakan Digital Rajadesa · Edisi Ramadan & Lebaran',
   location: 'Jl. Raya Rajadesa - Rancah, Seberang MIG Swalayan, Kec. Rajadesa, Kab. Ciamis.',
   phoneDisplay: '+62 895-1040-5562',
   phoneRaw: '6289510405562',
@@ -10,8 +10,8 @@ export const STORE_CONFIG = {
   },
   whatsapp: {
     number: '6289510405562',
-    defaultMessage: 'Halo MIG Digital Printing, saya mau tanya dan pesan apparel dari katalog',
-    customDesignMessage: 'Halo MIG Digital Printing, saya mau konsultasi bikin desain custom apparel/jersey',
+    defaultMessage: 'Halo MIG Digital Printing, saya mau tanya dan pesan apparel edisi Lebaran / THR dari katalog',
+    customDesignMessage: 'Halo MIG Digital Printing, saya mau konsultasi bikin desain custom apparel edisi Lebaran / THR',
   },
 } as const;
 

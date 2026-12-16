@@ -15,7 +15,9 @@ export type DetailIconName =
   | 'layers'
   | 'sparkles'
   | 'shield'
-  | 'palette';
+  | 'palette'
+  | 'gift'
+  | 'moon';
 
 export interface AudienceItem {
   icon: DetailIconName;
@@ -37,18 +39,18 @@ export interface CategoryDetailContent {
 
 export const CATEGORY_DETAILS: Record<CategoryId, CategoryDetailContent> = {
   kaos: {
-    audienceHeading: 'Cocok untuk',
+    audienceHeading: 'Cocok untuk momen Lebaran',
     audiences: [
-      { icon: 'graduation', label: 'Kaos Kelas & Angkatan' },
-      { icon: 'users', label: 'Komunitas & Event' },
-      { icon: 'store', label: 'Seragam Usaha / UMKM' },
+      { icon: 'users', label: 'Kaos Keluarga Lebaran' },
+      { icon: 'gift', label: 'Bingkisan & Kaos THR' },
+      { icon: 'store', label: 'Seragam Usaha & Bukber' },
     ],
     reasonsHeading: 'Keunggulan & bahan',
     reasons: [
       {
         icon: 'wind',
         title: '100% katun halus standar distro',
-        summary: 'Adem, lembut di kulit, dan nyaman dipakai seharian.',
+        summary: 'Adem, lembut di kulit, dan nyaman dipakai silaturahmi seharian.',
       },
       {
         icon: 'sparkles',
@@ -57,24 +59,24 @@ export const CATEGORY_DETAILS: Record<CategoryId, CategoryDetailContent> = {
       },
       {
         icon: 'palette',
-        title: 'Bebas custom desain depan-belakang',
-        summary: 'Cetak gambar, logo, atau tulisan sesuai konsep acara kamu.',
+        title: 'Bebas custom nama keluarga & tema THR',
+        summary: 'Cetak nama keluarga besar, ucapan Lebaran, atau desain THR sesuai selera.',
       },
     ],
   },
   jersey: {
-    audienceHeading: 'Cocok untuk',
+    audienceHeading: 'Cocok untuk momen Ramadan',
     audiences: [
-      { icon: 'trophy', label: 'Tim Olahraga' },
-      { icon: 'gamepad', label: 'Skuad Esport' },
-      { icon: 'bike', label: 'Komunitas & Event' },
+      { icon: 'trophy', label: 'Turnamen Ramadan' },
+      { icon: 'gamepad', label: 'Mabar & Skuad Esport' },
+      { icon: 'bike', label: 'Komunitas Ngabuburit & Bukber' },
     ],
     reasonsHeading: 'Keunggulan & bahan',
     reasons: [
       {
         icon: 'droplets',
         title: 'Kain olahraga berpori & cepat kering',
-        summary: 'Ringan, sejuk, dan nyaman dipakai bergerak aktif.',
+        summary: 'Ringan, sejuk, dan tetap nyaman dipakai olahraga sore jelang berbuka.',
       },
       {
         icon: 'sparkles',
@@ -89,23 +91,23 @@ export const CATEGORY_DETAILS: Record<CategoryId, CategoryDetailContent> = {
     ],
   },
   puffer: {
-    audienceHeading: 'Cocok untuk',
+    audienceHeading: 'Cocok untuk acara & seragam',
     audiences: [
-      { icon: 'building', label: 'Seragam Kantor' },
-      { icon: 'award', label: 'Korsa & PDH Organisasi' },
-      { icon: 'compass', label: 'Tim Lapangan & Komunitas' },
+      { icon: 'building', label: 'THR Karyawan & Kantor' },
+      { icon: 'moon', label: 'Panitia Ramadan & Masjid' },
+      { icon: 'compass', label: 'Seragam Keluarga & Komunitas' },
     ],
     reasonsHeading: 'Keunggulan & bahan',
     reasons: [
       {
         icon: 'layers',
         title: 'Kain drill tebal & tidak mudah kusut',
-        summary: 'Berstruktur rapi, kuat, dan tetap nyaman dipakai kerja.',
+        summary: 'Berstruktur rapi, kuat, dan tetap nyaman dipakai bersilaturahmi.',
       },
       {
         icon: 'shield',
         title: 'Bordir rapi & jahitan kuat',
-        summary: 'Logo instansi, nama dada, dan emblem tegas serta awet dicuci.',
+        summary: 'Logo instansi, nama keluarga, dan emblem tegas serta awet dicuci.',
       },
       {
         icon: 'palette',

@@ -284,10 +284,10 @@ export default function HomePage() {
     const color = custom?.colorName || order.item.colorName;
     const catLabel = activeCategoryData.tabLabel || order.categoryId;
 
-    let text = `Halo MIG Digital Printing, saya mau order custom atau konsultasi desain:\n\n`;
+    let text = `Halo MIG Digital Printing, saya mau order custom / konsultasi desain edisi Lebaran & THR:\n\n`;
     text += `*Kategori:* ${catLabel}\n`;
     text += `*Model Referensi:* ${name} (${color})\n\n`;
-    text += `Boleh dibantu info detail dan konsultasi desainnya? Terima kasih!`;
+    text += `Boleh dibantu info estimasi harga & jadwal pengerjaannya sebelum Lebaran? Terima kasih!`;
 
     trackWhatsAppClick({
       location: 'detail_order_cta',
@@ -345,7 +345,7 @@ export default function HomePage() {
         inert={!isCatalogReady || isDetailOpen || isCustomModalOpen ? true : undefined}
         className="min-h-[100dvh] w-full bg-page flex flex-col relative overflow-x-hidden"
       >
-        <h1 className="sr-only">MIG Apparel — Katalog Gantungan Interaktif</h1>
+        <h1 className="sr-only">MIG Apparel — Katalog Gantungan Interaktif Edisi Ramadan &amp; Lebaran</h1>
 
         {/* 1. Bar Atas (Header Toko & Kategori) */}
         <Topbar

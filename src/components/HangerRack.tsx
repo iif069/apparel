@@ -291,7 +291,7 @@ export function HangerRack({
             })
           }
           className="press relative inline-flex rounded-full p-[2px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] cursor-pointer group"
-          title="Konsultasi Desain Custom via WhatsApp"
+          title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
         >
           <span aria-hidden="true" className="cta-loop-ring pointer-events-none" />
           <span className="relative z-10 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-surface/95 backdrop-blur-md text-[13.5px] font-bold text-ink group-hover:text-brand transition-colors">
@@ -314,13 +314,13 @@ export function HangerRack({
 
       {/* 3. Callout Kiri & Kanan (Hanya di Layar Lebar xl+ agar Tidak Menutupi Baju Pinggir) */}
       <aside className="hidden xl:flex flex-col absolute xl:left-8 2xl:left-12 top-1/2 -translate-y-1/2 z-0 pointer-events-none text-left">
-        <span className="font-serif italic text-3xl 2xl:text-4xl text-ink leading-tight">Tampil</span>
-        <span className="font-sans font-black text-2xl 2xl:text-3xl text-ink tracking-tight">MENAWAN</span>
+        <span className="font-serif italic text-3xl 2xl:text-4xl text-ink leading-tight">Rayakan</span>
+        <span className="font-sans font-black text-2xl 2xl:text-3xl text-ink tracking-tight">LEBARAN</span>
       </aside>
 
       <aside className="hidden xl:flex flex-col absolute xl:right-8 2xl:right-12 top-1/2 -translate-y-1/2 z-0 pointer-events-none text-right">
         <span className="font-serif italic text-3xl 2xl:text-4xl text-ink leading-tight">
-          {categoryData.id === 'kaos' ? 'Bisa' : 'Minimal'}
+          {categoryData.id === 'kaos' ? 'Edisi THR' : 'Seragam Lebaran'}
         </span>
         <span className="font-sans font-black text-2xl 2xl:text-3xl text-ink tracking-tight">
           {categoryData.id === 'kaos' ? 'SATUAN & GROSIR' : '6 PCS & GROSIR'}
@@ -607,10 +607,10 @@ export function HangerRack({
 
         {/* Petunjuk interaksi & informasi bebas custom untuk pengunjung awam */}
         <p className="md:hidden text-center text-[12px] font-medium text-muted mt-1 px-4 select-none">
-          Contoh hasil produksi · Geser &amp; ketuk baju · Motif &amp; logo bebas custom
+          Contoh hasil produksi · Geser &amp; ketuk baju · Cocok untuk seragam Lebaran &amp; THR
         </p>
         <p className="hidden md:block text-center text-[12px] font-medium text-muted mt-1 px-4 select-none">
-          Contoh hasil produksi · Arahkan kursor atau klik baju · Motif, logo &amp; tulisan bebas custom
+          Contoh hasil produksi · Arahkan kursor atau klik baju · Bebas custom edisi Lebaran &amp; THR
         </p>
 
         {/* Bar Kategori di Bawah Rak Baju (Tampil di HP & layar < 900px agar header atas tidak penuh) */}
@@ -655,7 +655,7 @@ export function HangerRack({
             })
           }
           className="press hidden md:inline-flex shrink-0 relative rounded-full p-[2px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] cursor-pointer group"
-          title="Konsultasi Desain Custom via WhatsApp"
+          title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
         >
           <span aria-hidden="true" className="cta-loop-ring pointer-events-none" />
           <span className="relative z-10 flex items-center gap-2.5 sm:gap-3 bg-surface/95 backdrop-blur-md px-4 py-2.5 sm:px-5 sm:py-3 rounded-full whitespace-nowrap">
@@ -685,7 +685,7 @@ export function HangerRack({
                 {activeName}
               </span>
               <span className="text-xs sm:text-[13px] text-muted font-medium truncate leading-normal">
-                {activeColorName} · Bisa custom motif &amp; logo
+                {activeColorName} · Bisa custom edisi Lebaran &amp; THR
               </span>
             </div>
           </div>

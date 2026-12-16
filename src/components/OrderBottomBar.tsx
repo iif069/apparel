@@ -15,7 +15,7 @@ export function OrderBottomBar({
   onOrderViaWhatsApp,
   isMobileFloating = false,
   variant,
-  helperText = 'Konsultasi desain & estimasi gratis via WA',
+  helperText = 'Konsultasi desain Lebaran/THR & estimasi gratis via WA',
   className = '',
 }: OrderBottomBarProps) {
   const resolvedVariant = variant ?? (isMobileFloating ? 'floating' : 'inline');

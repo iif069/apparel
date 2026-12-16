@@ -4,13 +4,13 @@
     "tabLabel": "Kaos sablon",
     "heroTitle": "APPAREL",
     "watermark": "APPAREL",
-    "kicker": "Katalog pakaian interaktif",
-    "subtitle": "Sablon tajam & awet tidak mudah pudar, bahan 100% katun halus yang adem dan nyaman dipakai seharian.",
+    "kicker": "Kaos Keluarga Lebaran & Edisi THR",
+    "subtitle": "Sablon tajam & awet tidak mudah pudar, bahan 100% katun halus yang adem untuk silaturahmi Lebaran maupun bingkisan THR.",
     "rack": [
       {
         "id": "kaos-hitam",
-        "name": "Kaos Hitam Streetwear",
-        "colorName": "Hitam",
+        "name": "Kaos Hitam THR Boss",
+        "colorName": "Hitam · Edisi THR",
         "hex": "#1c1b1a",
         "highlight": "#3c3c3c",
         "shadow": "#111111",
@@ -114,8 +114,8 @@
     "tabLabel": "Jersey printing",
     "heroTitle": "JERSEY",
     "watermark": "JERSEY",
-    "kicker": "Custom Jersey Olahraga & Esport",
-    "subtitle": "Warna cetak menyatu ke kain dan anti-luntur, dengan bahan olahraga berpori yang ringan dan adem.",
+    "kicker": "Custom Jersey Bukber & Turnamen Ramadan",
+    "subtitle": "Warna cetak menyatu ke kain dan anti-luntur, bahan olahraga berpori yang ringan untuk ngabuburit, futsal Ramadan, & komunitas.",
     "rack": [
       {
         "id": "jersey-01",
@@ -215,8 +215,8 @@
     "tabLabel": "Kemeja",
     "heroTitle": "KEMEJA",
     "watermark": "KEMEJA",
-    "kicker": "Kemeja Korsa & Seragam Komunitas",
-    "subtitle": "Kemeja kerja lapangan/kantor bahan kain drill tebal & rapi, nyaman dipakai seharian dengan jahitan kuat.",
+    "kicker": "Kemeja Seragam Lebaran, Panitia & THR",
+    "subtitle": "Kemeja bahan kain drill tebal & rapi, nyaman dipakai silaturahmi, panitia masjid, hingga bingkisan THR karyawan.",
     "rack": [
       {
         "id": "kemeja-01",

@@ -99,7 +99,7 @@ export function Topbar({
                 )}
               </div>
               <span className="text-[10.5px] sm:text-[11px] md:text-[12px] text-muted font-medium leading-none mt-0.5 truncate block">
-                MIG Digital Printing · Rajadesa
+                MIG Digital Printing · Edisi Lebaran
               </span>
             </div>
           </div>

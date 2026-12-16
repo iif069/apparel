@@ -12,9 +12,11 @@ import {
   Compass,
   Droplets,
   Gamepad2,
+  Gift,
   GraduationCap,
   Layers,
   MapPin,
+  Moon,
   Package,
   Palette,
   ShieldCheck,
@@ -51,6 +53,8 @@ const DETAIL_ICON_MAP: Record<DetailIconName, LucideIcon> = {
   sparkles: Sparkles,
   shield: ShieldCheck,
   palette: Palette,
+  gift: Gift,
+  moon: Moon,
 };
 
 interface DetailStageProps {
@@ -216,7 +220,7 @@ export function DetailStage({
       <div className="flex items-center gap-1.5 flex-wrap">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-brand-soft text-brand border border-brand/30">
           <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse motion-reduce:animate-none" />
-          Contoh hasil custom
+          Sampel custom · Siap edisi Lebaran
         </span>
         <span className="px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-page text-ink/75 border border-line">
           {categoryData.id === 'kaos' ? 'Satuan & partai besar' : 'Minimal 6 pcs · Partai besar'}
@@ -227,7 +231,7 @@ export function DetailStage({
       <div>
         <h2 className={`${titleClass} font-bold text-ink tracking-tight`}>{productName}</h2>
         <p className="text-[14px] text-muted mt-1.5 leading-relaxed">
-          {categoryData.kicker} · Motif, warna, logo, dan tulisan pada sampel ini bebas disesuaikan kebutuhan acara kamu.
+          {categoryData.kicker} · Motif, warna, logo, dan tulisan pada sampel ini bebas disesuaikan untuk seragam Lebaran maupun bingkisan THR.
         </p>
       </div>
 
@@ -361,7 +365,7 @@ export function DetailStage({
     const steps = [
       {
         title: 'Konsultasi & estimasi waktu',
-        summary: 'Kirim konsep, jumlah pesanan, dan target tanggal acara via WA untuk cek estimasi pengerjaan & harga.',
+        summary: 'Kirim konsep, jumlah pesanan, dan target tanggal pakai (termasuk jadwal sebelum Lebaran) via WA untuk cek estimasi pengerjaan & harga.',
       },
       {
         title: 'Wajib DP sebelum desain & produksi',
@@ -421,7 +425,7 @@ export function DetailStage({
               ? 'Pesan mulai 1 pcs hingga ratusan pcs — '
               : 'Pesan mulai 6 pcs hingga ratusan pcs — '}
             <a
-              href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya estimasi harga ${categoryData.tabLabel} (${productName})`)}
+              href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya estimasi harga edisi Lebaran / THR untuk ${categoryData.tabLabel} (${productName})`)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>
@@ -533,7 +537,7 @@ export function DetailStage({
 
           {/* Kanan: Tombol Chat WhatsApp CS */}
           <a
-            href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya dan konsultasi ${categoryData.tabLabel} (${productName})`)}
+            href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya dan konsultasi edisi Lebaran / THR untuk ${categoryData.tabLabel} (${productName})`)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() =>
@@ -635,7 +639,7 @@ export function DetailStage({
               <OrderBottomBar
                 onOrderViaWhatsApp={handleWhatsAppClick}
                 variant="dock"
-                helperText="Konsultasi kebutuhan & estimasi gratis via WA"
+                helperText="Konsultasi desain Lebaran/THR & cek jadwal jadi via WA"
               />
             </div>
           </div>
@@ -702,7 +706,7 @@ export function DetailStage({
         <OrderBottomBar
           onOrderViaWhatsApp={handleWhatsAppClick}
           variant="floating"
-          helperText="Konsultasi kebutuhan & estimasi gratis via WA"
+          helperText="Konsultasi desain Lebaran/THR & cek jadwal jadi via WA"
           className={`transition-[opacity,transform] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             isVisible ? 'opacity-100 delay-[280ms]' : 'opacity-0 translate-y-6 delay-0'
           }`}

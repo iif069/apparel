@@ -26,8 +26,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'MIG Apparel — Katalog Gantungan Interaktif',
-  description: 'Katalog etalase gantungan baju 3D interaktif MIG Digital Printing. Kaos sablon, jersey printing, kemeja komunitas.',
+  title: 'MIG Apparel — Katalog Edisi Ramadan & Lebaran',
+  description: 'Katalog etalase gantungan baju 3D interaktif MIG Digital Printing edisi Ramadan & Lebaran. Custom kaos keluarga, kaos THR, jersey bukber, dan kemeja seragam.',
   icons: {
     icon: [
       { url: '/logo.svg', type: 'image/svg+xml' },
