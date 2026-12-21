@@ -116,9 +116,24 @@
     "watermark": "JERSEY",
     "kicker": "Custom Jersey Bukber & Turnamen Ramadan",
     "subtitle": "Warna cetak menyatu ke kain dan anti-luntur, bahan olahraga berpori yang ringan untuk ngabuburit, futsal Ramadan, & komunitas.",
+    "subCategories": [
+      {
+        "id": "olahraga",
+        "label": "Jersey Olahraga",
+        "kicker": "Custom Jersey Bukber & Turnamen Ramadan",
+        "subtitle": "Warna cetak menyatu ke kain dan anti-luntur, bahan olahraga berpori yang ringan untuk ngabuburit, futsal Ramadan, & komunitas."
+      },
+      {
+        "id": "koko",
+        "label": "Jersey Koko",
+        "kicker": "Jersey Koko Ramadan & Seragam Keluarga",
+        "subtitle": "Potongan koko kerah sanghai yang rapi berpadu bahan jersey printing sejuk & anti-luntur, nyaman untuk tarawih, bukber, dan Lebaran."
+      }
+    ],
     "rack": [
       {
         "id": "jersey-01",
+        "subCategory": "olahraga",
         "name": "Jersey Ungu Toska",
         "colorName": "Ungu Toska",
         "hex": "#34236a",
@@ -132,6 +147,7 @@
       },
       {
         "id": "jersey-02",
+        "subCategory": "olahraga",
         "name": "Jersey Cokelat Moka",
         "colorName": "Cokelat Moka",
         "hex": "#6e3430",
@@ -145,6 +161,7 @@
       },
       {
         "id": "jersey-03",
+        "subCategory": "olahraga",
         "name": "Jersey Biru Kuning",
         "colorName": "Biru Kuning Volt",
         "hex": "#1e50a2",
@@ -158,6 +175,7 @@
       },
       {
         "id": "jersey-04",
+        "subCategory": "olahraga",
         "name": "Jersey Kuning Oranye",
         "colorName": "Kuning Oranye Hitam",
         "hex": "#f59e0b",
@@ -171,6 +189,7 @@
       },
       {
         "id": "jersey-05",
+        "subCategory": "olahraga",
         "name": "Jersey Putih Navy",
         "colorName": "Putih Navy Neon",
         "hex": "#232d3f",
@@ -184,6 +203,7 @@
       },
       {
         "id": "jersey-06",
+        "subCategory": "olahraga",
         "name": "Jersey Hitam Hijau",
         "colorName": "Hitam Hijau Neon",
         "hex": "#111827",
@@ -197,6 +217,7 @@
       },
       {
         "id": "jersey-07",
+        "subCategory": "olahraga",
         "name": "Jersey Toska Hijau",
         "colorName": "Toska Hijau · Sampel SSB",
         "hex": "#1e7d6b",
@@ -207,6 +228,62 @@
         "side": "/products/jersey-07-side.webp",
         "front": "/products/jersey-07-front.webp",
         "back": "/products/jersey-07-back.webp"
+      },
+      {
+        "id": "jersey-koko-01",
+        "subCategory": "koko",
+        "name": "Jersey Koko Ungu",
+        "colorName": "Ungu Gelap · Lengan Pendek",
+        "hex": "#2C164A",
+        "highlight": "#5B388E",
+        "shadow": "#180B2B",
+        "accent": "#B89EE6",
+        "price": 115000,
+        "side": "/products/jersey-koko-01-side.webp",
+        "front": "/products/jersey-koko-01-front.webp",
+        "back": "/products/jersey-koko-01-back.webp"
+      },
+      {
+        "id": "jersey-koko-02",
+        "subCategory": "koko",
+        "name": "Jersey Koko Navy",
+        "colorName": "Biru Navy · Lengan Pendek",
+        "hex": "#1B2744",
+        "highlight": "#384E7D",
+        "shadow": "#0E1526",
+        "accent": "#A8B7D4",
+        "price": 115000,
+        "side": "/products/jersey-koko-02-side.webp",
+        "front": "/products/jersey-koko-02-front.webp",
+        "back": "/products/jersey-koko-02-back.webp"
+      },
+      {
+        "id": "jersey-koko-03",
+        "subCategory": "koko",
+        "name": "Jersey Koko Hitam Mocca",
+        "colorName": "Hitam Mocca · Lengan Pendek",
+        "hex": "#1B1918",
+        "highlight": "#9C8A78",
+        "shadow": "#0E0D0C",
+        "accent": "#CBB9A4",
+        "price": 115000,
+        "side": "/products/jersey-koko-03-side.webp",
+        "front": "/products/jersey-koko-03-front.webp",
+        "back": "/products/jersey-koko-03-back.webp"
+      },
+      {
+        "id": "jersey-koko-04",
+        "subCategory": "koko",
+        "name": "Jersey Koko Biru Abu",
+        "colorName": "Biru Slate Abu · Lengan Panjang",
+        "hex": "#254A68",
+        "highlight": "#D0D7E2",
+        "shadow": "#162E42",
+        "accent": "#5D86A8",
+        "price": 125000,
+        "side": "/products/jersey-koko-04-side.webp",
+        "front": "/products/jersey-koko-04-front.webp",
+        "back": "/products/jersey-koko-04-back.webp"
       }
     ]
   },

@@ -32,8 +32,33 @@ export function resolveCategoryFromParam(rawParam: string | null | undefined): C
   if (!rawParam) return null;
   const normalized = rawParam.trim().toLowerCase();
   if (normalized === 'kaos' || normalized === 'kaos-sablon') return 'kaos';
-  if (normalized === 'jersey' || normalized === 'jersey-printing') return 'jersey';
+  if (
+    normalized === 'jersey' ||
+    normalized === 'jersey-printing' ||
+    normalized === 'jersey-olahraga' ||
+    normalized === 'jersey-koko' ||
+    normalized === 'koko'
+  ) {
+    return 'jersey';
+  }
   if (normalized === 'kemeja' || normalized === 'puffer' || normalized === 'korsa') return 'puffer';
+  return null;
+}
+
+/**
+ * Mengurai sub-kategori Jersey dari parameter URL (?cat=jersey-koko atau ?sub=koko).
+ */
+export function resolveSubCategoryFromParams(
+  rawCatParam: string | null | undefined,
+  rawSubParam: string | null | undefined
+): string | null {
+  const normalizedSub = rawSubParam?.trim().toLowerCase();
+  if (normalizedSub === 'koko' || normalizedSub === 'jersey-koko') return 'koko';
+  if (normalizedSub === 'olahraga' || normalizedSub === 'jersey-olahraga') return 'olahraga';
+
+  const normalizedCat = rawCatParam?.trim().toLowerCase();
+  if (normalizedCat === 'jersey-koko' || normalizedCat === 'koko') return 'koko';
+  if (normalizedCat === 'jersey-olahraga') return 'olahraga';
   return null;
 }
 

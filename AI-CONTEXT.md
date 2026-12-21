@@ -26,6 +26,51 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-22 (06:00 WIB) — Pembuatan `AGENTS.md` & Commit + Push ke `origin/main`
+* **Perintah Pengguna**:
+  * *"push dulu dan buat agents.md untuk catat keputusan atau kontek"*
+* **Perubahan Dilakukan**:
+  * `AGENTS.md` *(baru)*: Menambahkan panduan konteks utama lintas perangkat berisi stack proyek, daftar keputusan desain & teknis aktif, aturan verifikasi/Git, serta catatan tindak lanjut 3 model Jersey Koko yang masih menunggu kuota generator gambar.
+  * `AI-CONTEXT.md`: Memperbarui status Git menjadi **Sudah di-commit dan di-push ke `origin/main`**.
+* **Status Git**: **Sudah di-commit dan di-push ke `origin/main`**.
+
+---
+
+### 2026-12-22 (05:51 WIB) — Pembuatan & Pemasangan Aset Foto Jersey Koko 01–04 (Depan, Samping, Belakang)
+* **Perintah Pengguna**:
+  * *"foto jersey nya ada di file unduhan, tapi aku belum buat tampak depan belakang dan samping"* (merujuk pada 7 foto mockup di `Downloads\jersey koko\`)
+* **Perubahan Dilakukan**:
+  * Menghasilkan tampilan gantungan **depan, belakang, dan samping hadap kiri** untuk 4 model pertama dari `C:\Users\iif abdul rouf\Downloads\jersey koko\`, lalu menghapus latar belakang putih, mengkalibrasi poros tengah kait (`stemX = 50%`) dan tinggi leher/kait (`topPct ≈ 1.17%–1.30%`), serta mengonversi ke `.webp` transparan sesuai `RULES.md` Bagian 10:
+    * `public/products/jersey-koko-01-{front,side,back}.webp` — **Jersey Koko Ungu** (Lengan Pendek, dari `05.29.26.jpeg`)
+    * `public/products/jersey-koko-02-{front,side,back}.webp` — **Jersey Koko Navy** (Lengan Pendek, dari `05.29.26 (1).jpeg`)
+    * `public/products/jersey-koko-03-{front,side,back}.webp` — **Jersey Koko Hitam Mocca** (Lengan Pendek, dari `05.29.27.jpeg`)
+    * `public/products/jersey-koko-04-{front,side,back}.webp` — **Jersey Koko Biru Abu** (Lengan Panjang, dari `05.29.27 (1).jpeg`)
+  * `src/data/catalog.json`: Mengganti slot sampel awal Jersey Koko dengan 4 produk nyata (`jersey-koko-01` s/d `jersey-koko-04`) lengkap dengan path aset `.webp`.
+  * Catatan sisa 3 model di `Downloads\jersey koko\` (`05.29.27 (2).jpeg` Navy Krem — tampak depan sudah tersimpan di brain directory, `05.29.27 (3).jpeg` Hijau Zaitun, `05.29.28.jpeg` Ungu Lavender): tertahan batas kuota harian model generator gambar (`HTTP 429`, reset ~5 jam), siap dilanjutkan setelah kuota tersedia kembali.
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 4.0s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Belum di-commit / belum di-push** (menunggu verifikasi pengguna di `localhost:3000`).
+
+---
+
+### 2026-12-22 (05:33 WIB) — Bagi Kategori Jersey Menjadi 2 Bagian: Jersey Olahraga & Jersey Koko
+* **Perintah Pengguna**:
+  * *"aku ingin menambahkan di jersey, jadi 2 bagian, jersey olahraga dan jersey koko karena kan sebentar lagi mau ramadan ya"*
+  * Pilihan struktur: sub-pilihan di dalam tab **Jersey printing**; foto produk Jersey Koko akan menyusul dari pengguna.
+* **Perubahan Dilakukan**:
+  * `src/types/index.ts`: Menambahkan `SubCategoryMeta`, properti `subCategories` pada `CategoryData`, dan `subCategory` pada `GarmentItem`.
+  * `src/data/catalog.json`: Menambahkan `subCategories` (`olahraga` & `koko`) pada kategori `jersey`, menandai 7 produk jersey existing ke `"subCategory": "olahraga"`, serta menambahkan 3 slot awal sampel `Jersey Koko` (`jersey-koko-01`..`03`, menunggu foto asli `.webp` dari pengguna).
+  * `src/data/categoryDetails.ts`: Menambahkan `SUBCATEGORY_DETAILS['jersey:koko']` dan helper `getCategoryDetailContent(categoryId, subCategoryId)` dengan copywriting Ramadan & Lebaran.
+  * `src/components/GarmentSVG.tsx`: Menambahkan siluet SVG fallback khusus `Jersey Koko` (kerah sanghai, plaket kancing dada, saku, dan garis aksen tampak samping/depan/belakang) selama foto produk belum diisi.
+  * `src/components/HangerRack.tsx`: Menambahkan kontrol pill sub-kategori (`Jersey Olahraga` | `Jersey Koko`) di atas rel gantungan khusus kategori yang memiliki `subCategories`.
+  * `src/components/DetailStage.tsx`: Menghubungkan detail kartu ("Cocok untuk" & "Keunggulan & bahan") serta teks konsultasi WhatsApp agar mengikuti sub-kategori aktif (`Jersey Olahraga` vs `Jersey Koko`).
+  * `src/lib/analytics.ts` & `src/app/page.tsx`: Menambahkan dukungan state sub-kategori, transisi rak bersama (`runRackTransition`), parameter URL (`?cat=jersey&sub=koko` / `?cat=jersey-koko`), serta pelacakan & pesan WhatsApp per sub-kategori.
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Belum di-commit / belum di-push** (menunggu verifikasi pengguna di `localhost:3000` dan foto produk Jersey Koko).
+
+---
+
 ### 2026-12-16 (16:23 WIB) — Pembuatan & Pemasangan Kaos Sablon THR BOSS (Depan, Samping, Belakang)
 * **Perintah Pengguna**:
   * *"tinggal kaos, buat sablon itu, versi depan, samping, belakang"* (dengan grafis **THR BOSS** yang diunggah)

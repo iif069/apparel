@@ -14,6 +14,8 @@ interface HangerRackProps {
   categories?: { id: CategoryId; tabLabel: string }[];
   currentCategory?: CategoryId;
   onSelectCategory?: (id: CategoryId) => void;
+  activeSubCategory?: string;
+  onSelectSubCategory?: (subId: string) => void;
   transitionPhase?: 'idle' | 'exiting' | 'entering';
   transitionDirection?: 'forward' | 'backward';
   activeIndex: number;
@@ -38,6 +40,8 @@ export function HangerRack({
   categories = [],
   currentCategory,
   onSelectCategory,
+  activeSubCategory,
+  onSelectSubCategory,
   transitionPhase = 'idle',
   transitionDirection = 'forward',
   activeIndex,
@@ -300,6 +304,36 @@ export function HangerRack({
           </span>
         </a>
       </div>
+
+      {/* Sub-pilihan di dalam kategori (misal: Jersey Olahraga vs Jersey Koko) */}
+      {categoryData.subCategories && categoryData.subCategories.length > 0 && (
+        <div className="w-full px-4 pt-1.5 md:pt-3 pb-0.5 z-20 flex justify-center flex-shrink-0">
+          <div
+            role="group"
+            aria-label={`Pilihan jenis ${categoryData.tabLabel}`}
+            className="inline-flex items-center justify-center gap-1 p-1 bg-surface/95 backdrop-blur-md border border-line rounded-full shadow-sm"
+          >
+            {categoryData.subCategories.map((sub) => {
+              const isSubActive = (activeSubCategory || categoryData.subCategories?.[0]?.id) === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  aria-pressed={isSubActive}
+                  onClick={() => onSelectSubCategory?.(sub.id)}
+                  className={`min-h-[44px] h-11 px-4 sm:px-5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors press-active cursor-pointer ${
+                    isSubActive
+                      ? 'bg-ink text-surface shadow-sm'
+                      : 'text-ink/70 hover:text-ink hover:bg-page'
+                  }`}
+                >
+                  {sub.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* 2. Latar Polos & Tipografi Raksasa "APPAREL" Bersih Tanpa Bayangan Lantai */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-0">
@@ -587,7 +621,13 @@ export function HangerRack({
         </div>
 
         {/* Slot tombol Efek Flash dengan tinggi tetap agar tinggi rak tidak berubah-ubah (desktop & mobile) */}
-        <div className="w-full h-[50px] flex items-center justify-center mt-1 mb-1 px-4 z-20 flex-shrink-0">
+        <div
+          className={`w-full flex items-center justify-center mt-1 mb-1 px-4 z-20 flex-shrink-0 ${
+            categoryData.subCategories?.length && !hasFlashEffect
+              ? 'h-[14px] md:h-[50px]'
+              : 'h-[50px]'
+          }`}
+        >
           {hasFlashEffect && onToggleFlash && (
             <button
               type="button"

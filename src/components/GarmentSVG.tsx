@@ -231,8 +231,24 @@ export function GarmentSVG({
           fill="none"
         />
 
-        {/* Aksen visual kategori: Jersey punya garis sport, Kemeja punya tepi kancing */}
-        {categoryId === 'jersey' && (
+        {/* Aksen visual kategori: Jersey punya garis sport, Jersey Koko punya kerah sanghai & lis geometris, Kemeja punya tepi kancing */}
+        {categoryId === 'jersey' && item.subCategory === 'koko' && (
+          <>
+            <path
+              d="M 41 37 Q 48 31 55 37 L 55 43 Q 48 39 41 43 Z"
+              fill={item.accent || '#d4af37'}
+              fillOpacity="0.9"
+            />
+            <path
+              d="M 67 52 L 67 162"
+              stroke={item.accent || '#d4af37'}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeOpacity="0.8"
+            />
+          </>
+        )}
+        {categoryId === 'jersey' && item.subCategory !== 'koko' && (
           <path
             d="M 42 140 L 70 118 L 71 142 L 41 165 Z"
             fill="#7b29ba"
@@ -262,6 +278,83 @@ export function GarmentSVG({
   }
 
   const isBack = viewAngle === 'back';
+
+  // -------------------------------------------------------------------------
+  // JERSEY KOKO (Potongan koko kerah sanghai & motif printing Ramadan)
+  // -------------------------------------------------------------------------
+  if (categoryId === 'jersey' && item.subCategory === 'koko') {
+    const kokoStroke = isLight ? '#d3d0dc' : 'rgba(255,255,255,0.2)';
+    const accentColor = item.accent || '#d4af37';
+    const placketBg = isLight ? '#eae6dc' : item.shadow || 'rgba(0,0,0,0.26)';
+    const bandColor = item.highlight || accentColor;
+
+    return (
+      <svg
+        className={`w-auto max-w-full h-full block ${className}`}
+        viewBox="0 0 300 350"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {/* Lengan kiri & kanan */}
+        <path d="M95 38 L32 84 L60 134 L95 110 Z" fill={hex} stroke={kokoStroke} strokeWidth="2.2" strokeLinejoin="round" />
+        <path d="M205 38 L268 84 L240 134 L205 110 Z" fill={hex} stroke={kokoStroke} strokeWidth="2.2" strokeLinejoin="round" />
+        {/* Badan baju koko */}
+        <path d="M95 36 Q150 56 205 36 L205 322 Q150 336 95 322 Z" fill={hex} stroke={kokoStroke} strokeWidth="2.2" strokeLinejoin="round" />
+
+        {/* Lis aksen ujung lengan */}
+        <path d="M35 89 L62 131" stroke={accentColor} strokeWidth="3.5" strokeLinecap="round" opacity="0.85" />
+        <path d="M265 89 L238 131" stroke={accentColor} strokeWidth="3.5" strokeLinecap="round" opacity="0.85" />
+
+        {!isBack ? (
+          <>
+            {/* Kerah Sanghai / Mandarin Collar */}
+            <path
+              d="M123 36 Q150 52 177 36 L173 24 Q150 36 127 24 Z"
+              fill={bandColor}
+              stroke={kokoStroke}
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            {/* Garis motif geometris dada */}
+            <path d="M96 108 H204" stroke={accentColor} strokeWidth="2" opacity="0.35" />
+            <path d="M96 116 H204" stroke={accentColor} strokeWidth="1" strokeDasharray="4 4" opacity="0.5" />
+            {/* Plaket kancing dada khas Koko */}
+            <rect x="142" y="42" width="16" height="122" rx="4" fill={placketBg} stroke={accentColor} strokeWidth="1.4" />
+            <circle cx="150" cy="68" r="2.8" fill={accentColor} />
+            <circle cx="150" cy="100" r="2.8" fill={accentColor} />
+            <circle cx="150" cy="132" r="2.8" fill={accentColor} />
+            {/* Saku dada kiri */}
+            <path d="M167 124 H194 V154 L180.5 162 L167 154 Z" fill={placketBg} stroke={accentColor} strokeWidth="1.4" />
+          </>
+        ) : (
+          <>
+            {/* Kerah belakang sanghai & yoke punggung */}
+            <path
+              d="M124 36 Q150 44 176 36 L173 25 Q150 33 127 25 Z"
+              fill={bandColor}
+              stroke={kokoStroke}
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path d="M95 88 Q150 96 205 88" stroke={accentColor} strokeWidth="1.8" opacity="0.45" fill="none" />
+            <text
+              x="150"
+              y="72"
+              textAnchor="middle"
+              fill={accentColor}
+              fontFamily="Inter, sans-serif"
+              fontSize="9"
+              fontWeight="700"
+              letterSpacing="2"
+              opacity="0.85"
+            >
+              JERSEY KOKO
+            </text>
+          </>
+        )}
+      </svg>
+    );
+  }
 
   // -------------------------------------------------------------------------
   // JERSEY PRINTING

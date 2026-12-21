@@ -2,8 +2,17 @@ export type ViewAngle = 'side-left' | 'front' | 'back';
 
 export type CategoryId = 'kaos' | 'jersey' | 'puffer';
 
+export interface SubCategoryMeta {
+  id: string;
+  label: string;
+  kicker?: string;
+  subtitle?: string;
+  heroTitle?: string;
+}
+
 export interface GarmentItem {
   id: string;
+  subCategory?: string;
   name: string;
   colorName: string;
   hex: string;
@@ -28,6 +37,7 @@ export interface CategoryData {
   watermark: string;
   kicker: string;
   subtitle: string;
+  subCategories?: SubCategoryMeta[];
   rack: GarmentItem[];
 }
 

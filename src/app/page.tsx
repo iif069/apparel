@@ -14,6 +14,7 @@ import { collectSplitCatalogImageUrls, preloadAllCatalogImages } from '@/lib/pre
 import { getWhatsAppUrl } from '@/config/store';
 import {
   resolveCategoryFromParam,
+  resolveSubCategoryFromParams,
   toPublicCategorySlug,
   trackCategoryView,
   trackWhatsAppClick,
@@ -22,6 +23,8 @@ import {
 export default function HomePage() {
   const [currentCategory, setCurrentCategory] = useState<CategoryId>('kaos');
   const [displayedCategory, setDisplayedCategory] = useState<CategoryId>('kaos');
+  const [currentSubCategory, setCurrentSubCategory] = useState<string>('olahraga');
+  const [displayedSubCategory, setDisplayedSubCategory] = useState<string>('olahraga');
   const [transitionPhase, setTransitionPhase] = useState<'idle' | 'exiting' | 'entering'>('idle');
   const [transitionDirection, setTransitionDirection] = useState<'forward' | 'backward'>('forward');
   const [activeSlotIndex, setActiveSlotIndex] = useState(3); // Kaos Biru Muda (04 / 07)
@@ -70,25 +73,49 @@ export default function HomePage() {
         localStorage.setItem('mig-apparel-admin-mode', 'true');
       }
 
-      // Cek kategori awal dari URL (?cat=jersey, ?cat=kemeja, ?cat=kaos, atau ?kategori=...)
-      const paramCat = resolveCategoryFromParam(params.get('cat') || params.get('kategori'));
+      // Cek kategori & sub-kategori awal dari URL (?cat=jersey&sub=koko, ?cat=jersey-koko, dll.)
+      const rawCatParam = params.get('cat') || params.get('kategori');
+      const rawSubParam = params.get('sub');
+      const paramCat = resolveCategoryFromParam(rawCatParam);
+      let initialSub = resolveSubCategoryFromParams(rawCatParam, rawSubParam) || 'olahraga';
+
       if (paramCat && INITIAL_CATEGORIES[paramCat]) {
         initialCat = paramCat;
         setCurrentCategory(paramCat);
         setDisplayedCategory(paramCat);
+        if (paramCat === 'jersey') {
+          setCurrentSubCategory(initialSub);
+          setDisplayedSubCategory(initialSub);
+        }
         setActiveSlotIndex(paramCat === 'kaos' ? 3 : 0);
       }
 
       // Cek parameter ?item= (bisa berupa ID produk atau nomor urut 1-based/0-based)
       const itemParam = params.get('item');
       if (itemParam) {
-        const rack = INITIAL_CATEGORIES[initialCat].rack;
-        const byId = rack.findIndex((it) => it.id.toLowerCase() === itemParam.toLowerCase());
-        if (byId >= 0) {
-          setActiveSlotIndex(byId);
+        const fullRack = INITIAL_CATEGORIES[initialCat].rack;
+        const matchedItem = fullRack.find((it) => it.id.toLowerCase() === itemParam.toLowerCase());
+        if (matchedItem) {
+          if (initialCat === 'jersey' && matchedItem.subCategory) {
+            initialSub = matchedItem.subCategory;
+            setCurrentSubCategory(initialSub);
+            setDisplayedSubCategory(initialSub);
+          }
+          const subRack =
+            INITIAL_CATEGORIES[initialCat].subCategories?.length
+              ? fullRack.filter((it) => (it.subCategory || 'olahraga') === initialSub)
+              : fullRack;
+          const byId = subRack.findIndex((it) => it.id.toLowerCase() === itemParam.toLowerCase());
+          if (byId >= 0) {
+            setActiveSlotIndex(byId);
+          }
         } else {
+          const subRack =
+            INITIAL_CATEGORIES[initialCat].subCategories?.length
+              ? fullRack.filter((it) => (it.subCategory || 'olahraga') === initialSub)
+              : fullRack;
           const parsedIdx = Number(itemParam);
-          if (!Number.isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < rack.length) {
+          if (!Number.isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < subRack.length) {
             setActiveSlotIndex(parsedIdx);
           }
         }
@@ -199,15 +226,28 @@ export default function HomePage() {
     });
   };
 
-  // Siapkan data kategori yang sedang tampil (digabung dengan kustomisasi)
+  // Siapkan data kategori yang sedang tampil (digabung dengan kustomisasi & sub-kategori aktif)
   const categoryIds = Object.keys(INITIAL_CATEGORIES) as CategoryId[];
   const baseCategory = INITIAL_CATEGORIES[displayedCategory] || INITIAL_CATEGORIES.kaos;
   const customCat = customCategories[displayedCategory] || {};
+  const activeSubMeta =
+    baseCategory.subCategories?.find((sub) => sub.id === displayedSubCategory) ||
+    baseCategory.subCategories?.[0];
+  const filteredRack =
+    baseCategory.subCategories && baseCategory.subCategories.length > 0 && activeSubMeta
+      ? baseCategory.rack.filter(
+          (item) => (item.subCategory || baseCategory.subCategories![0].id) === activeSubMeta.id
+        )
+      : baseCategory.rack;
+
   const activeCategoryData: CategoryData = {
     ...baseCategory,
     tabLabel: customCat.tabLabel || baseCategory.tabLabel,
-    heroTitle: customCat.heroTitle || baseCategory.heroTitle,
-    watermark: customCat.heroTitle || baseCategory.watermark,
+    heroTitle: customCat.heroTitle || activeSubMeta?.heroTitle || baseCategory.heroTitle,
+    watermark: customCat.heroTitle || activeSubMeta?.heroTitle || baseCategory.watermark,
+    kicker: activeSubMeta?.kicker || baseCategory.kicker,
+    subtitle: activeSubMeta?.subtitle || baseCategory.subtitle,
+    rack: filteredRack,
   };
 
   const categoryTabList = categoryIds.map((catId) => {
@@ -218,6 +258,42 @@ export default function HomePage() {
       tabLabel: c.tabLabel || base.tabLabel,
     };
   });
+
+  const runRackTransition = (
+    dir: 'forward' | 'backward',
+    applyState: () => void
+  ) => {
+    if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
+    if (enterRafRef.current) cancelAnimationFrame(enterRafRef.current);
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      applyState();
+      setActiveSlotIndex(0);
+      setIsFlashActive(false);
+      setTransitionPhase('idle');
+      return;
+    }
+
+    setTransitionDirection(dir);
+    setTransitionPhase('exiting');
+
+    exitTimerRef.current = setTimeout(() => {
+      applyState();
+      setActiveSlotIndex(0);
+      setIsFlashActive(false);
+      setTransitionPhase('entering');
+
+      enterRafRef.current = requestAnimationFrame(() => {
+        enterRafRef.current = requestAnimationFrame(() => {
+          setTransitionPhase('idle');
+        });
+      });
+    }, 150);
+  };
 
   const handleSelectCategory = (id: CategoryId) => {
     if (id === currentCategory) return;
@@ -233,6 +309,11 @@ export default function HomePage() {
     try {
       const nextUrl = new URL(window.location.href);
       nextUrl.searchParams.set('cat', toPublicCategorySlug(id));
+      if (id === 'jersey') {
+        nextUrl.searchParams.set('sub', currentSubCategory);
+      } else {
+        nextUrl.searchParams.delete('sub');
+      }
       nextUrl.searchParams.delete('kategori');
       window.history.replaceState(window.history.state, '', nextUrl.toString());
     } catch {
@@ -243,36 +324,37 @@ export default function HomePage() {
     const nextCatCustom = customCategories[id];
     trackCategoryView(id, nextCatCustom?.tabLabel || nextCatInfo?.tabLabel || id);
 
-    if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
-    if (enterRafRef.current) cancelAnimationFrame(enterRafRef.current);
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
+    runRackTransition(dir, () => {
       setDisplayedCategory(id);
-      setActiveSlotIndex(0);
-      setIsFlashActive(false);
-      setTransitionPhase('idle');
-      return;
+    });
+  };
+
+  const handleSelectSubCategory = (subId: string) => {
+    const subList = INITIAL_CATEGORIES[currentCategory]?.subCategories || [];
+    if (subId === currentSubCategory || subList.length === 0) return;
+
+    const prevIdx = subList.findIndex((s) => s.id === currentSubCategory);
+    const nextIdx = subList.findIndex((s) => s.id === subId);
+    const dir: 'forward' | 'backward' = nextIdx >= prevIdx ? 'forward' : 'backward';
+
+    setCurrentSubCategory(subId);
+    playSound('slide');
+
+    try {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('cat', toPublicCategorySlug(currentCategory));
+      nextUrl.searchParams.set('sub', subId);
+      window.history.replaceState(window.history.state, '', nextUrl.toString());
+    } catch {
+      // Abaikan jika History API dibatasi
     }
 
-    setTransitionDirection(dir);
-    setTransitionPhase('exiting');
+    const subMeta = subList.find((s) => s.id === subId);
+    trackCategoryView(currentCategory, subMeta?.label || subId);
 
-    exitTimerRef.current = setTimeout(() => {
-      setDisplayedCategory(id);
-      setActiveSlotIndex(0);
-      setIsFlashActive(false);
-      setTransitionPhase('entering');
-
-      enterRafRef.current = requestAnimationFrame(() => {
-        enterRafRef.current = requestAnimationFrame(() => {
-          setTransitionPhase('idle');
-        });
-      });
-    }, 150);
+    runRackTransition(dir, () => {
+      setDisplayedSubCategory(subId);
+    });
   };
 
   const handleOrderViaWhatsApp = (order: {
@@ -282,7 +364,12 @@ export default function HomePage() {
     const custom = customPhotos[order.item.id];
     const name = custom?.name || order.item.name;
     const color = custom?.colorName || order.item.colorName;
-    const catLabel = activeCategoryData.tabLabel || order.categoryId;
+    const subLabel = activeCategoryData.subCategories?.find(
+      (s) => s.id === (order.item.subCategory || displayedSubCategory)
+    )?.label;
+    const catLabel = subLabel
+      ? `${activeCategoryData.tabLabel} (${subLabel})`
+      : activeCategoryData.tabLabel || order.categoryId;
 
     let text = `Halo MIG Digital Printing, saya mau order custom / konsultasi desain edisi Lebaran & THR:\n\n`;
     text += `*Kategori:* ${catLabel}\n`;
@@ -365,6 +452,8 @@ export default function HomePage() {
           categories={categoryTabList}
           currentCategory={currentCategory}
           onSelectCategory={handleSelectCategory}
+          activeSubCategory={currentSubCategory}
+          onSelectSubCategory={handleSelectSubCategory}
           transitionPhase={transitionPhase}
           transitionDirection={transitionDirection}
           activeIndex={activeSlotIndex}
@@ -382,6 +471,7 @@ export default function HomePage() {
         isOpen={isDetailOpen}
         onClose={handleCloseDetail}
         categoryData={activeCategoryData}
+        activeSubCategory={displayedSubCategory}
         itemIndex={activeSlotIndex}
         onSelectIndex={setActiveSlotIndex}
         customPhotos={customPhotos}

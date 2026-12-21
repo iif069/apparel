@@ -29,7 +29,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { GarmentItem, CategoryData, ViewAngle, CustomPhotoData } from '@/types';
-import { CATEGORY_DETAILS, type DetailIconName } from '@/data/categoryDetails';
+import { getCategoryDetailContent, type DetailIconName } from '@/data/categoryDetails';
 import { STORE_CONFIG, getWhatsAppUrl } from '@/config/store';
 import { GarmentRotator } from './GarmentRotator';
 import { AngleTabs } from './AngleTabs';
@@ -61,6 +61,7 @@ interface DetailStageProps {
   isOpen: boolean;
   onClose: () => void;
   categoryData: CategoryData;
+  activeSubCategory?: string;
   itemIndex: number;
   onSelectIndex: (index: number) => void;
   customPhotos: Record<string, CustomPhotoData>;
@@ -77,6 +78,7 @@ export function DetailStage({
   isOpen,
   onClose,
   categoryData,
+  activeSubCategory,
   itemIndex,
   onSelectIndex,
   customPhotos,
@@ -101,7 +103,10 @@ export function DetailStage({
   const custom = customPhotos[currentItem?.id];
   const productName = custom?.name || currentItem?.name;
   const colorName = custom?.colorName || currentItem?.colorName;
-  const detailCopy = CATEGORY_DETAILS[categoryData.id] || CATEGORY_DETAILS.kaos;
+  const resolvedSubCategory = activeSubCategory || currentItem?.subCategory;
+  const activeSubLabel = categoryData.subCategories?.find((s) => s.id === resolvedSubCategory)?.label;
+  const displayCategoryLabel = activeSubLabel || categoryData.tabLabel;
+  const detailCopy = getCategoryDetailContent(categoryData.id, resolvedSubCategory);
 
   // Transisi halus saat membuka & menutup halaman detail + kelola fokus aksesibilitas
   useEffect(() => {
@@ -425,14 +430,14 @@ export function DetailStage({
               ? 'Pesan mulai 1 pcs hingga ratusan pcs — '
               : 'Pesan mulai 6 pcs hingga ratusan pcs — '}
             <a
-              href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya estimasi harga edisi Lebaran / THR untuk ${categoryData.tabLabel} (${productName})`)}
+              href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya estimasi harga edisi Lebaran / THR untuk ${displayCategoryLabel} (${productName})`)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>
                 trackWhatsAppClick({
                   location: 'detail_price_link',
                   categoryId: categoryData.id,
-                  categoryLabel: categoryData.tabLabel,
+                  categoryLabel: displayCategoryLabel,
                   itemId: currentItem.id,
                   itemName: productName,
                   colorName,
@@ -537,14 +542,14 @@ export function DetailStage({
 
           {/* Kanan: Tombol Chat WhatsApp CS */}
           <a
-            href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya dan konsultasi edisi Lebaran / THR untuk ${categoryData.tabLabel} (${productName})`)}
+            href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya dan konsultasi edisi Lebaran / THR untuk ${displayCategoryLabel} (${productName})`)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() =>
               trackWhatsAppClick({
                 location: 'detail_header_wa',
                 categoryId: categoryData.id,
-                categoryLabel: categoryData.tabLabel,
+                categoryLabel: displayCategoryLabel,
                 itemId: currentItem.id,
                 itemName: productName,
                 colorName,

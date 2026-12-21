@@ -117,3 +117,43 @@ export const CATEGORY_DETAILS: Record<CategoryId, CategoryDetailContent> = {
     ],
   },
 };
+
+export const SUBCATEGORY_DETAILS: Record<string, CategoryDetailContent> = {
+  'jersey:koko': {
+    audienceHeading: 'Cocok untuk Ramadan & Lebaran',
+    audiences: [
+      { icon: 'moon', label: 'Tarawih & Kajian Ramadan' },
+      { icon: 'users', label: 'Seragam Keluarga Lebaran' },
+      { icon: 'building', label: 'Seragam Kantor & Panitia Masjid' },
+    ],
+    reasonsHeading: 'Keunggulan & bahan',
+    reasons: [
+      {
+        icon: 'droplets',
+        title: 'Bahan jersey sejuk & cepat menyerap keringat',
+        summary: 'Ringan, adem, dan tidak mudah kusut saat dipakai tarawih, bukber, hingga silaturahmi seharian.',
+      },
+      {
+        icon: 'sparkles',
+        title: 'Kerah sanghai rapi dengan motif full printing',
+        summary: 'Potongan sopan khas baju koko berpadu warna cetak menyatu ke serat kain yang anti-luntur.',
+      },
+      {
+        icon: 'palette',
+        title: 'Bebas custom motif, warna & logo keluarga',
+        summary: 'Bisa pasang inisial keluarga, logo masjid atau kantor, serta pilihan lengan pendek/panjang.',
+      },
+    ],
+  },
+};
+
+export function getCategoryDetailContent(
+  categoryId: CategoryId,
+  subCategoryId?: string
+): CategoryDetailContent {
+  if (subCategoryId) {
+    const subDetail = SUBCATEGORY_DETAILS[`${categoryId}:${subCategoryId}`];
+    if (subDetail) return subDetail;
+  }
+  return CATEGORY_DETAILS[categoryId] || CATEGORY_DETAILS.kaos;
+}
