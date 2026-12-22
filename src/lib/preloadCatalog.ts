@@ -73,7 +73,8 @@ export function collectCatalogImageUrls(
  */
 export function collectSplitCatalogImageUrls(
   categories: Record<CategoryId, CategoryData>,
-  primaryCategory: CategoryId = 'kaos'
+  primaryCategory: CategoryId = 'jersey',
+  primarySubCategory?: string
 ): { primary: string[]; secondary: string[] } {
   const primary: string[] = [];
   const secondary: string[] = [];
@@ -87,10 +88,14 @@ export function collectSplitCatalogImageUrls(
     ...categoryIds.filter((id) => id !== primaryCategory),
   ];
 
-  // Tahap 1: Tampak depan & samping kategori utama
+  // Tahap 1: Tampak depan & samping kategori/sub-kategori utama
   if (categories[primaryCategory]) {
-    for (const item of categories[primaryCategory].rack) {
-      collectItemUrls(item, ['front', 'side'], primary, seen);
+    const primaryCat = categories[primaryCategory];
+    const hasSubs = Boolean(primaryCat.subCategories?.length && primarySubCategory);
+    for (const item of primaryCat.rack) {
+      const isPrimarySub =
+        !hasSubs || (item.subCategory || primaryCat.subCategories![0].id) === primarySubCategory;
+      collectItemUrls(item, ['front', 'side'], isPrimarySub ? primary : secondary, seen);
     }
   }
 

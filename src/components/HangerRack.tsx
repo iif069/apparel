@@ -346,17 +346,25 @@ export function HangerRack({
         </div>
       </div>
 
-      {/* 3. Callout Kiri & Kanan (Hanya di Layar Lebar xl+ agar Tidak Menutupi Baju Pinggir) */}
-      <aside className="hidden xl:flex flex-col absolute xl:left-8 2xl:left-12 top-1/2 -translate-y-1/2 z-0 pointer-events-none text-left">
-        <span className="font-serif italic text-3xl 2xl:text-4xl text-ink leading-tight">Rayakan</span>
-        <span className="font-sans font-black text-2xl 2xl:text-3xl text-ink tracking-tight">LEBARAN</span>
+      {/* 3. Callout Kiri & Kanan (Tampil di Desktop lg+ pada margin samping rak) */}
+      <aside className="hidden lg:flex flex-col absolute left-6 xl:left-8 2xl:left-12 top-1/2 -translate-y-1/2 z-0 pointer-events-none text-left">
+        <span className="font-serif italic text-2xl xl:text-3xl 2xl:text-4xl text-ink leading-tight">
+          Sambut
+        </span>
+        <span className="font-sans font-black text-xl xl:text-2xl 2xl:text-3xl text-ink tracking-tight">
+          RAMADAN
+        </span>
       </aside>
 
-      <aside className="hidden xl:flex flex-col absolute xl:right-8 2xl:right-12 top-1/2 -translate-y-1/2 z-0 pointer-events-none text-right">
-        <span className="font-serif italic text-3xl 2xl:text-4xl text-ink leading-tight">
-          {categoryData.id === 'kaos' ? 'Edisi THR' : 'Seragam Lebaran'}
+      <aside className="hidden lg:flex flex-col absolute right-6 xl:right-8 2xl:right-12 top-1/2 -translate-y-1/2 z-0 pointer-events-none text-right">
+        <span className="font-serif italic text-2xl xl:text-3xl 2xl:text-4xl text-ink leading-tight">
+          {categoryData.id === 'kaos'
+            ? 'Edisi THR'
+            : activeSubCategory === 'koko'
+            ? 'Jersey Koko'
+            : 'Edisi Ramadan'}
         </span>
-        <span className="font-sans font-black text-2xl 2xl:text-3xl text-ink tracking-tight">
+        <span className="font-sans font-black text-xl xl:text-2xl 2xl:text-3xl text-ink tracking-tight">
           {categoryData.id === 'kaos' ? 'SATUAN & GROSIR' : '6 PCS & GROSIR'}
         </span>
       </aside>

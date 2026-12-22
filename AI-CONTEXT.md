@@ -26,6 +26,41 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-23 (04:53 WIB) — Kembalikan Callout Desktop Versi Ramadan & Jadikan Jersey Koko Default
+* **Perintah Pengguna**:
+  * *"tapi di desktop sebelumnya ada tulisan yang tampil menawan kok sekarang gk ada ya? buat lagi tapi versi ramadan, dan jersey koko jadi default"*
+  * Konfirmasi default: saat pertama kali website dibuka langsung tampil **Jersey → Jersey Koko**.
+* **Perubahan Dilakukan**:
+  * `src/components/HangerRack.tsx`: Mengubah breakpoint callout samping kiri & kanan dari `hidden xl:flex` kembali ke `hidden lg:flex` (agar tampil juga di layar laptop `1024px–1279px` dengan skala font responsif) dan memperbarui teksnya ke versi Ramadan:
+    * Kiri: *Sambut* **RAMADAN**
+    * Kanan: *Jersey Koko* **6 PCS & GROSIR** (saat di `Jersey Koko`), *Edisi Ramadan* **6 PCS & GROSIR** (di `Jersey Olahraga` & `Kemeja`), atau *Edisi THR* **SATUAN & GROSIR** (di `Kaos`).
+  * `src/data/catalog.json`: Menempatkan `Jersey Koko` sebagai sub-pilihan pertama (`[koko, olahraga]`) di dalam `jersey.subCategories`.
+  * `src/app/page.tsx` & `src/lib/preloadCatalog.ts`: Mengubah default awal menjadi `jersey` → `koko` (`activeSlotIndex = 0`), sekaligus memprioritaskan preload foto depan & samping **Jersey Koko** saat pertama kali halaman dibuka (lalu kategori lain dimuat di latar belakang).
+  * `AGENTS.md`: Memperbarui keputusan desain Bagian 2 poin 4 sesuai default **Jersey → Jersey Koko** dan callout Ramadan `lg+`.
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 14.6s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`ok, push`).
+
+---
+
+### 2026-12-23 (04:31 WIB) — Pembuatan & Pemasangan Jersey Olahraga 02–06 (5 Model Racing Baru)
+* **Perintah Pengguna**:
+  * *"lanjut"* (melanjutkan sisa desain di `Downloads\jersey olahraga\`)
+* **Perubahan Dilakukan**:
+  * Menghasilkan tampilan gantungan **depan, belakang, dan samping hadap kiri** untuk 5 model racing berikutnya dari `Downloads\jersey olahraga\`, menghapus latar putih dengan flood-fill (termasuk proteksi khusus kain putih untuk varian Putih Hijau, `holeCount = 0`), mengkalibrasi poros tengah kait (`stemX ≈ 50.0%`) dan tinggi leher/kait (`topPct = 1.17%–1.30%`), serta mengonversi ke `.webp` transparan sesuai `RULES.md` Bagian 10:
+    * `public/products/jersey-sport-02-{front,side,back}.webp` — **Jersey Racing Putih Hijau** (`16.51.31.jpeg`)
+    * `public/products/jersey-sport-03-{front,side,back}.webp` — **Jersey Racing Oranye Hitam** (`16.51.31 (1).jpeg`)
+    * `public/products/jersey-sport-04-{front,side,back}.webp` — **Jersey Racing Ungu Hitam** (`16.51.31 (2).jpeg`)
+    * `public/products/jersey-sport-05-{front,side,back}.webp` — **Jersey Racing Merah Hitam** (`16.51.31 (4).jpeg`)
+    * `public/products/jersey-sport-06-{front,side,back}.webp` — **Jersey Racing Navy Stabilo** (`16.51.32.jpeg`)
+  * `src/data/catalog.json`: Menambahkan `jersey-sport-02` s/d `jersey-sport-06` ke sub-kategori `olahraga` (total sementara 10 model di rak `Jersey Olahraga`).
+  * `AGENTS.md`: Memperbarui Bagian 4 dengan daftar 6 model baru yang sudah selesai dan sisa 3 desain terakhir (`16.51.33.jpeg` Polo Hitam Zigzag, `16.51.33 (2).jpeg` Polo Merah Marun, `16.51.34 (1).jpeg` V-Neck Ungu Putih) yang menunggu reset kuota tool generator gambar (`HTTP 429`, ±4j57m -> ~09:25 WIB).
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 3.4s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`ok, push`).
+
+---
+
 ### 2026-12-22 (17:04 WIB) — Sederhanakan Nama Kategori, Hapus 3 Jersey Lama & Tambah Jersey Racing Stabilo
 * **Perintah Pengguna**:
   * *"namanya dibuat simpel aja, jadi kaos, jersey terus kemeja"*

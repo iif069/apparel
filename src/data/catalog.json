@@ -118,16 +118,16 @@
     "subtitle": "Warna cetak menyatu ke kain dan anti-luntur, bahan olahraga berpori yang ringan untuk ngabuburit, futsal Ramadan, & komunitas.",
     "subCategories": [
       {
-        "id": "olahraga",
-        "label": "Jersey Olahraga",
-        "kicker": "Custom Jersey Bukber & Turnamen Ramadan",
-        "subtitle": "Warna cetak menyatu ke kain dan anti-luntur, bahan olahraga berpori yang ringan untuk ngabuburit, futsal Ramadan, & komunitas."
-      },
-      {
         "id": "koko",
         "label": "Jersey Koko",
         "kicker": "Jersey Koko Ramadan & Seragam Keluarga",
         "subtitle": "Potongan koko kerah sanghai yang rapi berpadu bahan jersey printing sejuk & anti-luntur, nyaman untuk tarawih, bukber, dan Lebaran."
+      },
+      {
+        "id": "olahraga",
+        "label": "Jersey Olahraga",
+        "kicker": "Custom Jersey Bukber & Turnamen Ramadan",
+        "subtitle": "Warna cetak menyatu ke kain dan anti-luntur, bahan olahraga berpori yang ringan untuk ngabuburit, futsal Ramadan, & komunitas."
       }
     ],
     "rack": [
@@ -200,6 +200,76 @@
         "side": "/products/jersey-sport-01-side.webp",
         "front": "/products/jersey-sport-01-front.webp",
         "back": "/products/jersey-sport-01-back.webp"
+      },
+      {
+        "id": "jersey-sport-02",
+        "subCategory": "olahraga",
+        "name": "Jersey Racing Putih Hijau",
+        "colorName": "Putih Hijau · Edisi Racing",
+        "hex": "#F4F5F6",
+        "highlight": "#1FA65A",
+        "shadow": "#141619",
+        "accent": "#1FA65A",
+        "price": 110000,
+        "side": "/products/jersey-sport-02-side.webp",
+        "front": "/products/jersey-sport-02-front.webp",
+        "back": "/products/jersey-sport-02-back.webp"
+      },
+      {
+        "id": "jersey-sport-03",
+        "subCategory": "olahraga",
+        "name": "Jersey Racing Oranye Hitam",
+        "colorName": "Oranye Hitam · Edisi Racing",
+        "hex": "#F36D1B",
+        "highlight": "#FF8C3B",
+        "shadow": "#1C1E22",
+        "accent": "#FFFFFF",
+        "price": 110000,
+        "side": "/products/jersey-sport-03-side.webp",
+        "front": "/products/jersey-sport-03-front.webp",
+        "back": "/products/jersey-sport-03-back.webp"
+      },
+      {
+        "id": "jersey-sport-04",
+        "subCategory": "olahraga",
+        "name": "Jersey Racing Ungu Hitam",
+        "colorName": "Ungu Hitam · Edisi Racing",
+        "hex": "#5B2D91",
+        "highlight": "#7A47B8",
+        "shadow": "#1A1B1F",
+        "accent": "#D4D6DC",
+        "price": 110000,
+        "side": "/products/jersey-sport-04-side.webp",
+        "front": "/products/jersey-sport-04-front.webp",
+        "back": "/products/jersey-sport-04-back.webp"
+      },
+      {
+        "id": "jersey-sport-05",
+        "subCategory": "olahraga",
+        "name": "Jersey Racing Merah Hitam",
+        "colorName": "Merah Hitam · Edisi Racing",
+        "hex": "#C81E24",
+        "highlight": "#E53935",
+        "shadow": "#191B1F",
+        "accent": "#FFFFFF",
+        "price": 110000,
+        "side": "/products/jersey-sport-05-side.webp",
+        "front": "/products/jersey-sport-05-front.webp",
+        "back": "/products/jersey-sport-05-back.webp"
+      },
+      {
+        "id": "jersey-sport-06",
+        "subCategory": "olahraga",
+        "name": "Jersey Racing Navy Stabilo",
+        "colorName": "Navy Stabilo · Edisi Racing",
+        "hex": "#1B2B48",
+        "highlight": "#C8E619",
+        "shadow": "#111827",
+        "accent": "#C8E619",
+        "price": 110000,
+        "side": "/products/jersey-sport-06-side.webp",
+        "front": "/products/jersey-sport-06-front.webp",
+        "back": "/products/jersey-sport-06-back.webp"
       },
       {
         "id": "jersey-koko-01",

@@ -21,13 +21,13 @@ import {
 } from '@/lib/analytics';
 
 export default function HomePage() {
-  const [currentCategory, setCurrentCategory] = useState<CategoryId>('kaos');
-  const [displayedCategory, setDisplayedCategory] = useState<CategoryId>('kaos');
-  const [currentSubCategory, setCurrentSubCategory] = useState<string>('olahraga');
-  const [displayedSubCategory, setDisplayedSubCategory] = useState<string>('olahraga');
+  const [currentCategory, setCurrentCategory] = useState<CategoryId>('jersey');
+  const [displayedCategory, setDisplayedCategory] = useState<CategoryId>('jersey');
+  const [currentSubCategory, setCurrentSubCategory] = useState<string>('koko');
+  const [displayedSubCategory, setDisplayedSubCategory] = useState<string>('koko');
   const [transitionPhase, setTransitionPhase] = useState<'idle' | 'exiting' | 'entering'>('idle');
   const [transitionDirection, setTransitionDirection] = useState<'forward' | 'backward'>('forward');
-  const [activeSlotIndex, setActiveSlotIndex] = useState(3); // Kaos Biru Muda (04 / 07)
+  const [activeSlotIndex, setActiveSlotIndex] = useState(0); // Jersey Koko Ungu (01 / 07)
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
 
@@ -55,7 +55,8 @@ export default function HomePage() {
 
   // 1. Muat data lokal, cek parameter URL (?cat=kaos|jersey|kemeja, ?item=, ?admin=), & preload aset
   useEffect(() => {
-    let initialCat: CategoryId = 'kaos';
+    let initialCat: CategoryId = 'jersey';
+    let initialSub = 'koko';
 
     try {
       const savedPhotos = localStorage.getItem('mig-apparel-custom-photos');
@@ -77,7 +78,7 @@ export default function HomePage() {
       const rawCatParam = params.get('cat') || params.get('kategori');
       const rawSubParam = params.get('sub');
       const paramCat = resolveCategoryFromParam(rawCatParam);
-      let initialSub = resolveSubCategoryFromParams(rawCatParam, rawSubParam) || 'olahraga';
+      initialSub = resolveSubCategoryFromParams(rawCatParam, rawSubParam) || 'koko';
 
       if (paramCat && INITIAL_CATEGORIES[paramCat]) {
         initialCat = paramCat;
@@ -88,6 +89,9 @@ export default function HomePage() {
           setDisplayedSubCategory(initialSub);
         }
         setActiveSlotIndex(paramCat === 'kaos' ? 3 : 0);
+      } else {
+        setCurrentSubCategory(initialSub);
+        setDisplayedSubCategory(initialSub);
       }
 
       // Cek parameter ?item= (bisa berupa ID produk atau nomor urut 1-based/0-based)
@@ -103,7 +107,7 @@ export default function HomePage() {
           }
           const subRack =
             INITIAL_CATEGORIES[initialCat].subCategories?.length
-              ? fullRack.filter((it) => (it.subCategory || 'olahraga') === initialSub)
+              ? fullRack.filter((it) => (it.subCategory || 'koko') === initialSub)
               : fullRack;
           const byId = subRack.findIndex((it) => it.id.toLowerCase() === itemParam.toLowerCase());
           if (byId >= 0) {
@@ -112,7 +116,7 @@ export default function HomePage() {
         } else {
           const subRack =
             INITIAL_CATEGORIES[initialCat].subCategories?.length
-              ? fullRack.filter((it) => (it.subCategory || 'olahraga') === initialSub)
+              ? fullRack.filter((it) => (it.subCategory || 'koko') === initialSub)
               : fullRack;
           const parsedIdx = Number(itemParam);
           if (!Number.isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < subRack.length) {
@@ -129,12 +133,20 @@ export default function HomePage() {
     }
 
     // Catat kunjungan kategori awal ke analitik
-    const initCatData = INITIAL_CATEGORIES[initialCat] || INITIAL_CATEGORIES.kaos;
-    trackCategoryView(initialCat, initCatData.tabLabel);
+    const initCatData = INITIAL_CATEGORIES[initialCat] || INITIAL_CATEGORIES.jersey;
+    const initLabel =
+      initialCat === 'jersey'
+        ? initCatData.subCategories?.find((s) => s.id === initialSub)?.label || initCatData.tabLabel
+        : initCatData.tabLabel;
+    trackCategoryView(initialCat, initLabel);
 
-    // Preload gambar utama kategori yang dibuka terlebih dahulu, lalu lanjutkan aset lain di latar belakang
+    // Preload gambar utama kategori/sub-kategori yang dibuka terlebih dahulu, lalu lanjutkan aset lain di latar belakang
     let cancelled = false;
-    const { primary, secondary } = collectSplitCatalogImageUrls(INITIAL_CATEGORIES, initialCat);
+    const { primary, secondary } = collectSplitCatalogImageUrls(
+      INITIAL_CATEGORIES,
+      initialCat,
+      initialCat === 'jersey' ? initialSub : undefined
+    );
     setPreloadProgress({ loaded: 0, total: primary.length });
 
     preloadAllCatalogImages(primary, (loaded, total) => {
