@@ -26,6 +26,40 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-22 (17:04 WIB) — Sederhanakan Nama Kategori, Hapus 3 Jersey Lama & Tambah Jersey Racing Stabilo
+* **Perintah Pengguna**:
+  * *"namanya dibuat simpel aja, jadi kaos, jersey terus kemeja"*
+  * *"terus ganti jersey yang kuning, putih, sama yang ssb"*
+  * *"terus produknya tambah, filenya ada di unduhan folder jersey olahraga"*
+* **Perubahan Dilakukan**:
+  * `src/data/catalog.json`:
+    * Menyederhanakan `tabLabel` kategori utama menjadi **Kaos**, **Jersey**, dan **Kemeja**.
+    * Menghapus 3 model lama di sub-kategori `olahraga`: `jersey-04` (Kuning Oranye), `jersey-05` (Putih Navy), dan `jersey-07` (Toska Hijau · Sampel SSB).
+    * Menambahkan `jersey-sport-01` (**Jersey Racing Stabilo**, dari `Downloads\jersey olahraga\16.51.30.jpeg`).
+  * `public/products/jersey-sport-01-{front,side,back}.webp` *(baru)*: Membuat dan mengkalibrasi aset `.webp` transparan (poros kait `stemX ≈ 50%`, tampak samping hadap kiri kawat lurus sesuai `RULES.md` Bagian 10).
+  * `AGENTS.md`: Memperbarui nama tab sederhana (`Kaos`, `Jersey`, `Kemeja`) dan mencatat status 8 desain sisa di `Downloads\jersey olahraga\` yang masih tertahan batas kuota generator gambar (`HTTP 429`, reset ±4j47m; dengan 2 foto parsial tersimpan di direktori brain: `velocity_jersey_back_hanger_1797933625994.jpg` dan `racing_jersey_front_hanger_1797933628958.jpg`).
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 14.1s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push dulu`).
+
+---
+
+### 2026-12-22 (16:51 WIB) — Penyelesaian & Pemasangan Aset Foto Jersey Koko 05–07 (Lengan Panjang)
+* **Perintah Pengguna**:
+  * *"lanjut"* (melanjutkan 3 model lengan panjang sisanya dari `Downloads\jersey koko\`)
+* **Perubahan Dilakukan**:
+  * Menghasilkan tampilan gantungan **depan, belakang, dan samping hadap kiri** untuk 3 model lengan panjang tersisa, menghapus latar putih, mengkalibrasi poros tengah kait (`stemX = 50.0%`) dan tinggi leher/kait (`topPct = 1.17%–1.30%`), serta mengonversi ke `.webp` transparan sesuai `RULES.md` Bagian 10:
+    * `public/products/jersey-koko-05-{front,side,back}.webp` — **Jersey Koko Navy Krem** (Lengan Panjang, dari `05.29.27 (2).jpeg`)
+    * `public/products/jersey-koko-06-{front,side,back}.webp` — **Jersey Koko Zaitun Krem** (Lengan Panjang, dari `05.29.27 (3).jpeg`)
+    * `public/products/jersey-koko-07-{front,side,back}.webp` — **Jersey Koko Ungu Lavender** (Lengan Panjang, dari `05.29.28.jpeg`)
+  * `src/data/catalog.json`: Menambahkan `jersey-koko-05` s/d `jersey-koko-07` sehingga seluruh 7 model Jersey Koko (3 lengan pendek + 4 lengan panjang) lengkap di katalog.
+  * `AGENTS.md`: Memperbarui Bagian 4 menjadi status selesai penuh (7 model / 21 file `.webp`).
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 2.3s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push dulu`).
+
+---
+
 ### 2026-12-22 (06:00 WIB) — Pembuatan `AGENTS.md` & Commit + Push ke `origin/main`
 * **Perintah Pengguna**:
   * *"push dulu dan buat agents.md untuk catat keputusan atau kontek"*
@@ -49,7 +83,7 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
   * Catatan sisa 3 model di `Downloads\jersey koko\` (`05.29.27 (2).jpeg` Navy Krem — tampak depan sudah tersimpan di brain directory, `05.29.27 (3).jpeg` Hijau Zaitun, `05.29.28.jpeg` Ungu Lavender): tertahan batas kuota harian model generator gambar (`HTTP 429`, reset ~5 jam), siap dilanjutkan setelah kuota tersedia kembali.
 * **Verifikasi & Status Git**:
   * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 4.0s`, static export 4/4 halaman, `Exporting (2/2)`).
-  * Status Git: **Belum di-commit / belum di-push** (menunggu verifikasi pengguna di `localhost:3000`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push dulu`).
 
 ---
 

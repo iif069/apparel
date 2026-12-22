@@ -1,7 +1,7 @@
 {
   "kaos": {
     "id": "kaos",
-    "tabLabel": "Kaos sablon",
+    "tabLabel": "Kaos",
     "heroTitle": "APPAREL",
     "watermark": "APPAREL",
     "kicker": "Kaos Keluarga Lebaran & Edisi THR",
@@ -111,7 +111,7 @@
   },
   "jersey": {
     "id": "jersey",
-    "tabLabel": "Jersey printing",
+    "tabLabel": "Jersey",
     "heroTitle": "JERSEY",
     "watermark": "JERSEY",
     "kicker": "Custom Jersey Bukber & Turnamen Ramadan",
@@ -174,34 +174,6 @@
         "back": "/products/jersey-03-back.webp"
       },
       {
-        "id": "jersey-04",
-        "subCategory": "olahraga",
-        "name": "Jersey Kuning Oranye",
-        "colorName": "Kuning Oranye Hitam",
-        "hex": "#f59e0b",
-        "highlight": "#fbbf24",
-        "shadow": "#92400e",
-        "accent": "#1e293b",
-        "price": 100000,
-        "side": "/products/jersey-04-side.webp",
-        "front": "/products/jersey-04-front.webp",
-        "back": "/products/jersey-04-back.webp"
-      },
-      {
-        "id": "jersey-05",
-        "subCategory": "olahraga",
-        "name": "Jersey Putih Navy",
-        "colorName": "Putih Navy Neon",
-        "hex": "#232d3f",
-        "highlight": "#84cc16",
-        "shadow": "#111722",
-        "accent": "#a3e635",
-        "price": 100000,
-        "side": "/products/jersey-05-side.webp",
-        "front": "/products/jersey-05-front.webp",
-        "back": "/products/jersey-05-back.webp"
-      },
-      {
         "id": "jersey-06",
         "subCategory": "olahraga",
         "name": "Jersey Hitam Hijau",
@@ -216,18 +188,18 @@
         "back": "/products/jersey-06-back.webp"
       },
       {
-        "id": "jersey-07",
+        "id": "jersey-sport-01",
         "subCategory": "olahraga",
-        "name": "Jersey Toska Hijau",
-        "colorName": "Toska Hijau · Sampel SSB",
-        "hex": "#1e7d6b",
-        "highlight": "#2eb398",
-        "shadow": "#0d4a3e",
-        "accent": "#eab308",
-        "price": 100000,
-        "side": "/products/jersey-07-side.webp",
-        "front": "/products/jersey-07-front.webp",
-        "back": "/products/jersey-07-back.webp"
+        "name": "Jersey Racing Stabilo",
+        "colorName": "Stabilo Hitam · Edisi Racing",
+        "hex": "#C8E619",
+        "highlight": "#DDF24B",
+        "shadow": "#1C1E22",
+        "accent": "#FFFFFF",
+        "price": 110000,
+        "side": "/products/jersey-sport-01-side.webp",
+        "front": "/products/jersey-sport-01-front.webp",
+        "back": "/products/jersey-sport-01-back.webp"
       },
       {
         "id": "jersey-koko-01",
@@ -284,6 +256,48 @@
         "side": "/products/jersey-koko-04-side.webp",
         "front": "/products/jersey-koko-04-front.webp",
         "back": "/products/jersey-koko-04-back.webp"
+      },
+      {
+        "id": "jersey-koko-05",
+        "subCategory": "koko",
+        "name": "Jersey Koko Navy Krem",
+        "colorName": "Navy Krem · Lengan Panjang",
+        "hex": "#1B263B",
+        "highlight": "#DFD4C4",
+        "shadow": "#0F1624",
+        "accent": "#C7B69E",
+        "price": 125000,
+        "side": "/products/jersey-koko-05-side.webp",
+        "front": "/products/jersey-koko-05-front.webp",
+        "back": "/products/jersey-koko-05-back.webp"
+      },
+      {
+        "id": "jersey-koko-06",
+        "subCategory": "koko",
+        "name": "Jersey Koko Zaitun Krem",
+        "colorName": "Hijau Zaitun Krem · Lengan Panjang",
+        "hex": "#2E3A2F",
+        "highlight": "#DDD1BE",
+        "shadow": "#1A221B",
+        "accent": "#A79D88",
+        "price": 125000,
+        "side": "/products/jersey-koko-06-side.webp",
+        "front": "/products/jersey-koko-06-front.webp",
+        "back": "/products/jersey-koko-06-back.webp"
+      },
+      {
+        "id": "jersey-koko-07",
+        "subCategory": "koko",
+        "name": "Jersey Koko Ungu Lavender",
+        "colorName": "Ungu Lavender · Lengan Panjang",
+        "hex": "#3B2259",
+        "highlight": "#C7C3D4",
+        "shadow": "#231236",
+        "accent": "#8D77AB",
+        "price": 125000,
+        "side": "/products/jersey-koko-07-side.webp",
+        "front": "/products/jersey-koko-07-front.webp",
+        "back": "/products/jersey-koko-07-back.webp"
       }
     ]
   },
