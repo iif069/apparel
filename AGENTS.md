@@ -40,6 +40,7 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
    - Seluruh aset (`front`, `back`, `side`) berlatar transparan RGBA `.webp` dengan poros kait tepat di `stemX = 50.0%` dan tinggi leher/kait yang seragam (`topPct ≈ 1.17%–1.30%`, `neckY ≈ 9.5%`).
 6. **Tema Aktif & Musik Latar**:
    - Copywriting bertema **Ramadan, Lebaran & Edisi THR**; musik latar menggunakan `/bg-music-ramadan.mp3`.
+   - Musik latar hanya boleh berputar saat halaman website sedang dibuka & aktif; wajib otomatis jeda saat pengguna pindah tab, pindah aplikasi, atau mengunci layar (`visibilitychange`, `blur`, `pagehide`, `freeze`).
 7. **Arsitektur Tetap Next.js Static Export**:
    - Tetap pertahankan Next.js (`output: 'export'`) — tidak perlu migrasi ke React SPA biasa agar HTML awal tetap pre-rendered untuk SEO/preview link sekaligus tetap bisa di-host statis dengan ringan.
 
@@ -57,5 +58,5 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
 - **Jersey Olahraga**:
   - Model lama `jersey-04` (Kuning Oranye), `jersey-05` (Putih Navy), dan `jersey-07` (Toska Hijau · Sampel SSB) sudah dihapus dari `src/data/catalog.json` (menyisakan 4 model lama: `jersey-01`, `jersey-02`, `jersey-03`, `jersey-06`).
   - Dari 9 desain baru di `Downloads\jersey olahraga\`:
-    - 6 model (`jersey-sport-01` s/d `jersey-sport-06`, total 18 file `.webp` depan/samping/belakang) sudah selesai penuh dan terpasang di `src/data/catalog.json`: Stabilo (`16.51.30.jpeg`), Putih Hijau (`16.51.31.jpeg`), Oranye Hitam (`16.51.31 (1).jpeg`), Ungu Hitam (`16.51.31 (2).jpeg`), Merah Hitam (`16.51.31 (4).jpeg`), dan Navy Stabilo (`16.51.32.jpeg`).
-    - 3 desain tersisa menunggu reset kuota tool generator gambar (`HTTP 429`, ±4j57m): `16.51.33.jpeg` Polo Hitam Zigzag, `16.51.33 (2).jpeg` Polo Merah Marun, dan `16.51.34 (1).jpeg` V-Neck Ungu Putih.
+    - 6 model (`jersey-sport-01` s/d `jersey-sport-06`, total 18 file `.webp` depan/samping/belakang) sudah selesai penuh dan terpasang di `src/data/catalog.json`: Stabilo (`16.51.30.jpeg`), Putih Hijau (`16.51.31.jpeg`), Oranye Hitam (`16.51.31 (1).jpeg`), Ungu Hitam (`16.51.31 (2).jpeg`), Merah Hitam (`16.51.31 (4).jpeg`), dan Navy Stabilo (`16.51.32.jpeg`). Total rak `Jersey Olahraga` kini berisi 10 model dan sudah dinilai cukup oleh pengguna.
+    - 3 desain tersisa disimpan sebagai **cadangan opsional** di `Downloads\jersey olahraga\` (jika sewaktu-waktu ingin ditambahkan/ditukar): `16.51.33.jpeg` Polo Hitam Zigzag, `16.51.33 (2).jpeg` Polo Merah Marun, dan `16.51.34 (1).jpeg` V-Neck Ungu Putih.

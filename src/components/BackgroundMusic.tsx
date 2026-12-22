@@ -10,16 +10,68 @@ interface BackgroundMusicProps {
 export function BackgroundMusic({ soundEnabled }: BackgroundMusicProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const userEnabledRef = useRef(false);
+  const soundEnabledRef = useRef(soundEnabled);
+  soundEnabledRef.current = soundEnabled;
 
   useEffect(() => {
     // Inisialisasi audio musik latar edisi Ramadan (the_mountain-ramadan-485571.mp3; bg-music.mp3 tetap disimpan sebagai cadangan)
-    // Musik hanya berputar saat pengunjung mengklik tombol BGM secara langsung
+    // Musik hanya berputar saat pengunjung mengklik tombol BGM dan website sedang aktif di layar
     const audio = new Audio('/bg-music-ramadan.mp3');
     audio.loop = true;
     audio.volume = 0.22; // Volume lembut & elegan standar ambient lounge
     audioRef.current = audio;
 
+    const pausePlayback = () => {
+      if (!audio.paused) {
+        audio.pause();
+      }
+      setIsPlaying(false);
+    };
+
+    const resumeIfAllowed = () => {
+      if (
+        !userEnabledRef.current ||
+        !soundEnabledRef.current ||
+        document.visibilityState !== 'visible'
+      ) {
+        return;
+      }
+      if (audio.paused) {
+        audio
+          .play()
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch(() => {
+            userEnabledRef.current = false;
+            setIsPlaying(false);
+          });
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState !== 'visible') {
+        pausePlayback();
+      } else if (typeof document.hasFocus !== 'function' || document.hasFocus()) {
+        resumeIfAllowed();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    document.addEventListener('freeze', pausePlayback);
+    window.addEventListener('pagehide', pausePlayback);
+    window.addEventListener('blur', pausePlayback);
+    window.addEventListener('focus', resumeIfAllowed);
+    window.addEventListener('pageshow', resumeIfAllowed);
+
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      document.removeEventListener('freeze', pausePlayback);
+      window.removeEventListener('pagehide', pausePlayback);
+      window.removeEventListener('blur', pausePlayback);
+      window.removeEventListener('focus', resumeIfAllowed);
+      window.removeEventListener('pageshow', resumeIfAllowed);
       audio.pause();
       audio.src = '';
     };
@@ -28,21 +80,32 @@ export function BackgroundMusic({ soundEnabled }: BackgroundMusicProps) {
   // Jeda musik jika suara dinonaktifkan
   useEffect(() => {
     if (!audioRef.current) return;
-    if (!soundEnabled && isPlaying) {
-      audioRef.current.pause();
+    if (!soundEnabled) {
+      userEnabledRef.current = false;
+      if (!audioRef.current.paused) {
+        audioRef.current.pause();
+      }
       setIsPlaying(false);
     }
-  }, [soundEnabled, isPlaying]);
+  }, [soundEnabled]);
 
   const toggleMusic = () => {
     if (!audioRef.current) return;
     if (isPlaying) {
+      userEnabledRef.current = false;
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play().then(() => {
-        setIsPlaying(true);
-      }).catch(() => {});
+      userEnabledRef.current = true;
+      audioRef.current
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch(() => {
+          userEnabledRef.current = false;
+          setIsPlaying(false);
+        });
     }
   };
 

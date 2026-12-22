@@ -26,6 +26,18 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-23 (05:03 WIB) — Musik Latar Otomatis Jeda Saat Pindah Aplikasi & Catat 3 Desain sebagai Cadangan
+* **Perintah Pengguna**:
+  * *"sisa 3, simpan sebagai cadangan aja, oh ya kalau lagu di aktifkan itu mau pindah aplikasi juga lagunya tetap nyala, harusnya nyala pas saat website dibuka aja"*
+* **Perubahan Dilakukan**:
+  * `src/components/BackgroundMusic.tsx`: Menambahkan listener siklus aktif halaman (`visibilitychange`, `blur`, `pagehide`, `freeze` untuk jeda otomatis saat pindah aplikasi, pindah tab, atau mengunci layar; serta `focus` / `pageshow` / `visibilitychange` visible untuk melanjutkan kembali saat kembali ke website selama tombol **Musik** masih diaktifkan pengguna).
+  * `AGENTS.md`: Menambahkan aturan auto-pause musik latar dan menandai 3 desain sisa (`16.51.33.jpeg` Polo Hitam Zigzag, `16.51.33 (2).jpeg` Polo Merah Marun, `16.51.34 (1).jpeg` V-Neck Ungu Putih) sebagai cadangan opsional karena rak Jersey Olahraga (10 model) sudah cukup.
+* **Verifikasi & Status Git**:
+  * `npm run lint` lulus (`No ESLint warnings or errors`) dan `npm run build` lulus (`✓ Compiled successfully in 8.7s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
 ### 2026-12-23 (04:53 WIB) — Kembalikan Callout Desktop Versi Ramadan & Jadikan Jersey Koko Default
 * **Perintah Pengguna**:
   * *"tapi di desktop sebelumnya ada tulisan yang tampil menawan kok sekarang gk ada ya? buat lagi tapi versi ramadan, dan jersey koko jadi default"*
