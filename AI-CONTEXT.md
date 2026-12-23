@@ -26,6 +26,26 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-23 (11:58 WIB) — Poles UI/UX Panggung Utama: Kurangi Kepadatan Tombol, Rapikan Footer & Ritme Vertikal
+* **Perintah Pengguna**:
+  * *"Dari segi ui ux, untuk tampilan visual nya gimana? Terlalu banyak tombol kah?"* → *"Semua aja hehe"* (menerapkan seluruh rekomendasi audit UI/UX dari screenshot HP).
+* **Perubahan Dilakukan**:
+  * `src/components/BackgroundMusic.tsx`: Meringkas tombol musik menjadi tombol ikon bulat `44×44px` di HP (`< 640px`) dan menghapus ikon speaker ganda yang redundan di desktop (`hidden sm:inline` untuk label `Musik`).
+  * `src/components/HangerRack.tsx`:
+    * Menenangkan border CTA **`Desain custom? Chat via WhatsApp`** (mobile atas & desktop kiri bawah) menggunakan border netral presisi `border-line` tanpa animasi ring berputar agar fokus utama tetap tertuju pada baju & tombol **`Lihat detail →`**.
+    * Mengubah pil sub-kategori (**Jersey Koko** | **Jersey Olahraga**) menjadi *recessed segmented control* (`bg-ink/[0.055]` + tab aktif putih) agar tidak bertumpuk sebagai dua bar pill hitam dengan kategori utama.
+    * Meringkas petunjuk interaksi menjadi 1 baris plus penghitung posisi koleksi `tabular-nums` (`01 / 07`).
+    * Memindahkan bar kategori HP (`Kaos | Jersey | Kemeja`) ke dock bawah tepat di atas footer untuk menyeimbangkan ritme vertikal panggung tengah sekaligus menempatkan navigasi utama di zona jempol bawah.
+    * Menyesuaikan posisi & skala watermark (`-translate-y-14 md:-translate-y-16`, `text-[22vw] ...`) serta memperbaiki logika callout kanan desktop agar kategori **Kemeja** menampilkan *Edisi Ramadan* (bukan *Jersey Koko*).
+    * Menghapus teks tambahan berulang pada subjudul kartu footer agar keterangan warna & lengan (seperti `Ungu Gelap · Lengan Pendek`) tampil utuh tanpa terpotong elipsis di layar `390px`.
+  * `AGENTS.md`: Memperbarui keputusan desain terkait CTA tenang tanpa ring berputar, gaya sub-kategori *recessed*, dan kondisi callout desktop.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit` lulus, `npm run lint` lulus (`No ESLint warnings or errors`), dan `npm run build` lulus (`✓ Compiled successfully in 6.1s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Verifikasi visual browser pada `390×844`, `375×667`, dan `1280×800` mengonfirmasi `0px` pergeseran antar kategori, `0px` overflow di `375×667`, subjudul footer tampil utuh di `390px`, dan callout *Kemeja* tampil benar di desktop.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2026-12-23 (11:21 WIB) — Seragamkan Tinggi Rak Saat Berpindah Kategori (Kaos, Jersey, Kemeja) di HP
 * **Perintah Pengguna**:
   * *"Perpindahan dari kaos Jersey kemeja, tinggi nya gk sama di hp. Soalnya kan yang Jersey ada pilihan Jersey olahraga sama koko ya, jadinya lebih kebawah, kalau dibuat seragam bisa gak tinggi nya"*

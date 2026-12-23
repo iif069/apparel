@@ -25,8 +25,8 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
 ## 2. Keputusan Desain & Teknis Aktif
 1. **Tanpa Efek Liquid Glass**:
    - Dilarang memakai efek `.liquid-glass` / prisma optik. Gunakan permukaan standar MIG UI (`bg-surface/95 backdrop-blur-md`, `border-line`, `.glass` di topbar desktop).
-2. **CTA Tanpa Shadow Ungu**:
-   - Gunakan bayangan netral (`shadow-[0_6px_24px_rgba(0,0,0,0.08)]` atau `shadow-sm`), bukan shadow ungu.
+2. **CTA Tanpa Shadow Ungu & Ring Berputar**:
+   - Gunakan bayangan netral (`shadow-[0_6px_24px_rgba(0,0,0,0.08)]` atau `shadow-sm`) dengan border tipis `border-line` tanpa animasi ring berputar, agar fokus utama tetap tertuju pada produk dan tombol ungu `Lihat detail →`.
    - Teks CTA custom seragam: `Desain custom? Chat via WhatsApp`. Desktop hanya boleh punya 1 CTA di kiri bawah footer rak; banner tengah atas khusus mobile (`md:hidden`).
 3. **Ikon Seragam & Bebas Emoji**:
    - Dilarang memakai emoji Unicode di UI/toast/badge. Semua ikon dari `lucide-react`.
@@ -34,8 +34,8 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
 4. **Kategori Jersey Dibagi 2 Sub-Bagian & Default Halaman Utama (Edisi Ramadan)**:
    - Navbar utama tetap 3 tab (`Kaos`, `Jersey`, `Kemeja`) agar tampilan desktop & mobile (`grid-cols-3`) tetap ringkas dan lega.
    - Halaman utama saat pertama dibuka langsung mengarah ke `Jersey` → `Jersey Koko` (pilihan pertama di segmented pill `Jersey Koko` & `Jersey Olahraga`), tetap mendukung deep link `?cat=kaos`, `?cat=jersey&sub=olahraga`, atau `?cat=kemeja`.
-   - Pil sub-kategori (`Jersey Koko` & `Jersey Olahraga`) berbagi slot tinggi tetap `h-[54px]` di bawah rak bersama tombol *Flash* agar tinggi rak, posisi rel gantungan, dan tombol kategori HP tetap seragam 100% saat berpindah antara `Kaos`, `Jersey`, dan `Kemeja`.
-   - Callout desktop kiri & kanan (`hidden lg:flex`) bertema Ramadan (`Sambut RAMADAN` di kiri; `Jersey Koko` / `Edisi Ramadan` / `Edisi THR` di kanan).
+   - Pil sub-kategori (`Jersey Koko` & `Jersey Olahraga`) berbagi slot tinggi tetap `h-[54px]` di bawah rak bersama tombol *Flash* dengan gaya *recessed segmented control* (`bg-ink/[0.055]` + tab aktif putih) agar tidak bersaing visual dengan bar kategori utama (`Kaos | Jersey | Kemeja`) di dock bawah serta menjaga tinggi rak seragam 100%.
+   - Callout desktop kiri & kanan (`hidden lg:flex`) bertema Ramadan (`Sambut RAMADAN` di kiri; `Jersey Koko` khusus saat di `Jersey` → `koko`, `Edisi Ramadan` di `Jersey Olahraga` & `Kemeja`, atau `Edisi THR` di `Kaos`).
 5. **Standar Foto Produk & Kait Gantungan (`RULES.md` Bagian 10)**:
    - Semua foto tampak samping (`*-side.webp`) **wajib menghadap ke kiri** dengan batang kawat tipis tampak samping (*edge-on*), tanpa kait lengkung `?`.
    - Seluruh aset (`front`, `back`, `side`) berlatar transparan RGBA `.webp` dengan poros kait tepat di `stemX = 50.0%` dan tinggi leher/kait yang seragam (`topPct ≈ 1.17%–1.30%`, `neckY ≈ 9.5%`).

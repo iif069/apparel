@@ -80,6 +80,10 @@ export function HangerRack({
   const activeCustom = customPhotos[activeItem?.id];
   const activeColorName = activeCustom?.colorName || activeItem?.colorName || '';
   const activeName = activeCustom?.name || activeItem?.name;
+  const rackCounterText =
+    items.length > 0
+      ? `${String(Math.min(displayIndex + 1, items.length)).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`
+      : '00 / 00';
   const hasFlashEffect = Boolean(
     activeItem &&
       (activeItem.isReflective ||
@@ -278,7 +282,7 @@ export function HangerRack({
 
   return (
     <section className="relative w-full flex-1 flex flex-col justify-between overflow-x-clip bg-page select-none min-h-0">
-      {/* 1. Banner CTA Desain Custom di Atas Rak (Hanya Tampil di Mobile, Fokus Utama Ajakan ke WA) */}
+      {/* 1. Banner CTA Desain Custom di Atas Rak (Hanya Tampil di Mobile, Selaras Token Pill MIG UI) */}
       <div className="w-full px-4 pt-2 pb-0.5 z-20 flex justify-center flex-shrink-0 md:hidden">
         <a
           href={getWhatsAppUrl(STORE_CONFIG.whatsapp.customDesignMessage)}
@@ -294,54 +298,51 @@ export function HangerRack({
               colorName: activeColorName,
             })
           }
-          className="press relative inline-flex rounded-full p-[2px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] cursor-pointer group"
+          className="press inline-flex items-center gap-2.5 min-h-[44px] px-4 py-2 rounded-full bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 shadow-[0_6px_24px_rgba(0,0,0,0.08)] text-[13px] font-semibold text-ink hover:text-brand transition-colors cursor-pointer"
           title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
         >
-          <span aria-hidden="true" className="cta-loop-ring pointer-events-none" />
-          <span className="relative z-10 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-surface/95 backdrop-blur-md text-[13.5px] font-bold text-ink group-hover:text-brand transition-colors">
-            <WhatsAppIcon className="w-5 h-5 text-brand shrink-0" />
-            <span>Desain custom? Chat via WhatsApp</span>
-          </span>
+          <WhatsAppIcon className="w-4 h-4 text-brand shrink-0" />
+          <span>Desain custom? Chat via WhatsApp</span>
         </a>
       </div>
 
-      {/* 2. Latar Polos & Tipografi Raksasa "APPAREL" Bersih Tanpa Bayangan Lantai */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-0">
-        <div className="flex flex-col items-center select-none transform -translate-y-4 md:-translate-y-6">
-          <span
-            className={`font-display text-[32vw] md:text-[18vw] leading-none text-[#ebe8f2] tracking-wider select-none transition-[opacity,transform] motion-reduce:transition-none motion-reduce:transform-none ${heroTransitionClass}`}
-          >
-            {categoryData.heroTitle || 'APPAREL'}
-          </span>
-        </div>
-      </div>
-
-      {/* 3. Callout Kiri & Kanan (Tampil di Desktop lg+ pada margin samping rak) */}
-      <aside className="hidden lg:flex flex-col absolute left-6 xl:left-8 2xl:left-12 top-1/2 -translate-y-1/2 z-0 pointer-events-none text-left">
-        <span className="font-serif italic text-2xl xl:text-3xl 2xl:text-4xl text-ink leading-tight">
-          Sambut
-        </span>
-        <span className="font-sans font-black text-xl xl:text-2xl 2xl:text-3xl text-ink tracking-tight">
-          RAMADAN
-        </span>
-      </aside>
-
-      <aside className="hidden lg:flex flex-col absolute right-6 xl:right-8 2xl:right-12 top-1/2 -translate-y-1/2 z-0 pointer-events-none text-right">
-        <span className="font-serif italic text-2xl xl:text-3xl 2xl:text-4xl text-ink leading-tight">
-          {categoryData.id === 'kaos'
-            ? 'Edisi THR'
-            : activeSubCategory === 'koko'
-            ? 'Jersey Koko'
-            : 'Edisi Ramadan'}
-        </span>
-        <span className="font-sans font-black text-xl xl:text-2xl 2xl:text-3xl text-ink tracking-tight">
-          {categoryData.id === 'kaos' ? 'SATUAN & GROSIR' : '6 PCS & GROSIR'}
-        </span>
-      </aside>
-
-      {/* 4. PIPA GANTUNGAN CHROME HORIZONTAL & DERETAN BAJU BERGOYANG ALAMI */}
+      {/* 2. PANGGUNG TENGAH: WATERMARK, CALLOUT, PIPA CHROME, RAK BAJU, KONTROL & PETUNJUK */}
       <div className="relative w-full z-10 flex-1 flex flex-col justify-center my-auto min-h-0">
-        <div className="relative w-full">
+        {/* Latar Polos & Tipografi Raksasa "APPAREL" tepat di belakang deretan baju */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-0">
+          <div className="flex flex-col items-center select-none transform -translate-y-14 md:-translate-y-16">
+            <span
+              className={`font-display text-[22vw] sm:text-[20vw] md:text-[17vw] leading-none text-[#e9e6f1] tracking-wider select-none transition-[opacity,transform] motion-reduce:transition-none motion-reduce:transform-none ${heroTransitionClass}`}
+            >
+              {categoryData.heroTitle || 'APPAREL'}
+            </span>
+          </div>
+        </div>
+
+        {/* Callout Kiri & Kanan (Tampil di Desktop lg+ pada margin samping rak) */}
+        <aside className="hidden lg:flex flex-col absolute left-6 xl:left-8 2xl:left-12 top-1/2 -translate-y-10 z-0 pointer-events-none text-left">
+          <span className="font-serif italic text-2xl xl:text-3xl 2xl:text-4xl text-ink leading-tight">
+            Sambut
+          </span>
+          <span className="font-sans font-black text-xl xl:text-2xl 2xl:text-3xl text-ink tracking-tight">
+            RAMADAN
+          </span>
+        </aside>
+
+        <aside className="hidden lg:flex flex-col absolute right-6 xl:right-8 2xl:right-12 top-1/2 -translate-y-10 z-0 pointer-events-none text-right">
+          <span className="font-serif italic text-2xl xl:text-3xl 2xl:text-4xl text-ink leading-tight">
+            {categoryData.id === 'kaos'
+              ? 'Edisi THR'
+              : categoryData.id === 'jersey' && activeSubCategory === 'koko'
+              ? 'Jersey Koko'
+              : 'Edisi Ramadan'}
+          </span>
+          <span className="font-sans font-black text-xl xl:text-2xl 2xl:text-3xl text-ink tracking-tight">
+            {categoryData.id === 'kaos' ? 'SATUAN & GROSIR' : '6 PCS & GROSIR'}
+          </span>
+        </aside>
+
+        <div className="relative w-full z-10">
           {/* Batang Kawat Chrome Horizontal (Tepat menembus lengkung kait hanger di y=6px + pt-3) */}
           <div className="absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a] z-0 shadow-sm pointer-events-none">
             <div className="w-full h-[2px] bg-white/85" />
@@ -604,7 +605,7 @@ export function HangerRack({
             <div
               role="group"
               aria-label={`Pilihan jenis ${categoryData.tabLabel}`}
-              className="inline-flex items-center justify-center gap-1 p-1 bg-surface/95 backdrop-blur-md border border-line rounded-full shadow-sm"
+              className="inline-flex items-center justify-center gap-1 p-1 bg-ink/[0.055] border border-line/80 rounded-full"
             >
               {categoryData.subCategories.map((sub) => {
                 const isSubActive = (activeSubCategory || categoryData.subCategories?.[0]?.id) === sub.id;
@@ -614,10 +615,10 @@ export function HangerRack({
                     type="button"
                     aria-pressed={isSubActive}
                     onClick={() => onSelectSubCategory?.(sub.id)}
-                    className={`min-h-[44px] h-11 px-4 sm:px-5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors press-active cursor-pointer ${
+                    className={`min-h-[44px] h-11 px-4 sm:px-5 rounded-full text-[13px] whitespace-nowrap transition-all press-active cursor-pointer ${
                       isSubActive
-                        ? 'bg-ink text-surface shadow-sm'
-                        : 'text-ink/70 hover:text-ink hover:bg-page'
+                        ? 'bg-surface text-ink font-semibold shadow-sm'
+                        : 'text-muted font-medium hover:text-ink'
                     }`}
                   >
                     {sub.label}
@@ -645,17 +646,26 @@ export function HangerRack({
           )}
         </div>
 
-        {/* Petunjuk interaksi & informasi bebas custom untuk pengunjung awam */}
-        <p className="md:hidden text-center text-[12px] font-medium text-muted mt-0.5 px-4 select-none">
-          Contoh hasil produksi · Geser &amp; ketuk baju · Cocok untuk seragam Lebaran &amp; THR
-        </p>
-        <p className="hidden md:block text-center text-[12px] font-medium text-muted mt-1 px-4 select-none">
-          Contoh hasil produksi · Arahkan kursor atau klik baju · Bebas custom edisi Lebaran &amp; THR
-        </p>
+        {/* Petunjuk interaksi 1 baris + penghitung posisi item di rak */}
+        <div className="relative z-20 flex items-center justify-center gap-1.5 mt-0.5 md:mt-1 px-4 select-none">
+          <p className="md:hidden text-center text-[12px] font-medium text-muted">
+            Geser &amp; ketuk baju untuk detail
+          </p>
+          <p className="hidden md:block text-center text-[12px] font-medium text-muted">
+            Arahkan kursor atau klik baju · Bebas custom edisi Lebaran &amp; THR
+          </p>
+          <span aria-hidden="true" className="text-[12px] text-muted/60">·</span>
+          <span className="text-[12px] font-semibold text-ink/75 tabular-nums">
+            {rackCounterText}
+          </span>
+        </div>
+      </div>
 
-        {/* Bar Kategori di Bawah Rak Baju (Tampil di HP & layar < 900px agar header atas tidak penuh) */}
+      {/* 3. DOCK BAWAH: NAVIGASI KATEGORI HP (< 900px) & KARTU AKSI FOOTER */}
+      <div className="relative w-full z-20 flex-shrink-0 flex flex-col gap-2.5 md:gap-0">
+        {/* Bar Kategori di Bawah Rak Baju (Tampil di HP & layar < 900px di zona jempol bawah) */}
         {categories && categories.length > 0 && (
-          <div className="min-[900px]:hidden w-full max-w-[500px] mx-auto px-3.5 mt-2.5 z-20 flex-shrink-0">
+          <div className="min-[900px]:hidden w-full max-w-[500px] mx-auto px-3.5 pt-1">
             <nav className="grid grid-cols-3 gap-2 w-full" aria-label="Kategori pakaian">
               {categories.map((cat) => (
                 <button
@@ -675,67 +685,64 @@ export function HangerRack({
             </nav>
           </div>
         )}
-      </div>
 
-      {/* 5. BAR AKSI BAWAH RAK */}
-      <footer className="relative w-full z-20 px-4 md:px-8 pt-1 pb-[max(14px,calc(12px+env(safe-area-inset-bottom)))] md:py-4 flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-3 max-w-[1340px] mx-auto flex-shrink-0">
-        {/* Tombol CTA Desain Custom di Kiri Bawah (Satu-satunya CTA di Desktop, Selaras Desain Sistem) */}
-        <a
-          href={getWhatsAppUrl(STORE_CONFIG.whatsapp.customDesignMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() =>
-            trackWhatsAppClick({
-              location: 'rack_desktop_cta',
-              categoryId: categoryData.id,
-              categoryLabel: categoryData.tabLabel,
-              itemId: activeItem?.id,
-              itemName: activeName,
-              colorName: activeColorName,
-            })
-          }
-          className="press hidden md:inline-flex shrink-0 relative rounded-full p-[2px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] cursor-pointer group"
-          title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
-        >
-          <span aria-hidden="true" className="cta-loop-ring pointer-events-none" />
-          <span className="relative z-10 flex items-center gap-2.5 sm:gap-3 bg-surface/95 backdrop-blur-md px-4 py-2.5 sm:px-5 sm:py-3 rounded-full whitespace-nowrap">
+        {/* Bar Aksi Bawah Rak */}
+        <footer className="relative w-full px-4 md:px-8 pt-0.5 pb-[max(14px,calc(12px+env(safe-area-inset-bottom)))] md:py-4 flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-3 max-w-[1340px] mx-auto">
+          {/* Tombol CTA Desain Custom di Kiri Bawah (Satu-satunya CTA di Desktop, Selaras Desain Sistem) */}
+          <a
+            href={getWhatsAppUrl(STORE_CONFIG.whatsapp.customDesignMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppClick({
+                location: 'rack_desktop_cta',
+                categoryId: categoryData.id,
+                categoryLabel: categoryData.tabLabel,
+                itemId: activeItem?.id,
+                itemName: activeName,
+                colorName: activeColorName,
+              })
+            }
+            className="press hidden md:inline-flex shrink-0 items-center gap-2.5 sm:gap-3 bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.08)] whitespace-nowrap cursor-pointer group transition-colors"
+            title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
+          >
             <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 text-brand shrink-0" />
             <span className="text-[13.5px] sm:text-[14.5px] font-bold text-ink group-hover:text-brand transition-colors">
               Desain custom? Chat via WhatsApp
             </span>
-          </span>
-        </a>
+          </a>
 
-        {/* Info Produk Aktif & Tombol Buka Detail (Satu tombol utuh tanpa nested button) */}
-        <button
-          type="button"
-          onClick={() => {
-            onPlaySound('open');
-            onOpenDetail(displayIndex);
-          }}
-          className="press flex items-center justify-between gap-3 sm:gap-5 bg-surface/95 backdrop-blur-md border border-line px-4 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:border-brand/40 cursor-pointer transition-all w-full max-w-[440px] md:max-w-[560px] md:w-auto text-left group"
-        >
-          <div className={`flex items-center gap-3 min-w-0 transition-[opacity,transform] motion-reduce:transition-none motion-reduce:transform-none ${metaTransitionClass}`}>
-            <span
-              className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-surface ring-1 ring-line/80 shadow-sm shrink-0"
-              style={{ backgroundColor: activeItem?.hex || '#ffffff' }}
-            />
-            <div className="flex flex-col min-w-0">
-              <span className="text-[15px] sm:text-[16px] font-bold text-ink truncate leading-tight">
-                {activeName}
-              </span>
-              <span className="text-xs sm:text-[13px] text-muted font-medium truncate leading-normal">
-                {activeColorName} · Bisa custom edisi Lebaran &amp; THR
-              </span>
+          {/* Info Produk Aktif & Tombol Buka Detail (Satu tombol utuh tanpa nested button) */}
+          <button
+            type="button"
+            onClick={() => {
+              onPlaySound('open');
+              onOpenDetail(displayIndex);
+            }}
+            className="press flex items-center justify-between gap-2 sm:gap-5 bg-surface/95 backdrop-blur-md border border-line pl-3.5 pr-2 py-2 sm:pl-5 sm:pr-2.5 sm:py-2.5 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:border-brand/40 cursor-pointer transition-all w-full max-w-[440px] md:max-w-[560px] md:w-auto text-left group"
+          >
+            <div className={`flex items-center gap-2.5 sm:gap-3 min-w-0 transition-[opacity,transform] motion-reduce:transition-none motion-reduce:transform-none ${metaTransitionClass}`}>
+              <span
+                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-surface ring-1 ring-line/80 shadow-sm shrink-0"
+                style={{ backgroundColor: activeItem?.hex || '#ffffff' }}
+              />
+              <div className="flex flex-col min-w-0">
+                <span className="text-[14.5px] sm:text-[16px] font-bold text-ink truncate leading-tight">
+                  {activeName}
+                </span>
+                <span className="text-[11.5px] sm:text-[13px] text-muted font-medium truncate leading-normal">
+                  {activeColorName}
+                </span>
+              </div>
             </div>
-          </div>
 
-          <span className="flex items-center gap-2 h-11 px-4 sm:px-5 rounded-full bg-brand group-hover:bg-brand-hover text-white text-sm font-bold shadow-sm transition-colors whitespace-nowrap shrink-0">
-            <span>Lihat detail</span>
-            <ArrowRight className="w-4 h-4" />
-          </span>
-        </button>
-      </footer>
+            <span className="flex items-center gap-1.5 sm:gap-2 h-11 px-3.5 sm:px-5 rounded-full bg-brand group-hover:bg-brand-hover text-white text-[13px] sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap shrink-0">
+              <span>Lihat detail</span>
+              <ArrowRight className="w-4 h-4" />
+            </span>
+          </button>
+        </footer>
+      </div>
     </section>
   );
 }

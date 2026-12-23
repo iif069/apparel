@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, VolumeX, Music } from 'lucide-react';
+import { Music } from 'lucide-react';
 
 interface BackgroundMusicProps {
   soundEnabled: boolean;
@@ -115,31 +115,26 @@ export function BackgroundMusic({ soundEnabled }: BackgroundMusicProps) {
       onClick={toggleMusic}
       title={isPlaying ? 'Jeda Musik Latar' : 'Putar Musik Latar'}
       aria-pressed={isPlaying}
-      className={`press shrink-0 whitespace-nowrap select-none flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] h-11 px-3 sm:px-4 rounded-full bg-surface text-ink border transition-colors cursor-pointer shadow-sm ${
+      className={`press shrink-0 whitespace-nowrap select-none flex items-center justify-center gap-2 min-h-[44px] h-11 w-11 sm:w-auto sm:px-3.5 rounded-full border transition-colors cursor-pointer shadow-sm ${
         isPlaying
-          ? 'border-brand/40 shadow-soft'
-          : 'border-line hover:border-brand/40'
+          ? 'bg-brand-soft/60 text-brand border-brand/40'
+          : 'bg-surface text-ink border-line hover:border-brand/40'
       }`}
       aria-label={isPlaying ? 'Jeda musik latar' : 'Putar musik latar'}
     >
       {/* Visualizer Bar Equalizer berdenyut saat musik aktif */}
       {isPlaying ? (
-        <div className="flex items-end gap-0.5 h-3.5 w-3.5 shrink-0">
+        <div className="flex items-end justify-center gap-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true">
           <span className="w-0.5 h-3 bg-brand rounded-full animate-music-bar-1" />
           <span className="w-0.5 h-2 bg-brand rounded-full animate-music-bar-2" />
           <span className="w-0.5 h-3 bg-brand rounded-full animate-music-bar-3" />
         </div>
       ) : (
-        <Music className="w-4 h-4 text-muted shrink-0" />
+        <Music className="w-4 h-4 text-muted shrink-0" aria-hidden="true" />
       )}
 
-      <span className="text-xs sm:text-[13px] font-bold text-ink">
+      <span className="hidden sm:inline text-[13px] font-semibold">
         Musik
-      </span>
-
-      {/* Ikon Speaker Mute/Unmute */}
-      <span className="text-muted transition-colors shrink-0">
-        {isPlaying ? <Volume2 className="w-3.5 h-3.5 text-brand" /> : <VolumeX className="w-3.5 h-3.5 text-muted" />}
       </span>
     </button>
   );
