@@ -106,6 +106,19 @@
         "side": "/products/kaos-07-side.webp",
         "front": "/products/kaos-07-front.webp",
         "back": "/products/kaos-07-back.webp"
+      },
+      {
+        "id": "kaos-abu",
+        "name": "Kaos Berkah Mandiri",
+        "colorName": "Abu Muda · Lengan Pendek",
+        "hex": "#9B9A9E",
+        "highlight": "#AEABB0",
+        "shadow": "#818183",
+        "accent": "#D92626",
+        "price": 65000,
+        "side": "/products/kaos-08-side.webp",
+        "front": "/products/kaos-08-front.webp",
+        "back": "/products/kaos-08-back.webp"
       }
     ]
   },
@@ -456,6 +469,19 @@
         "side": "/products/kemeja-06-side.webp",
         "front": "/products/kemeja-06-front.webp",
         "back": "/products/kemeja-06-back.webp"
+      },
+      {
+        "id": "kemeja-07",
+        "name": "Kemeja Kerja Hijau Army",
+        "colorName": "Hijau Army · Lengan Panjang",
+        "hex": "#383B29",
+        "highlight": "#454835",
+        "shadow": "#242618",
+        "accent": "#7B8356",
+        "price": 95000,
+        "side": "/products/kemeja-07-side.webp",
+        "front": "/products/kemeja-07-front.webp",
+        "back": "/products/kemeja-07-back.webp"
       }
     ]
   }

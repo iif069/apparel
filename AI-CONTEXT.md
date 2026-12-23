@@ -26,6 +26,32 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-23 (14:37 WIB) — Tambah Produk Kaos Berkah Mandiri (`kaos-abu` / `kaos-08`)
+* **Perintah Pengguna**:
+  * *"Tambahkan ini untuk di kaos"* + mengunggah 2 foto referensi kaos abu-abu lengan pendek (`20261118_091715.jpg`, `20261118_091733.jpg`).
+* **Perubahan Dilakukan**:
+  * `public/products/kaos-08-{front,side,back}.webp` *(baru)*: Menghasilkan foto gantungan tampak depan (sablon dada `GBST BERKAH MANDIRI`, badge `SAFETY FIRST` di lengan kanan & bendera Merah Putih di lengan kiri), belakang (ilustrasi `GBST KURIR CHICKEN` + pikap boks `Berkah Mandiri` `Z 8667 TD` + `PASUKAN PEMBURU WAKTU`), dan samping hadap kiri (batang kawat lurus tanpa kait `?`, bendera Merah Putih di lengan kiri), menghapus latar putih dengan proteksi warna putih bendera lengan, dan mengkalibrasi poros tengah (`stemX = 49.96%–50.04%`, `top = 0.32%–0.43%`, ukuran `708×925` depan/belakang & `276×925` samping) sesuai `RULES.md` Bagian 10.
+  * `src/data/catalog.json`: Menambahkan entri `kaos-abu` (**Kaos Berkah Mandiri**, `Abu Muda · Lengan Pendek`, hex `#9B9A9E`) ke kategori `kaos` (total kini 8 model kaos).
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit` lulus, `npm run lint` lulus (`No ESLint warnings or errors`), dan `npm run build` lulus (`✓ Compiled successfully in 5.7s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Verifikasi visual browser pada `1280×800` dan `390×844` mengonfirmasi posisi rel sejajar dengan kaos lain, tampak samping hadap kiri, seluruh sudut detail tampil bersih, dan judul serta keterangan footer tampil utuh tanpa terpotong elipsis.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
+### 2026-12-23 (14:02 WIB) — Tambah Produk Kemeja Kerja Hijau Army (`kemeja-07`)
+* **Perintah Pengguna**:
+  * *"Ada tambahan untuk kemeja"* + mengunggah 3 foto referensi kemeja PDH hijau army lengan panjang (`20261208_093411.jpg`, `20261210_153430.jpg`, `20261210_153500.jpg`).
+* **Perubahan Dilakukan**:
+  * `public/products/kemeja-07-{front,side,back}.webp` *(baru)*: Menghasilkan foto gantungan tampak depan (bordir nama dada kanan `DEZAN KURNIAWAN, S.Pd` & logo lengan kiri), belakang (bordir `SMK MA'ARIF NU AL MUZAYYIN`), dan samping hadap kiri (batang kawat lurus tanpa kait `?`, logo lengan kiri jelas, dada kiri polos sesuai depan), menghapus latar putih secara bersih, dan mengkalibrasi poros tengah (`stemX = 49.97%–50.02%`, `top = 1.08%–1.09%`, ukuran `896×1200` depan/belakang & `430×1380` samping) sesuai `RULES.md` Bagian 10.
+  * `src/data/catalog.json`: Menambahkan entri `kemeja-07` (**Kemeja Kerja Hijau Army**, `Hijau Army · Lengan Panjang`, hex `#383B29`) ke kategori `puffer` (total kini 7 model kemeja).
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit` lulus, `npm run lint` lulus (`No ESLint warnings or errors`), dan `npm run build` lulus (`✓ Compiled successfully in 5.6s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Verifikasi visual browser pada `1280×800` dan `390×844` mengonfirmasi posisi rel sejajar dengan kemeja lain, tampak samping hadap kiri, semua sudut detail tampil bersih, dan teks footer tidak terpotong.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2026-12-23 (13:41 WIB) — Rapikan Teks di Atas CTA & Deskripsi Halaman Detail (Audit Jakob Nielsen)
 * **Perintah Pengguna**:
   * *"Sekarang tinggal teks yang di atas cta sama teks deskripsi ya. Kalau review pakai skill jacob"* → memilih `Opsi B` (`Gratis tanya harga & cek slot sebelum Lebaran`), tetap `Wajib DP`, dan menyebut `mitra konveksi pilihan`.
