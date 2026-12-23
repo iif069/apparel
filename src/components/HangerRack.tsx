@@ -279,7 +279,7 @@ export function HangerRack({
   return (
     <section className="relative w-full flex-1 flex flex-col justify-between overflow-x-clip bg-page select-none min-h-0">
       {/* 1. Banner CTA Desain Custom di Atas Rak (Hanya Tampil di Mobile, Fokus Utama Ajakan ke WA) */}
-      <div className="w-full px-4 pt-2.5 pb-1 z-20 flex justify-center flex-shrink-0 md:hidden">
+      <div className="w-full px-4 pt-2 pb-0.5 z-20 flex justify-center flex-shrink-0 md:hidden">
         <a
           href={getWhatsAppUrl(STORE_CONFIG.whatsapp.customDesignMessage)}
           target="_blank"
@@ -304,36 +304,6 @@ export function HangerRack({
           </span>
         </a>
       </div>
-
-      {/* Sub-pilihan di dalam kategori (misal: Jersey Olahraga vs Jersey Koko) */}
-      {categoryData.subCategories && categoryData.subCategories.length > 0 && (
-        <div className="w-full px-4 pt-1.5 md:pt-3 pb-0.5 z-20 flex justify-center flex-shrink-0">
-          <div
-            role="group"
-            aria-label={`Pilihan jenis ${categoryData.tabLabel}`}
-            className="inline-flex items-center justify-center gap-1 p-1 bg-surface/95 backdrop-blur-md border border-line rounded-full shadow-sm"
-          >
-            {categoryData.subCategories.map((sub) => {
-              const isSubActive = (activeSubCategory || categoryData.subCategories?.[0]?.id) === sub.id;
-              return (
-                <button
-                  key={sub.id}
-                  type="button"
-                  aria-pressed={isSubActive}
-                  onClick={() => onSelectSubCategory?.(sub.id)}
-                  className={`min-h-[44px] h-11 px-4 sm:px-5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors press-active cursor-pointer ${
-                    isSubActive
-                      ? 'bg-ink text-surface shadow-sm'
-                      : 'text-ink/70 hover:text-ink hover:bg-page'
-                  }`}
-                >
-                  {sub.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       {/* 2. Latar Polos & Tipografi Raksasa "APPAREL" Bersih Tanpa Bayangan Lantai */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-0">
@@ -395,7 +365,7 @@ export function HangerRack({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             onScroll={handleScroll}
-            className="w-full flex items-start justify-start overflow-x-auto overflow-y-hidden no-scrollbar px-6 md:px-12 pt-3 pb-3 md:pb-6 cursor-grab active:cursor-grabbing z-10"
+            className="w-full flex items-start justify-start overflow-x-auto overflow-y-hidden no-scrollbar px-6 md:px-12 pt-3 pb-2 md:pb-6 cursor-grab active:cursor-grabbing z-10"
           >
             <div
               className={`flex items-start gap-1 md:gap-2.5 mx-auto transition-[opacity,transform] will-change-transform motion-reduce:transition-none motion-reduce:transform-none ${rackTransitionClass}`}
@@ -628,33 +598,55 @@ export function HangerRack({
           </div>
         </div>
 
-        {/* Slot tombol Efek Flash dengan tinggi tetap agar tinggi rak tidak berubah-ubah (desktop & mobile) */}
-        <div
-          className={`w-full flex items-center justify-center mt-1 mb-1 px-4 z-20 flex-shrink-0 ${
-            categoryData.subCategories?.length && !hasFlashEffect
-              ? 'h-[14px] md:h-[50px]'
-              : 'h-[50px]'
-          }`}
-        >
-          {hasFlashEffect && onToggleFlash && (
-            <button
-              type="button"
-              onClick={onToggleFlash}
-              aria-pressed={isFlashActive}
-              className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[12.5px] font-bold border transition-all cursor-pointer shadow-sm ${
-                isFlashActive
-                  ? 'bg-ink text-surface border-ink shadow-soft'
-                  : 'bg-surface text-ink border-line hover:border-brand/50 hover:text-brand'
-              }`}
+        {/* Slot kontrol seragam (sub-kategori atau tombol Efek Flash) dengan tinggi tetap agar tinggi rak sama di semua kategori */}
+        <div className="w-full h-[54px] flex items-center justify-center my-0.5 md:my-1 px-4 z-20 flex-shrink-0">
+          {categoryData.subCategories && categoryData.subCategories.length > 0 ? (
+            <div
+              role="group"
+              aria-label={`Pilihan jenis ${categoryData.tabLabel}`}
+              className="inline-flex items-center justify-center gap-1 p-1 bg-surface/95 backdrop-blur-md border border-line rounded-full shadow-sm"
             >
-              <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand'}`} />
-              <span>{isFlashActive ? 'Sablon Menyala: Aktif' : 'Tes Sablon Menyala (Flash)'}</span>
-            </button>
+              {categoryData.subCategories.map((sub) => {
+                const isSubActive = (activeSubCategory || categoryData.subCategories?.[0]?.id) === sub.id;
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    aria-pressed={isSubActive}
+                    onClick={() => onSelectSubCategory?.(sub.id)}
+                    className={`min-h-[44px] h-11 px-4 sm:px-5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors press-active cursor-pointer ${
+                      isSubActive
+                        ? 'bg-ink text-surface shadow-sm'
+                        : 'text-ink/70 hover:text-ink hover:bg-page'
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            hasFlashEffect &&
+            onToggleFlash && (
+              <button
+                type="button"
+                onClick={onToggleFlash}
+                aria-pressed={isFlashActive}
+                className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[12.5px] font-bold border transition-all cursor-pointer shadow-sm ${
+                  isFlashActive
+                    ? 'bg-ink text-surface border-ink shadow-soft'
+                    : 'bg-surface text-ink border-line hover:border-brand/50 hover:text-brand'
+                }`}
+              >
+                <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand'}`} />
+                <span>{isFlashActive ? 'Sablon Menyala: Aktif' : 'Tes Sablon Menyala (Flash)'}</span>
+              </button>
+            )
           )}
         </div>
 
         {/* Petunjuk interaksi & informasi bebas custom untuk pengunjung awam */}
-        <p className="md:hidden text-center text-[12px] font-medium text-muted mt-1 px-4 select-none">
+        <p className="md:hidden text-center text-[12px] font-medium text-muted mt-0.5 px-4 select-none">
           Contoh hasil produksi · Geser &amp; ketuk baju · Cocok untuk seragam Lebaran &amp; THR
         </p>
         <p className="hidden md:block text-center text-[12px] font-medium text-muted mt-1 px-4 select-none">
@@ -663,7 +655,7 @@ export function HangerRack({
 
         {/* Bar Kategori di Bawah Rak Baju (Tampil di HP & layar < 900px agar header atas tidak penuh) */}
         {categories && categories.length > 0 && (
-          <div className="min-[900px]:hidden w-full max-w-[500px] mx-auto px-3.5 mt-4 z-20 flex-shrink-0">
+          <div className="min-[900px]:hidden w-full max-w-[500px] mx-auto px-3.5 mt-2.5 z-20 flex-shrink-0">
             <nav className="grid grid-cols-3 gap-2 w-full" aria-label="Kategori pakaian">
               {categories.map((cat) => (
                 <button
@@ -686,7 +678,7 @@ export function HangerRack({
       </div>
 
       {/* 5. BAR AKSI BAWAH RAK */}
-      <footer className="relative w-full z-20 px-4 md:px-8 pt-1 pb-[max(20px,calc(16px+env(safe-area-inset-bottom)))] md:py-4 flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-3 max-w-[1340px] mx-auto flex-shrink-0">
+      <footer className="relative w-full z-20 px-4 md:px-8 pt-1 pb-[max(14px,calc(12px+env(safe-area-inset-bottom)))] md:py-4 flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-3 max-w-[1340px] mx-auto flex-shrink-0">
         {/* Tombol CTA Desain Custom di Kiri Bawah (Satu-satunya CTA di Desktop, Selaras Desain Sistem) */}
         <a
           href={getWhatsAppUrl(STORE_CONFIG.whatsapp.customDesignMessage)}

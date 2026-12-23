@@ -26,6 +26,19 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-23 (11:21 WIB) — Seragamkan Tinggi Rak Saat Berpindah Kategori (Kaos, Jersey, Kemeja) di HP
+* **Perintah Pengguna**:
+  * *"Perpindahan dari kaos Jersey kemeja, tinggi nya gk sama di hp. Soalnya kan yang Jersey ada pilihan Jersey olahraga sama koko ya, jadinya lebih kebawah, kalau dibuat seragam bisa gak tinggi nya"*
+* **Perubahan Dilakukan**:
+  * `src/components/HangerRack.tsx`: Memindahkan pil sub-kategori (`Jersey Koko` | `Jersey Olahraga`) dari atas rak ke dalam satu slot tinggi tetap `h-[54px]` di bawah rak (berbagi tempat dengan tombol *Tes Sablon Menyala (Flash)* pada Kaos reflektif) dan merapikan jarak vertikal mobile (`pt-2 pb-0.5` CTA atas, `pb-2 md:pb-6` rak, `mt-0.5` teks petunjuk, `mt-2.5` tab kategori HP, dan `pb-[max(14px,...)]` footer) sehingga posisi rel gantungan, tombol kategori, dan tinggi total halaman (`<= 667px` di layar `375×667` dan `0px` pergeseran di `390×844` serta desktop `1280×800`) seragam 100% di semua kategori.
+  * `AGENTS.md`: Menambahkan catatan keputusan arsitektur terkait slot kontrol `h-[54px]` bersama di bawah rak.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit` lulus, `npm run lint` lulus (`No ESLint warnings or errors`), dan `npm run build` lulus (`✓ Compiled successfully in 11.4s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Verifikasi visual browser pada `390×844`, `375×667`, dan `1280×800` mengonfirmasi `0px` pergeseran vertikal saat berpindah `Jersey` ↔ `Kaos` ↔ `Kemeja` dan `0px` overflow.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2026-12-23 (05:03 WIB) — Musik Latar Otomatis Jeda Saat Pindah Aplikasi & Catat 3 Desain sebagai Cadangan
 * **Perintah Pengguna**:
   * *"sisa 3, simpan sebagai cadangan aja, oh ya kalau lagu di aktifkan itu mau pindah aplikasi juga lagunya tetap nyala, harusnya nyala pas saat website dibuka aja"*

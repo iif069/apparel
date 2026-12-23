@@ -34,6 +34,7 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
 4. **Kategori Jersey Dibagi 2 Sub-Bagian & Default Halaman Utama (Edisi Ramadan)**:
    - Navbar utama tetap 3 tab (`Kaos`, `Jersey`, `Kemeja`) agar tampilan desktop & mobile (`grid-cols-3`) tetap ringkas dan lega.
    - Halaman utama saat pertama dibuka langsung mengarah ke `Jersey` → `Jersey Koko` (pilihan pertama di segmented pill `Jersey Koko` & `Jersey Olahraga`), tetap mendukung deep link `?cat=kaos`, `?cat=jersey&sub=olahraga`, atau `?cat=kemeja`.
+   - Pil sub-kategori (`Jersey Koko` & `Jersey Olahraga`) berbagi slot tinggi tetap `h-[54px]` di bawah rak bersama tombol *Flash* agar tinggi rak, posisi rel gantungan, dan tombol kategori HP tetap seragam 100% saat berpindah antara `Kaos`, `Jersey`, dan `Kemeja`.
    - Callout desktop kiri & kanan (`hidden lg:flex`) bertema Ramadan (`Sambut RAMADAN` di kiri; `Jersey Koko` / `Edisi Ramadan` / `Edisi THR` di kanan).
 5. **Standar Foto Produk & Kait Gantungan (`RULES.md` Bagian 10)**:
    - Semua foto tampak samping (`*-side.webp`) **wajib menghadap ke kiri** dengan batang kawat tipis tampak samping (*edge-on*), tanpa kait lengkung `?`.
