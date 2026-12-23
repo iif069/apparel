@@ -15,7 +15,7 @@ export function OrderBottomBar({
   onOrderViaWhatsApp,
   isMobileFloating = false,
   variant,
-  helperText = 'Konsultasi desain Lebaran/THR & estimasi gratis via WA',
+  helperText = 'Gratis tanya harga & cek slot sebelum Lebaran',
   className = '',
 }: OrderBottomBarProps) {
   const resolvedVariant = variant ?? (isMobileFloating ? 'floating' : 'inline');
@@ -36,7 +36,7 @@ export function OrderBottomBar({
       className={`pointer-events-auto w-full flex flex-col gap-2 px-3.5 pt-2.5 pb-3 lg:px-4 lg:py-3 rounded-[28px] bg-surface/95 backdrop-blur-2xl backdrop-saturate-150 border border-line/90 shadow-[0_10px_28px_rgba(28,27,26,0.14)] ${extraClassName}`}
     >
       {helperText && (
-        <p className="text-[12px] font-semibold text-center leading-snug text-ink/90">
+        <p className="text-[12px] font-medium text-center leading-snug text-muted">
           {helperText}
         </p>
       )}

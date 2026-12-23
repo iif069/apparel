@@ -26,6 +26,24 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-23 (13:41 WIB) — Rapikan Teks di Atas CTA & Deskripsi Halaman Detail (Audit Jakob Nielsen)
+* **Perintah Pengguna**:
+  * *"Sekarang tinggal teks yang di atas cta sama teks deskripsi ya. Kalau review pakai skill jacob"* → memilih `Opsi B` (`Gratis tanya harga & cek slot sebelum Lebaran`), tetap `Wajib DP`, dan menyebut `mitra konveksi pilihan`.
+* **Perubahan Dilakukan**:
+  * `src/components/OrderBottomBar.tsx` & `src/components/DetailStage.tsx`: Mengubah teks penenang di atas tombol **`Order & Konsultasi via WA`** menjadi **`Gratis tanya harga & cek slot sebelum Lebaran`** dengan bobot visual lebih ringan (`font-medium text-muted`), menghilangkan pengulangan kata *"Konsultasi"* & *"via WA"*.
+  * `src/components/DetailStage.tsx`:
+    * Meringkas deskripsi pembuka kartu identitas (`{categoryData.kicker} · Motif, warna, logo & nama bebas disesuaikan.`).
+    * Memadatkan langkah 1–3 pada kartu **Alur order & estimasi** (tetap mempertahankan judul tegas **`Wajib DP sebelum desain & produksi`** dengan penjelasan penguncian antrean yang menenangkan).
+    * Memperbarui kartu jaminan menjadi **`Kualitas Produksi Terjaga`** (*"Dikerjakan mitra konveksi pilihan dengan kontrol kualitas ketat MIG."*) dan menghapus tautan WA duplikat pada baris **Minimal 6 Pcs / Bisa Satuan**.
+  * `src/data/categoryDetails.ts`: Memadatkan ringkasan **Keunggulan & bahan** (khususnya sub-kategori *Jersey Koko*) agar mudah dipindai dalam 1–2 baris di HP.
+  * `src/config/store.ts`: Memadatkan format alamat (`Jl. Raya Rajadesa–Rancah (Seberang MIG Swalayan), Ciamis`) dan jam buka (`Buka setiap hari · 08.00–16.30 WIB`).
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit` lulus, `npm run lint` lulus (`No ESLint warnings or errors`), dan `npm run build` lulus (`✓ Compiled successfully in 7.4s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Verifikasi browser pada `390×844` (Jersey Koko & Kaos) dan `1280×800` mengonfirmasi seluruh kartu detail, teks atas CTA, dan scroll bawah tampil bersih tanpa overlap.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2026-12-23 (11:58 WIB) — Poles UI/UX Panggung Utama: Kurangi Kepadatan Tombol, Rapikan Footer & Ritme Vertikal
 * **Perintah Pengguna**:
   * *"Dari segi ui ux, untuk tampilan visual nya gimana? Terlalu banyak tombol kah?"* → *"Semua aja hehe"* (menerapkan seluruh rekomendasi audit UI/UX dari screenshot HP).

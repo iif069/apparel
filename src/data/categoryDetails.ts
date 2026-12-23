@@ -60,7 +60,7 @@ export const CATEGORY_DETAILS: Record<CategoryId, CategoryDetailContent> = {
       {
         icon: 'palette',
         title: 'Bebas custom nama keluarga & tema THR',
-        summary: 'Cetak nama keluarga besar, ucapan Lebaran, atau desain THR sesuai selera.',
+        summary: 'Cetak nama keluarga, ucapan Lebaran, atau desain THR sesuai selera.',
       },
     ],
   },
@@ -76,17 +76,17 @@ export const CATEGORY_DETAILS: Record<CategoryId, CategoryDetailContent> = {
       {
         icon: 'droplets',
         title: 'Kain olahraga berpori & cepat kering',
-        summary: 'Ringan, sejuk, dan tetap nyaman dipakai olahraga sore jelang berbuka.',
+        summary: 'Ringan dan sejuk dipakai olahraga sore jelang berbuka.',
       },
       {
         icon: 'sparkles',
         title: 'Printing full warna anti-luntur',
-        summary: 'Tinta meresap ke serat kain sehingga warna tetap cerah dan tajam.',
+        summary: 'Tinta meresap ke serat kain sehingga warna tetap tajam.',
       },
       {
         icon: 'palette',
         title: 'Custom nama, nomor & logo bebas',
-        summary: 'Tiap baju bisa beda nama/nomor, gratis lihat contoh desain.',
+        summary: 'Tiap baju bisa beda nama/nomor, gratis preview desain.',
       },
     ],
   },
@@ -102,17 +102,17 @@ export const CATEGORY_DETAILS: Record<CategoryId, CategoryDetailContent> = {
       {
         icon: 'layers',
         title: 'Kain drill tebal & tidak mudah kusut',
-        summary: 'Berstruktur rapi, kuat, dan tetap nyaman dipakai bersilaturahmi.',
+        summary: 'Berstruktur rapi, kuat, dan tetap nyaman dipakai silaturahmi.',
       },
       {
         icon: 'shield',
         title: 'Bordir rapi & jahitan kuat',
-        summary: 'Logo instansi, nama keluarga, dan emblem tegas serta awet dicuci.',
+        summary: 'Logo instansi, nama keluarga, dan emblem tampil tegas serta awet.',
       },
       {
         icon: 'palette',
         title: 'Detail model & warna fleksibel',
-        summary: 'Bebas atur posisi bordir, warna list, hingga lengan pendek/panjang.',
+        summary: 'Bebas atur posisi bordir, warna list, hingga panjang lengan.',
       },
     ],
   },
@@ -131,17 +131,17 @@ export const SUBCATEGORY_DETAILS: Record<string, CategoryDetailContent> = {
       {
         icon: 'droplets',
         title: 'Bahan jersey sejuk & cepat menyerap keringat',
-        summary: 'Ringan, adem, dan tidak mudah kusut saat dipakai tarawih, bukber, hingga silaturahmi seharian.',
+        summary: 'Ringan, adem, dan tidak mudah kusut untuk tarawih hingga silaturahmi.',
       },
       {
         icon: 'sparkles',
         title: 'Kerah sanghai rapi dengan motif full printing',
-        summary: 'Potongan sopan khas baju koko berpadu warna cetak menyatu ke serat kain yang anti-luntur.',
+        summary: 'Potongan koko sopan berpadu motif cetak menyatu ke kain anti-luntur.',
       },
       {
         icon: 'palette',
         title: 'Bebas custom motif, warna & logo keluarga',
-        summary: 'Bisa pasang inisial keluarga, logo masjid atau kantor, serta pilihan lengan pendek/panjang.',
+        summary: 'Bisa pasang logo masjid, kantor, atau keluarga dengan lengan pendek/panjang.',
       },
     ],
   },

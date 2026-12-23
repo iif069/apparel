@@ -2,11 +2,11 @@
 export const STORE_CONFIG = {
   name: 'MIG Digital Printing',
   tagline: 'Pusat Apparel & Percetakan Digital Rajadesa · Edisi Ramadan & Lebaran',
-  location: 'Jl. Raya Rajadesa - Rancah, Seberang MIG Swalayan, Kec. Rajadesa, Kab. Ciamis.',
+  location: 'Jl. Raya Rajadesa–Rancah (Seberang MIG Swalayan), Ciamis',
   phoneDisplay: '+62 895-1040-5562',
   phoneRaw: '6289510405562',
   operatingHours: {
-    daily: 'Buka setiap hari pukul 08.00 – 16.30 WIB',
+    daily: 'Buka setiap hari · 08.00–16.30 WIB',
   },
   whatsapp: {
     number: '6289510405562',

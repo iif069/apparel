@@ -236,7 +236,7 @@ export function DetailStage({
       <div>
         <h2 className={`${titleClass} font-bold text-ink tracking-tight`}>{productName}</h2>
         <p className="text-[14px] text-muted mt-1.5 leading-relaxed">
-          {categoryData.kicker} · Motif, warna, logo, dan tulisan pada sampel ini bebas disesuaikan untuk seragam Lebaran maupun bingkisan THR.
+          {categoryData.kicker} · Motif, warna, logo &amp; nama bebas disesuaikan.
         </p>
       </div>
 
@@ -370,15 +370,15 @@ export function DetailStage({
     const steps = [
       {
         title: 'Konsultasi & estimasi waktu',
-        summary: 'Kirim konsep, jumlah pesanan, dan target tanggal pakai (termasuk jadwal sebelum Lebaran) via WA untuk cek estimasi pengerjaan & harga.',
+        summary: 'Kirim konsep, jumlah, dan tanggal pakai untuk cek harga serta estimasi jadi.',
       },
       {
         title: 'Wajib DP sebelum desain & produksi',
-        summary: 'Pembayaran DP wajib dilakukan terlebih dahulu sebelum masuk tahap pembuatan desain & proses produksi.',
+        summary: 'Setelah harga disepakati, DP diperlukan untuk mengunci antrean desain & produksi.',
       },
       {
         title: 'Desain, ACC & produksi',
-        summary: 'Contoh desain dikirim untuk disetujui sebelum cetak, lalu masuk produksi sesuai antrean & jumlah pesanan.',
+        summary: 'Contoh desain dikirim dulu untuk Anda setujui sebelum naik cetak.',
       },
     ];
 
@@ -406,15 +406,15 @@ export function DetailStage({
     );
   };
 
-  // Kartu Jaminan Vendor, Pemesanan & Lokasi Workshop (ringkas dengan icon seragam)
+  // Kartu Jaminan Kualitas, Minimal Pemesanan & Lokasi Workshop (ringkas dengan icon seragam)
   const renderVendorTrustCard = () => (
     <div className="bg-surface border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-3.5 shadow-soft">
       <div className="flex items-start gap-3">
         <div className="mt-0.5">{renderIconCircle(ShieldCheck)}</div>
         <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="text-[14.5px] font-semibold text-ink leading-snug">Kualitas Vendor Terbaik</span>
+          <span className="text-[14.5px] font-semibold text-ink leading-snug">Kualitas Produksi Terjaga</span>
           <p className="text-[13.5px] text-muted leading-relaxed">
-            Produksi dikerjakan pilihan vendor apparel terbaik agar hasil tetap terjaga.
+            Dikerjakan mitra konveksi pilihan dengan kontrol kualitas ketat MIG.
           </p>
         </div>
       </div>
@@ -427,26 +427,8 @@ export function DetailStage({
           </span>
           <p className="text-[13.5px] text-muted leading-relaxed">
             {categoryData.id === 'kaos'
-              ? 'Pesan mulai 1 pcs hingga ratusan pcs — '
-              : 'Pesan mulai 6 pcs hingga ratusan pcs — '}
-            <a
-              href={getWhatsAppUrl(`Halo MIG Digital Printing, saya mau tanya estimasi harga edisi Lebaran / THR untuk ${displayCategoryLabel} (${productName})`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackWhatsAppClick({
-                  location: 'detail_price_link',
-                  categoryId: categoryData.id,
-                  categoryLabel: displayCategoryLabel,
-                  itemId: currentItem.id,
-                  itemName: productName,
-                  colorName,
-                })
-              }
-              className="font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:text-brand-hover"
-            >
-              cek estimasi harga gratis via WA.
-            </a>
+              ? 'Bisa pesan satuan maupun partai besar dengan harga lebih hemat.'
+              : 'Melayani tim kecil hingga instansi. Harga menyesuaikan jumlah & detail desain.'}
           </p>
         </div>
       </div>
@@ -644,7 +626,7 @@ export function DetailStage({
               <OrderBottomBar
                 onOrderViaWhatsApp={handleWhatsAppClick}
                 variant="dock"
-                helperText="Konsultasi desain Lebaran/THR & cek jadwal jadi via WA"
+                helperText="Gratis tanya harga & cek slot sebelum Lebaran"
               />
             </div>
           </div>
@@ -711,7 +693,7 @@ export function DetailStage({
         <OrderBottomBar
           onOrderViaWhatsApp={handleWhatsAppClick}
           variant="floating"
-          helperText="Konsultasi desain Lebaran/THR & cek jadwal jadi via WA"
+          helperText="Gratis tanya harga & cek slot sebelum Lebaran"
           className={`transition-[opacity,transform] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             isVisible ? 'opacity-100 delay-[280ms]' : 'opacity-0 translate-y-6 delay-0'
           }`}
