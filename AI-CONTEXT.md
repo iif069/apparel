@@ -26,6 +26,20 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-25 (17:15 WIB) — Seragamkan Pencahayaan Flash & Lubang Hanger Kaos (`kaos-01`, `kaos-02`, `kaos-03`)
+* **Perintah Pengguna**:
+  * *"apakah versi web bajunya juga seperti ini? pencahyaan gelapnya gk sama, terus baju di kiri gak ada bolong di hangernya, coba seragam kan kaos yang ada fitur flash nya"*
+* **Perubahan Dilakukan**:
+  * `public/products/kaos-01-front.webp`, `public/products/kaos-01-back.webp`: Membersihkan segitiga putih tertutup di dalam lengkungan gantungan agar bolong transparan seperti kaos lainnya tanpa merusak tepi kain/kayu.
+  * `public/products/kaos-02-back.webp`, `public/products/kaos-03-back.webp`: Menutup lubang alpha nyasar di area badan/huruf (termasuk lubang kecil di huruf `A` pada `ARIF` di `kaos-03-back`) agar tidak berlubang di latar berwarna.
+  * `public/products/kaos-01-{front,back}-flash.webp`, `public/products/kaos-02-{front,back}-flash.webp`, `public/products/kaos-03-{front,back}-flash.webp`: Menyeragamkan tingkat kegelapan ruangan flash dan gantungan kayu di ketiga kaos fitur flash (depan & belakang seimbang; `kaos-01` lum `25`, `kaos-02` lum `17–18` tanpa hitam pekat datar, `kaos-03` lum `21–22`) serta menyamakan mask alpha 100% (`alphaDiff = 0`) antara versi normal dan flash.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit` lulus, `npm run lint` lulus (`No ESLint warnings or errors`), dan `npm run build` lulus (`✓ Compiled successfully in 8.8s`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Verifikasi visual Chrome pada `out/` (`1280×800` dan `390×844`) mengonfirmasi lubang hanger `kaos-01` tembus bersih dan pencahayaan gelap mode flash seragam di ketiga kaos (*Biru Dongker*, *Biru Muda*, *Merah Coral*).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`sudah bgus, push`).
+
+---
+
 ### 2026-12-23 (14:37 WIB) — Tambah Produk Kaos Berkah Mandiri (`kaos-abu` / `kaos-08`)
 * **Perintah Pengguna**:
   * *"Tambahkan ini untuk di kaos"* + mengunggah 2 foto referensi kaos abu-abu lengan pendek (`20261118_091715.jpg`, `20261118_091733.jpg`).
