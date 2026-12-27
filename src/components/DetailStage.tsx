@@ -481,7 +481,7 @@ export function DetailStage({
         <img
           src="/bg/sky-night.webp"
           alt=""
-          className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+          className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -499,7 +499,7 @@ export function DetailStage({
           <img
             src="/bg/clouds-night.webp"
             alt=""
-            className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+            className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
               isFlashActive ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -514,7 +514,7 @@ export function DetailStage({
         <img
           src="/bg/hills-night.webp"
           alt=""
-          className={`absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+          className={`absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -523,14 +523,14 @@ export function DetailStage({
         <img
           src="/bg/butterflies-left.webp"
           alt=""
-          className={`hidden sm:block absolute left-4 lg:left-[26%] xl:left-[29%] top-[18%] lg:top-[22%] w-[56px] lg:w-[74px] h-auto animate-butterfly-a select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+          className={`hidden sm:block absolute left-4 lg:left-[26%] xl:left-[29%] top-[18%] lg:top-[22%] w-[56px] lg:w-[74px] h-auto animate-butterfly-a select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-0' : 'opacity-90'
           }`}
         />
         <img
           src="/bg/butterflies-right.webp"
           alt=""
-          className={`hidden sm:block absolute right-4 lg:right-[26%] xl:right-[29%] top-[16%] lg:top-[20%] w-[52px] lg:w-[70px] h-auto animate-butterfly-b select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+          className={`hidden sm:block absolute right-4 lg:right-[26%] xl:right-[29%] top-[16%] lg:top-[20%] w-[52px] lg:w-[70px] h-auto animate-butterfly-b select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-0' : 'opacity-90'
           }`}
         />
@@ -549,14 +549,14 @@ export function DetailStage({
         <img
           src="/bg/flowers-left-night.webp"
           alt=""
-          className={`absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+          className={`absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
         <img
           src="/bg/flowers-right-night.webp"
           alt=""
-          className={`absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+          className={`absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -573,7 +573,7 @@ export function DetailStage({
       >
         <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/10 to-transparent" />
         <div
-          className={`absolute inset-0 bg-gradient-to-b from-[#070c1b]/65 via-[#070c1b]/20 to-transparent will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+          className={`absolute inset-0 bg-gradient-to-b from-[#070c1b]/65 via-[#070c1b]/20 to-transparent will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -813,7 +813,7 @@ export function DetailStage({
         >
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-black/5 to-transparent" />
           <div
-            className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+            className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
               isFlashActive ? 'opacity-100' : 'opacity-0'
             }`}
           />

@@ -61,7 +61,7 @@ export function GarmentSVG({
       <img
         src={item.side}
         alt={`${item.name} tampak samping`}
-        className={`h-full w-auto max-w-none object-contain object-top transition-[filter] duration-[540ms] delay-[90ms] ease-in-out ${
+        className={`h-full w-auto max-w-none object-contain object-top transition-[filter] duration-[540ms] ease-in-out ${
           isFlashActive ? 'brightness-[0.34] saturate-[0.78] contrast-[1.06]' : ''
         } ${className}`}
       />
@@ -76,7 +76,7 @@ export function GarmentSVG({
         <img
           src={item.front}
           alt={`${item.name} tampak depan`}
-          className={`w-auto max-w-full h-full object-contain object-top transition-[filter] duration-[540ms] delay-[90ms] ease-in-out ${
+          className={`w-auto max-w-full h-full object-contain object-top transition-[filter] duration-[540ms] ease-in-out ${
             showReflectiveOverlay
               ? 'opacity-100 brightness-[0.52] contrast-[1.08]'
               : showNightDimOnly
@@ -88,7 +88,7 @@ export function GarmentSVG({
           <img
             src={item.flashFront}
             alt={`${item.name} tampak depan efek flash`}
-            className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-top will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out ${
+            className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-top will-change-[opacity] transition-opacity duration-[540ms] ease-in-out ${
               showFlashPhoto ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -98,7 +98,7 @@ export function GarmentSVG({
             src={item.reflectiveFront}
             alt=""
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-top mix-blend-screen will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out ${
+            className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-top mix-blend-screen will-change-[opacity] transition-opacity duration-[540ms] ease-in-out ${
               showReflectiveOverlay ? 'opacity-95 reflective-print-lit' : 'opacity-0'
             }`}
           />
@@ -117,7 +117,7 @@ export function GarmentSVG({
         <img
           src={backSrc}
           alt={`${item.name} tampak belakang`}
-          className={`w-auto max-w-full h-full object-contain object-top transition-[filter] duration-[540ms] delay-[90ms] ease-in-out ${
+          className={`w-auto max-w-full h-full object-contain object-top transition-[filter] duration-[540ms] ease-in-out ${
             showReflectiveOverlay
               ? 'opacity-100 brightness-[0.52] contrast-[1.08]'
               : showNightDimOnly
@@ -129,7 +129,7 @@ export function GarmentSVG({
           <img
             src={item.flashBack}
             alt={`${item.name} tampak belakang efek flash`}
-            className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-top will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out ${
+            className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-top will-change-[opacity] transition-opacity duration-[540ms] ease-in-out ${
               showFlashPhoto ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -139,7 +139,7 @@ export function GarmentSVG({
             src={reflectiveBackSrc}
             alt=""
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-top mix-blend-screen will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out ${
+            className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-top mix-blend-screen will-change-[opacity] transition-opacity duration-[540ms] ease-in-out ${
               showReflectiveOverlay ? 'opacity-95 reflective-print-lit' : 'opacity-0'
             }`}
           />

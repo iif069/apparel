@@ -26,6 +26,23 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-27 (19:11 WIB) — Hilangkan Kedip Sisa Saat Transisi ke Mode Gelap (Halaman Rak & Detail)
+* **Perintah Pengguna**:
+  * *"Masih ada kedip² pas transisi ke mode gelap"*
+* **Akar Masalah (Audit CDP Screencast `out/`)**:
+  * `html.flash-transitioning` + `@property --color-ink 270ms steps(1, end)` + `will-change: background-color, border-color` pada puluhan kartu/pill `backdrop-blur-md` & `.glass` membuat Chromium menahan repaint hingga akhir, berubah ke abu-abu keruh mid-fade, lalu memutus transisi secara mendadak (`103 -> 26` dalam 16ms) ketika timer `950ms` (`flashCleanupTimerRef`) menghapus kelas transisi.
+  * Teks label tombol *Flash* (`Mode Malam · Flash Aktif` + petir kuning) sempat muncul di atas kapsul putih terang sebelum background tombol selesai menggelap.
+  * Callout desktop `Sambut RAMADAN` dan `Edisi THR` di [`src/components/HangerRack.tsx`](./src/components/HangerRack.tsx) memiliki `transition-colors duration-[540ms]` sehingga sempat berubah menjadi abu-abu gelap di atas langit malam sebelum mendadak memutih.
+* **Perubahan Dilakukan**:
+  * [`src/app/globals.css`](./src/app/globals.css) & [`src/app/page.tsx`](./src/app/page.tsx): Menghapus seluruh `@property --color-*`, `--color-on-ink`, `html.flash-transitioning`, `flashRafRef`, `flashCleanupTimerRef`, dan `transition-colors` pada `<main>`. Tema UI (`[data-night='true']` lewat `useLayoutEffect`) kini berganti serempak secara atomik dalam 1 frame sebelum cat browser pertama, tanpa fase abu-abu keruh ataupun lompatan timer `950ms`.
+  * [`src/components/HangerRack.tsx`](./src/components/HangerRack.tsx), [`src/components/DetailStage.tsx`](./src/components/DetailStage.tsx), & [`src/components/GarmentSVG.tsx`](./src/components/GarmentSVG.tsx): Menghapus `transition-colors duration-[540ms]` pada callout Ramadan/THR & sorot rel chrome, serta menghapus `delay-[90ms]` pada layer malam (`sky-night`, `clouds-night`, `hills-night`, `flowers-*-night`, kupu-kupu, scrim, dan sablon *flash*) sehingga animasi berurutan matahari turun -> bulan masuk, pergeseran langit/bukit/bunga, dan pijar sablon mulai meluncur sejak frame pertama.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, `Exporting (2/2)`) lulus dengan `0` error.
+  * Audit screencast CDP 60fps & screenshot verifikasi pada desktop (`1280×800`) maupun mobile (`390×844` & `375×667`, `0px` horizontal overflow) di rak utama dan `DetailStage` mengonfirmasi peralihan UI serempak bersih tanpa fase abu-abu, tanpa loncatan akhir, dan transisi Matahari -> Bulan di balik awan tetap halus.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2026-12-27 (17:55 WIB) — Perbaiki Kedip² Transisi Mode Gelap/Terang Halaman Detail + Matahari di Balik Awan & Transisi Berurutan Matahari ↔ Bulan
 * **Perintah Pengguna**:
   * *"Saat coba tes flash di halaman detail, kok kayak ada kedip² dikit ya / Saat perpindahan mode gelap dan terang"*

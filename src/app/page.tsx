@@ -220,41 +220,9 @@ export default function HomePage() {
     setIsDetailOpen(false);
   };
 
-  const flashRafRef = useRef<number | null>(null);
-  const flashCleanupTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const handleToggleFlash = () => {
     playSound('click');
-
-    const root = document.documentElement;
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (flashRafRef.current) {
-      cancelAnimationFrame(flashRafRef.current);
-      flashRafRef.current = null;
-    }
-    if (flashCleanupTimerRef.current) {
-      clearTimeout(flashCleanupTimerRef.current);
-      flashCleanupTimerRef.current = null;
-    }
-
-    if (prefersReducedMotion) {
-      setIsFlashActive((prev) => !prev);
-      return;
-    }
-
-    // Pasang kelas transisi 1 frame sebelum state/data-night diubah agar browser merekam warna awal
-    root.classList.add('flash-transitioning');
-    flashRafRef.current = requestAnimationFrame(() => {
-      flashRafRef.current = null;
-      setIsFlashActive((prev) => !prev);
-      flashCleanupTimerRef.current = setTimeout(() => {
-        root.classList.remove('flash-transitioning');
-        flashCleanupTimerRef.current = null;
-      }, 950);
-    });
+    setIsFlashActive((prev) => !prev);
   };
 
   // Sinkronkan data-night tepat setelah React commit DOM agar benda langit, awan, baju, kartu & teks berjalan serempak
@@ -269,19 +237,6 @@ export default function HomePage() {
       delete root.dataset.night;
     };
   }, [isFlashActive]);
-
-  useEffect(() => {
-    return () => {
-      if (flashRafRef.current) {
-        cancelAnimationFrame(flashRafRef.current);
-      }
-      if (flashCleanupTimerRef.current) {
-        clearTimeout(flashCleanupTimerRef.current);
-      }
-      document.documentElement.classList.remove('flash-transitioning');
-      delete document.documentElement.dataset.night;
-    };
-  }, []);
 
   const handleToggleAdmin = () => {
     setIsAdmin((prev) => {
@@ -501,7 +456,7 @@ export default function HomePage() {
       <main
         aria-hidden={!isCatalogReady || isDetailOpen || isCustomModalOpen}
         inert={!isCatalogReady || isDetailOpen || isCustomModalOpen ? true : undefined}
-        className={`min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden transition-colors duration-[540ms] ease-in-out ${
+        className={`min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden ${
           isFlashActive ? 'bg-[#070c1b]' : 'bg-[#64a2d3]'
         }`}
       >
@@ -522,7 +477,7 @@ export default function HomePage() {
           <img
             src="/bg/sky-night.webp"
             alt=""
-            className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+            className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
               isFlashActive ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -543,7 +498,7 @@ export default function HomePage() {
               <img
                 src="/bg/clouds-night.webp"
                 alt=""
-                className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+                className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
                   isFlashActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />

@@ -330,7 +330,7 @@ export function HangerRack({
         <img
           src="/bg/hills-night.webp"
           alt=""
-          className={`absolute inset-0 w-full h-full object-cover object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+          className={`absolute inset-0 w-full h-full object-cover object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -342,7 +342,7 @@ export function HangerRack({
       {/* Kupu-kupu di Langit Samping (z-[4]: hanya tampil di mode Siang, menghilang lembut di malam hari) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-[4] overflow-hidden will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+        className={`pointer-events-none absolute inset-0 z-[4] overflow-hidden will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
           isFlashActive ? 'opacity-0' : 'opacity-100'
         }`}
       >
@@ -385,14 +385,14 @@ export function HangerRack({
           <img
             src="/bg/flowers-left-night.webp"
             alt=""
-            className={`absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+            className={`absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
               isFlashActive ? 'opacity-100' : 'opacity-0'
             }`}
           />
           <img
             src="/bg/flowers-right-night.webp"
             alt=""
-            className={`absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+            className={`absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
               isFlashActive ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -447,7 +447,7 @@ export function HangerRack({
           } flex-col absolute left-6 xl:left-8 2xl:left-12 top-[44%] -translate-y-1/2 z-[4] pointer-events-none text-left`}
         >
           <span
-            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight transition-colors duration-[540ms] ease-in-out ${
+            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight ${
               isFlashActive
                 ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
                 : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
@@ -456,7 +456,7 @@ export function HangerRack({
             Sambut
           </span>
           <span
-            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight transition-colors duration-[540ms] ease-in-out ${
+            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight ${
               isFlashActive
                 ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
                 : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
@@ -472,7 +472,7 @@ export function HangerRack({
           } flex-col absolute right-6 xl:right-8 2xl:right-12 top-[44%] -translate-y-1/2 z-[4] pointer-events-none text-right`}
         >
           <span
-            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight transition-colors duration-[540ms] ease-in-out ${
+            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight ${
               isFlashActive
                 ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
                 : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
@@ -485,7 +485,7 @@ export function HangerRack({
               : 'Edisi Ramadan'}
           </span>
           <span
-            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight transition-colors duration-[540ms] ease-in-out ${
+            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight ${
               isFlashActive
                 ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
                 : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
@@ -501,11 +501,11 @@ export function HangerRack({
             {/* Batang Kawat Chrome Horizontal (Tepat menembus lengkung kait hanger di y=6px + pt-3) */}
             <div className="absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] z-0 shadow-sm pointer-events-none overflow-hidden bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a]">
               <div
-                className={`absolute inset-0 bg-gradient-to-b from-[#4a5772] via-[#94a3b8] via-28% to-[#090d16] will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+                className={`absolute inset-0 bg-gradient-to-b from-[#4a5772] via-[#94a3b8] via-28% to-[#090d16] will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
                   isFlashActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />
-              <div className={`relative w-full h-[2px] transition-colors duration-[540ms] ease-in-out ${isFlashActive ? 'bg-white/30' : 'bg-white/85'}`} />
+              <div className={`relative w-full h-[2px] ${isFlashActive ? 'bg-white/30' : 'bg-white/85'}`} />
             </div>
 
             {/* Deretan Baju Gantungan yang Bisa Digeser, Di-hover, & Di-klik di HP */}
@@ -769,7 +769,7 @@ export function HangerRack({
               <img
                 src="/bg/flowers-peek-night.webp"
                 alt=""
-                className={`absolute inset-0 w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+                className={`absolute inset-0 w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
                   isFlashActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />
