@@ -88,9 +88,9 @@ export function HangerHookSVG({
 
           {/* Label Harga Miring (-8°) Warna Ungu Brand Lembut */}
           <span
-            className="absolute -top-[2px] left-[10px] inline-flex items-center gap-1 font-semibold text-[9.5px] leading-tight text-brand bg-brand-soft border border-brand/40 px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap transform -rotate-[8deg] origin-top-left"
+            className="absolute -top-[2px] left-[10px] inline-flex items-center gap-1 font-semibold text-[9.5px] leading-tight text-brand-ink bg-brand-soft border border-brand/40 px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap transform -rotate-[8deg] origin-top-left"
           >
-            <span className="w-1.5 h-1.5 rounded-full border border-brand/50 bg-white" />
+            <span className="w-1.5 h-1.5 rounded-full border border-brand/50 bg-surface" />
             {priceTagText}
           </span>
         </div>

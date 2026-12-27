@@ -36,6 +36,7 @@ import { AngleTabs } from './AngleTabs';
 import { OrderBottomBar } from './OrderBottomBar';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WindBreezeOverlay } from './WindBreezeOverlay';
+import { NightAtmosphereOverlay } from './NightAtmosphereOverlay';
 import { trackProductDetailView, trackWhatsAppClick } from '@/lib/analytics';
 
 const DETAIL_ICON_MAP: Record<DetailIconName, LucideIcon> = {
@@ -224,8 +225,8 @@ export function DetailStage({
     <div className="bg-surface/95 backdrop-blur-md border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-soft">
       {/* Badge Status */}
       <div className="flex items-center gap-1.5 flex-wrap">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-brand-soft text-brand border border-brand/30">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse motion-reduce:animate-none" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-brand-soft text-brand-ink border border-brand/30">
+          <span className="w-1.5 h-1.5 rounded-full bg-brand-ink animate-pulse motion-reduce:animate-none" />
           Sampel custom · Siap edisi Lebaran
         </span>
         <span className="px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-page text-ink/75 border border-line">
@@ -277,7 +278,7 @@ export function DetailStage({
                   <span
                     className={`w-6 h-6 rounded-full transition-transform ${
                       isSelected
-                        ? 'ring-2 ring-brand ring-offset-2 ring-offset-surface scale-110'
+                        ? 'ring-2 ring-brand-ink ring-offset-2 ring-offset-surface scale-110'
                         : 'ring-1 ring-line hover:scale-110'
                     }`}
                     style={{ backgroundColor: it.hex }}
@@ -293,7 +294,7 @@ export function DetailStage({
 
   // Pembungkus icon seragam (outline lucide di lingkaran brand-soft)
   const renderIconCircle = (IconComponent: LucideIcon) => (
-    <span className="w-8 h-8 rounded-full bg-brand-soft text-brand flex items-center justify-center shrink-0">
+    <span className="w-8 h-8 rounded-full bg-brand-soft text-brand-ink flex items-center justify-center shrink-0">
       <IconComponent className="w-4 h-4" />
     </span>
   );
@@ -314,7 +315,7 @@ export function DetailStage({
               key={aud.label}
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-page border border-line text-[13.5px] font-medium text-ink"
             >
-              <IconComponent className="w-4 h-4 text-brand shrink-0" />
+              <IconComponent className="w-4 h-4 text-brand-ink shrink-0" />
               <span>{aud.label}</span>
             </span>
           );
@@ -348,21 +349,27 @@ export function DetailStage({
     </div>
   );
 
-  // Tombol Tes Sablon Menyala (Flash) dipakai bersama di mobile & desktop
+  // Tombol Tes Sablon Menyala (Flash) / Mode Malam dipakai bersama di mobile & desktop
   const renderFlashButton = () =>
-    hasFlashEffect ? (
+    hasFlashEffect || isFlashActive ? (
       <button
         type="button"
         onClick={handleStageToggleFlash}
         aria-pressed={isFlashActive}
         className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[13px] font-bold border transition-all cursor-pointer shadow-sm ${
           isFlashActive
-            ? 'bg-ink text-surface border-ink shadow-soft'
-            : 'bg-surface text-ink border-line hover:border-brand/50 hover:text-brand'
+            ? 'bg-surface/95 backdrop-blur-md text-ink border-line shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:border-brand/50'
+            : 'bg-surface text-ink border-line hover:border-brand/50 hover:text-brand-ink'
         }`}
       >
-        <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand'}`} />
-        <span>{isFlashActive ? 'Sablon Menyala: Aktif' : 'Tes Sablon Menyala (Flash)'}</span>
+        <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand-ink'}`} />
+        <span>
+          {isFlashActive
+            ? hasFlashEffect
+              ? 'Mode Malam · Flash Aktif'
+              : 'Mode Malam: Aktif'
+            : 'Tes Sablon Menyala (Flash)'}
+        </span>
       </button>
     ) : null;
 
@@ -393,7 +400,7 @@ export function DetailStage({
         <ol className="flex flex-col gap-3">
           {steps.map((step, idx) => (
             <li key={step.title} className="flex items-start gap-3">
-              <span className="mt-0.5 w-7 h-7 rounded-full bg-brand-soft text-brand text-[12px] font-bold flex items-center justify-center shrink-0 tabular-nums">
+              <span className="mt-0.5 w-7 h-7 rounded-full bg-brand-soft text-brand-ink text-[12px] font-bold flex items-center justify-center shrink-0 tabular-nums">
                 {idx + 1}
               </span>
               <div className="flex flex-col gap-0.5 min-w-0">
@@ -447,65 +454,129 @@ export function DetailStage({
 
   return (
     <section
+      data-night={isFlashActive ? 'true' : undefined}
       role="dialog"
       aria-modal="true"
       aria-hidden={!isVisible ? true : undefined}
       aria-label={`Detail ${productName}`}
-      className={`fixed inset-0 z-50 bg-[#64a2d3] flex flex-col w-full h-[100dvh] overflow-hidden transition-opacity duration-[250ms] ease-out motion-reduce:transition-none ${
+      className={`fixed inset-0 z-50 flex flex-col w-full h-[100dvh] overflow-hidden transition-[opacity,background-color] duration-[350ms] ease-out motion-reduce:transition-none ${
+        isFlashActive ? 'bg-[#070c1b]' : 'bg-[#64a2d3]'
+      } ${
         isVisible
           ? 'opacity-100 pointer-events-auto'
           : 'opacity-0 pointer-events-none'
       }`}
     >
-      {/* Latar Pemandangan Seragam dengan Panggung Depan (Langit, Awan, Bukit, Bunga, Kupu-kupu & Tiupan Angin) */}
+      {/* Latar Pemandangan Versi Siang & Malam Seragam dengan Panggung Depan */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-all duration-300 ${
-          isFlashActive ? 'brightness-[0.28] saturate-[0.7]' : ''
-        }`}
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
+        {/* Langit Siang & Malam */}
         <img
           src="/bg/sky.webp"
           alt=""
-          className="w-full h-full object-cover object-top select-none"
+          className={`w-full h-full object-cover object-top select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-0' : 'opacity-100'
+          }`}
         />
+        <img
+          src="/bg/sky-night.webp"
+          alt=""
+          className={`absolute inset-0 w-full h-full object-cover object-top select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        {/* Awan Siang & Malam */}
         <img
           src="/bg/clouds.webp"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover object-top animate-cloud-drift select-none"
+          className={`absolute inset-0 w-full h-full object-cover object-top animate-cloud-drift select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-0' : 'opacity-100'
+          }`}
         />
+        <img
+          src="/bg/clouds-night.webp"
+          alt=""
+          className={`absolute inset-0 w-full h-full object-cover object-top animate-cloud-drift select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        {/* Bukit Siang & Malam */}
         <img
           src="/bg/hills.webp"
           alt=""
-          className="absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none"
+          className={`absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-0' : 'opacity-100'
+          }`}
         />
+        <img
+          src="/bg/hills-night.webp"
+          alt=""
+          className={`absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        {/* Kupu-kupu (Siang) */}
         <img
           src="/bg/butterflies-left.webp"
           alt=""
-          className="hidden sm:block absolute left-4 lg:left-[26%] xl:left-[29%] top-[18%] lg:top-[22%] w-[56px] lg:w-[74px] h-auto animate-butterfly-a select-none opacity-90"
+          className={`hidden sm:block absolute left-4 lg:left-[26%] xl:left-[29%] top-[18%] lg:top-[22%] w-[56px] lg:w-[74px] h-auto animate-butterfly-a select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-0' : 'opacity-90'
+          }`}
         />
         <img
           src="/bg/butterflies-right.webp"
           alt=""
-          className="hidden sm:block absolute right-4 lg:right-[26%] xl:right-[29%] top-[16%] lg:top-[20%] w-[52px] lg:w-[70px] h-auto animate-butterfly-b select-none opacity-90"
+          className={`hidden sm:block absolute right-4 lg:right-[26%] xl:right-[29%] top-[16%] lg:top-[20%] w-[52px] lg:w-[70px] h-auto animate-butterfly-b select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-0' : 'opacity-90'
+          }`}
         />
+
+        {/* Bunga Sudut Siang & Malam */}
         <img
           src="/bg/flowers-left.webp"
           alt=""
-          className="absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none"
+          className={`absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-0' : 'opacity-100'
+          }`}
         />
         <img
           src="/bg/flowers-right.webp"
           alt=""
-          className="absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none"
+          className={`absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+        <img
+          src="/bg/flowers-left-night.webp"
+          alt=""
+          className={`absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <img
+          src="/bg/flowers-right-night.webp"
+          alt=""
+          className={`absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       </div>
+      <NightAtmosphereOverlay isNight={isFlashActive} variant="detail" className="z-[1]" />
       <WindBreezeOverlay isFlashActive={isFlashActive} className="z-[1]" />
 
       {/* 1. HEADER DETAIL TETAP DI ATAS (Kapsul mengambang di mobile & auto-hide saat scroll turun) */}
       <div
         aria-hidden="true"
-        className={`lg:hidden pointer-events-none absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/35 via-white/10 to-transparent backdrop-blur-lg [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] z-40 transition-opacity duration-300 ${
+        className={`lg:hidden pointer-events-none absolute top-0 left-0 right-0 h-24 bg-gradient-to-b ${
+          isFlashActive
+            ? 'from-[#070c1b]/65 via-[#070c1b]/20 to-transparent'
+            : 'from-white/35 via-white/10 to-transparent'
+        } backdrop-blur-lg [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] z-40 transition-opacity duration-300 ${
           !isHeaderHidden && isScrolled ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -520,7 +591,7 @@ export function DetailStage({
             ref={backButtonRef}
             type="button"
             onClick={onClose}
-            className="press inline-flex items-center gap-2.5 min-w-[44px] h-11 px-2.5 md:px-3.5 rounded-full bg-surface border border-line shadow-sm hover:border-brand/40 text-ink hover:text-brand transition-colors cursor-pointer shrink-0"
+            className="press inline-flex items-center gap-2.5 min-w-[44px] h-11 px-2.5 md:px-3.5 rounded-full bg-surface border border-line shadow-sm hover:border-brand/40 text-ink hover:text-brand-ink transition-colors cursor-pointer shrink-0"
             aria-label="Kembali ke rak"
           >
             <ArrowLeft className="w-5 h-5 stroke-[2] shrink-0" />
@@ -629,9 +700,11 @@ export function DetailStage({
               <AngleTabs currentAngle={viewAngle} onSelectAngle={setViewAngle} onPlaySound={onPlaySound} />
               {renderFlashButton()}
             </div>
-            {hasFlashEffect && (
+            {(hasFlashEffect || isFlashActive) && (
               <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-line/75 shadow-sm text-[11.5px] text-ink/80 font-medium text-center mt-2">
-                Sablon memantul terang saat kena cahaya flash
+                {hasFlashEffect
+                  ? 'Sablon memantul terang saat kena cahaya flash'
+                  : 'Mode malam aktif · Matikan untuk kembali ke tampilan siang'}
               </span>
             )}
           </div>
@@ -712,7 +785,11 @@ export function DetailStage({
               }`}
             >
               Geser atau ketuk baju untuk putar sudut pandang
-              {hasFlashEffect ? ' · Sablon memantul terang saat kena cahaya flash' : ''}
+              {hasFlashEffect
+                ? ' · Sablon memantul terang saat kena cahaya flash'
+                : isFlashActive
+                ? ' · Mode malam aktif'
+                : ''}
             </span>
           </div>
 
@@ -734,7 +811,11 @@ export function DetailStage({
         {/* Progressive blur + gradasi transparan di tepi bawah agar kartu di belakang memudar halus & tidak menyatu dengan dock CTA */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 bottom-0 h-44 z-30 bg-gradient-to-t from-black/20 via-black/5 to-transparent backdrop-blur-md [mask-image:linear-gradient(to_top,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_65%,transparent_100%)]"
+          className={`pointer-events-none fixed inset-x-0 bottom-0 h-44 z-30 bg-gradient-to-t ${
+            isFlashActive
+              ? 'from-black/60 via-black/25 to-transparent'
+              : 'from-black/20 via-black/5 to-transparent'
+          } backdrop-blur-md [mask-image:linear-gradient(to_top,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_65%,transparent_100%)]`}
         />
         <OrderBottomBar
           onOrderViaWhatsApp={handleWhatsAppClick}

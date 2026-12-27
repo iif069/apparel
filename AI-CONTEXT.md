@@ -26,6 +26,24 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-27 (15:30 WIB) — 2 Versi Latar & UI Siang–Malam Lengkap Saat Mode Flash Aktif
+* **Perintah Pengguna**:
+  * *"Aku suka konsep nya. Mungkin yang ada coba flash, bg dan semuanya jadi mode malam, jadi kamu bikin 2 versi siang dan malam saat mode flash aktif"*
+* **Perubahan Dilakukan**:
+  * `public/bg/sky-night.webp`, `clouds-night.webp`, `hills-night.webp`, `flowers-peek-night.webp`, `flowers-left-night.webp`, `flowers-right-night.webp` *(baru)*: Membuat set latar pemandangan versi malam yang selaras 1:1 dengan siluet versi siang (langit malam berbintang, awan perak diterangi bulan, perbukitan hijau-indigo malam, dan bunga padang rumput bernuansa malam tanpa halo).
+  * `src/components/NightAtmosphereOverlay.tsx` *(baru)*: Menambahkan bulan sabit lembut bertema Ramadan di langit terbuka, bintang berkelip halus, dan kunang-kunang yang melayang di padang rumput saat mode malam aktif.
+  * `tailwind.config.ts` & `src/app/globals.css`: Mengubah token tema MIG UI (`page`, `surface`, `line`, `ink`, `muted`, `brand`, `brand-soft`, `brand-ink`, `.glass`) ke CSS RGB variables dengan varian `[data-night='true']` agar seluruh Topbar, pill kategori, tombol kontrol, footer, dan seluruh kartu detail otomatis beralih ke mode gelap yang kontras dan nyaman dibaca, beserta keyframe bintang & kunang-kunang (`prefers-reduced-motion: reduce` didukung).
+  * `src/app/page.tsx`, `src/components/HangerRack.tsx`, `src/components/DetailStage.tsx`: Menghubungkan transisi crossfade halus antara versi Siang dan Malam pada semua layer latar, memudarkan kupu-kupu di malam hari, meredupkan rel kawat chrome & kait gantungan, menyelaraskan warna teks/ikon lewat token `brand-ink`, serta memastikan tombol toggle Mode Malam/Flash tetap tampil selama mode malam aktif agar pengguna tidak terjebak saat bergeser ke kaos non-reflektif.
+  * `src/components/GarmentSVG.tsx`, `src/components/GarmentRotator.tsx`, `src/components/WindBreezeOverlay.tsx`, `src/components/Topbar.tsx`, `src/components/BackgroundMusic.tsx`, `src/components/HangerHookSVG.tsx`, `src/components/CustomCatalogModal.tsx`: Menambahkan peredupan pencahayaan malam alami pada foto tampak samping (`side-left`) dan kaos non-flash agar menyatu dengan suasana malam, menjaga kontras tombol berlatar warna (`text-white`), dan menyesuaikan visibilitas tiupan angin malam.
+  * `src/lib/preloadCatalog.ts`: Memasukkan aset `*-night.webp` ke antrean preload sekunder agar peralihan siang ↔ malam berlangsung instan tanpa menunda pemuatan awal.
+  * `AGENTS.md`: Memperbarui dokumentasi latar pemandangan 2 versi Siang & Malam.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, `Exporting (2/2)`) lulus dengan `0` error.
+  * Verifikasi screenshot Chrome headless pada `out/` untuk desktop (`1280×800`) dan mobile (`390×844` & `375×667`, `0px` horizontal overflow) di panggung rak (item flash & non-flash) maupun halaman detail (depan, belakang, samping, kartu info) terkonfirmasi rapi dan kontras di versi siang maupun malam.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2026-12-27 (14:05 WIB) — Perbaiki Callout Desktop, Lubang Hanger Transparan, Parallax Bukit HP, Efek Tiupan Angin & Latar Halaman Detail
 * **Perintah Pengguna**:
   * *"di dekstop sambut ramadan ketutup rak gantungan, beberapa baju bagian hangernya ada yang masih putih gak bolong, di bagian hp kalau bisa pas geser kiri atau kanan bg bukitnya juga ikut geser, terus kasih efek kayak tiupan angin gitu sesekali bukan bajunya yang bergoyang tapi kayak efek tiupan, kalau bisa bagian detail juga bg nya di samain dengan depan ini, kemudian push"*

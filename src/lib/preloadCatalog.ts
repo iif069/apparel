@@ -23,7 +23,7 @@ function collectItemUrls(
   }
 }
 
-// Aset latar pemandangan bertingkat (langit, awan, bukit, bunga depan, kupu-kupu)
+// Aset latar pemandangan bertingkat versi siang (langit, awan, bukit, bunga depan, kupu-kupu)
 const SCENIC_BG_URLS = [
   '/bg/sky.webp',
   '/bg/clouds.webp',
@@ -33,6 +33,16 @@ const SCENIC_BG_URLS = [
   '/bg/flowers-right.webp',
   '/bg/butterflies-left.webp',
   '/bg/butterflies-right.webp',
+];
+
+// Aset latar pemandangan versi malam (dimuat di latar belakang agar peralihan ke Mode Flash instan)
+const SCENIC_NIGHT_BG_URLS = [
+  '/bg/sky-night.webp',
+  '/bg/clouds-night.webp',
+  '/bg/hills-night.webp',
+  '/bg/flowers-peek-night.webp',
+  '/bg/flowers-left-night.webp',
+  '/bg/flowers-right-night.webp',
 ];
 
 /**
@@ -66,7 +76,10 @@ export function collectCatalogImageUrls(
     }
   }
 
-  // Prioritas 3: Tampak belakang & aset efek flash
+  // Prioritas 3: Tampak belakang, aset efek flash & latar pemandangan mode malam
+  for (const nightBgUrl of SCENIC_NIGHT_BG_URLS) {
+    pushUnique(urls, seen, nightBgUrl);
+  }
   for (const catId of orderedIds) {
     for (const item of categories[catId].rack) {
       collectItemUrls(
@@ -125,7 +138,10 @@ export function collectSplitCatalogImageUrls(
     }
   }
 
-  // Tahap 3: Tampak belakang & aset efek flash semua kategori
+  // Tahap 3: Aset latar mode malam, tampak belakang & aset efek flash semua kategori
+  for (const nightBgUrl of SCENIC_NIGHT_BG_URLS) {
+    pushUnique(secondary, seen, nightBgUrl);
+  }
   for (const catId of orderedIds) {
     for (const item of categories[catId].rack) {
       collectItemUrls(

@@ -117,7 +117,7 @@ export function BackgroundMusic({ soundEnabled }: BackgroundMusicProps) {
       aria-pressed={isPlaying}
       className={`press shrink-0 whitespace-nowrap select-none flex items-center justify-center gap-2 min-h-[44px] h-11 w-11 sm:w-auto sm:px-3.5 rounded-full border transition-colors cursor-pointer shadow-sm ${
         isPlaying
-          ? 'bg-brand-soft/60 text-brand border-brand/40'
+          ? 'bg-brand-soft/80 text-brand-ink border-brand-ink/35'
           : 'bg-surface text-ink border-line hover:border-brand/40'
       }`}
       aria-label={isPlaying ? 'Jeda musik latar' : 'Putar musik latar'}
@@ -125,9 +125,9 @@ export function BackgroundMusic({ soundEnabled }: BackgroundMusicProps) {
       {/* Visualizer Bar Equalizer berdenyut saat musik aktif */}
       {isPlaying ? (
         <div className="flex items-end justify-center gap-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true">
-          <span className="w-0.5 h-3 bg-brand rounded-full animate-music-bar-1" />
-          <span className="w-0.5 h-2 bg-brand rounded-full animate-music-bar-2" />
-          <span className="w-0.5 h-3 bg-brand rounded-full animate-music-bar-3" />
+          <span className="w-0.5 h-3 bg-brand-ink rounded-full animate-music-bar-1" />
+          <span className="w-0.5 h-2 bg-brand-ink rounded-full animate-music-bar-2" />
+          <span className="w-0.5 h-3 bg-brand-ink rounded-full animate-music-bar-3" />
         </div>
       ) : (
         <Music className="w-4 h-4 text-muted shrink-0" aria-hidden="true" />

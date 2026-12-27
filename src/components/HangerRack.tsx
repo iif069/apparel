@@ -8,6 +8,7 @@ import { HangerHookSVG } from './HangerHookSVG';
 import { GarmentSVG } from './GarmentSVG';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WindBreezeOverlay } from './WindBreezeOverlay';
+import { NightAtmosphereOverlay } from './NightAtmosphereOverlay';
 import { trackWhatsAppClick } from '@/lib/analytics';
 
 interface HangerRackProps {
@@ -315,26 +316,36 @@ export function HangerRack({
 
   return (
     <section className="relative w-full flex-1 flex flex-col justify-between overflow-hidden bg-transparent select-none min-h-0">
-      {/* Lapisan Bukit Hijau di Belakang Produk (z-[1], ikut bergeser halus saat swipe kiri/kanan di HP) */}
+      {/* Lapisan Bukit Hijau Versi Siang & Malam di Belakang Produk (z-[1], ikut parallax saat swipe di HP) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-0 inset-x-0 max-md:w-[158%] max-md:-left-[29%] max-md:right-auto h-[132%] sm:h-[126%] md:h-[120%] z-[1] transition-[filter] duration-300 will-change-transform ${
-          isFlashActive ? 'brightness-[0.28] saturate-[0.7]' : ''
-        }`}
+        className="pointer-events-none absolute bottom-0 inset-x-0 max-md:w-[158%] max-md:-left-[29%] max-md:right-auto h-[132%] sm:h-[126%] md:h-[120%] z-[1] will-change-transform"
         style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 144px), 0, 0)' }}
       >
         <img
           src="/bg/hills.webp"
           alt=""
-          className="w-full h-full object-cover object-bottom select-none"
+          className={`w-full h-full object-cover object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+        <img
+          src="/bg/hills-night.webp"
+          alt=""
+          className={`absolute inset-0 w-full h-full object-cover object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       </div>
 
-      {/* Kupu-kupu di Langit Samping (z-[4]: melayang di ruang udara, tidak menutupi desain baju) */}
+      {/* Atmosfer Malam (Bulan Sabit, Bintang Berkelip & Kunang-kunang Padang Rumput) */}
+      <NightAtmosphereOverlay isNight={isFlashActive} variant="rack" className="z-[3]" />
+
+      {/* Kupu-kupu di Langit Samping (z-[4]: hanya tampil di mode Siang, menghilang lembut di malam hari) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-[4] overflow-hidden transition-all duration-300 ${
-          isFlashActive ? 'brightness-[0.34] saturate-[0.75]' : ''
+        className={`pointer-events-none absolute inset-0 z-[4] overflow-hidden transition-opacity duration-500 motion-reduce:transition-none ${
+          isFlashActive ? 'opacity-0' : 'opacity-100'
         }`}
       >
         <img
@@ -352,26 +363,44 @@ export function HangerRack({
       {/* Efek Tiupan Angin Sesekali di Ruang Udara (z-[15], tanpa menggoyang baju) */}
       <WindBreezeOverlay isFlashActive={isFlashActive} className="z-[15]" />
 
-      {/* Rumpun Bunga Corner Kiri & Kanan (z-20: melayang lembut di bingkai sudut bawah, sedikit parallax di HP) */}
+      {/* Rumpun Bunga Corner Kiri & Kanan Versi Siang & Malam (z-20: melayang lembut di sudut bawah, ikut parallax di HP) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-20 overflow-hidden transition-[filter] duration-300 ${
-          isFlashActive ? 'brightness-[0.34] saturate-[0.75]' : ''
-        }`}
+        className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
       >
         <div
           className="absolute inset-0 will-change-transform"
           style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 42px), 0, 0)' }}
         >
+          {/* Siang */}
           <img
             src="/bg/flowers-left.webp"
             alt=""
-            className="absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none"
+            className={`absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+              isFlashActive ? 'opacity-0' : 'opacity-100'
+            }`}
           />
           <img
             src="/bg/flowers-right.webp"
             alt=""
-            className="absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none"
+            className={`absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+              isFlashActive ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+          {/* Malam */}
+          <img
+            src="/bg/flowers-left-night.webp"
+            alt=""
+            className={`absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+              isFlashActive ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          <img
+            src="/bg/flowers-right-night.webp"
+            alt=""
+            className={`absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+              isFlashActive ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         </div>
       </div>
@@ -392,10 +421,10 @@ export function HangerRack({
               colorName: activeColorName,
             })
           }
-          className="press inline-flex items-center gap-2.5 min-h-[44px] px-4 py-2 rounded-full bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 shadow-[0_6px_24px_rgba(0,0,0,0.08)] text-[13px] font-semibold text-ink hover:text-brand transition-colors cursor-pointer"
+          className="press inline-flex items-center gap-2.5 min-h-[44px] px-4 py-2 rounded-full bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 shadow-[0_6px_24px_rgba(0,0,0,0.08)] text-[13px] font-semibold text-ink hover:text-brand-ink transition-colors cursor-pointer"
           title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
         >
-          <WhatsAppIcon className="w-4 h-4 text-brand shrink-0" />
+          <WhatsAppIcon className="w-4 h-4 text-brand-ink shrink-0" />
           <span>Desain custom? Chat via WhatsApp</span>
         </a>
       </div>
@@ -406,7 +435,11 @@ export function HangerRack({
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-[2]">
           <div className="flex flex-col items-center select-none transform -translate-y-16 md:-translate-y-20">
             <span
-              className={`font-display text-[22vw] sm:text-[20vw] md:text-[17vw] leading-none text-white/35 drop-shadow-[0_4px_24px_rgba(28,72,116,0.16)] tracking-wider select-none transition-[opacity,transform] motion-reduce:transition-none motion-reduce:transform-none ${heroTransitionClass}`}
+              className={`font-display text-[22vw] sm:text-[20vw] md:text-[17vw] leading-none tracking-wider select-none transition-[opacity,transform,color] duration-500 motion-reduce:transition-none motion-reduce:transform-none ${
+                isFlashActive
+                  ? 'text-indigo-100/15 drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]'
+                  : 'text-white/35 drop-shadow-[0_4px_24px_rgba(28,72,116,0.16)]'
+              } ${heroTransitionClass}`}
             >
               {categoryData.heroTitle || 'APPAREL'}
             </span>
@@ -472,8 +505,14 @@ export function HangerRack({
           {/* Panggung Rak Baju (z-10) */}
           <div className="relative w-full z-10">
             {/* Batang Kawat Chrome Horizontal (Tepat menembus lengkung kait hanger di y=6px + pt-3) */}
-            <div className="absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a] z-0 shadow-sm pointer-events-none">
-              <div className="w-full h-[2px] bg-white/85" />
+            <div
+              className={`absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] z-0 shadow-sm pointer-events-none transition-colors duration-500 ${
+                isFlashActive
+                  ? 'bg-gradient-to-b from-[#4a5772] via-[#94a3b8] via-28% to-[#090d16]'
+                  : 'bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a]'
+              }`}
+            >
+              <div className={`w-full h-[2px] transition-colors duration-500 ${isFlashActive ? 'bg-white/30' : 'bg-white/85'}`} />
             </div>
 
             {/* Deretan Baju Gantungan yang Bisa Digeser, Di-hover, & Di-klik di HP */}
@@ -646,7 +685,11 @@ export function HangerRack({
                       }}
                     >
                       {/* Gantungan Hook SVG (tanpa tag harga) */}
-                      <div className="w-[100px] md:w-[110px] h-[52px] md:h-[58px] flex-shrink-0">
+                      <div
+                        className={`w-[100px] md:w-[110px] h-[52px] md:h-[58px] flex-shrink-0 transition-[filter] duration-300 ${
+                          isFlashActive ? 'brightness-[0.65]' : ''
+                        }`}
+                      >
                         <HangerHookSVG
                           showPriceTag={false}
                           isSideView={!isDisplayFront}
@@ -681,6 +724,7 @@ export function HangerRack({
                               categoryId={categoryData.id}
                               viewAngle="side-left"
                               custom={custom}
+                              isFlashActive={isFlashActive}
                               className="max-h-full"
                             />
                           </div>
@@ -717,19 +761,28 @@ export function HangerRack({
           </div>
           </div>
 
-          {/* Rumpun Bunga & Rumput Depan Tipis Menutup Sedikit Ujung Bawah Produk (z-20, pointer-events-none) */}
+          {/* Rumpun Bunga & Rumput Depan Versi Siang & Malam Menutup Sedikit Ujung Bawah Produk (z-20, pointer-events-none) */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 bottom-[-34px] sm:bottom-[-30px] md:bottom-[-26px] flex justify-center z-20 overflow-visible transition-[filter] duration-300 will-change-transform ${
-              isFlashActive ? 'brightness-[0.34] saturate-[0.75]' : ''
-            }`}
+            className="pointer-events-none absolute inset-x-0 bottom-[-34px] sm:bottom-[-30px] md:bottom-[-26px] flex justify-center z-20 overflow-visible will-change-transform"
             style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 48px), 0, 0)' }}
           >
-            <img
-              src="/bg/flowers-peek.webp"
-              alt=""
-              className="w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none"
-            />
+            <div className="relative flex justify-center">
+              <img
+                src="/bg/flowers-peek.webp"
+                alt=""
+                className={`w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+                  isFlashActive ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+              <img
+                src="/bg/flowers-peek-night.webp"
+                alt=""
+                className={`absolute inset-0 w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+                  isFlashActive ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </div>
           </div>
         </div>
 
@@ -739,7 +792,7 @@ export function HangerRack({
             <div
               role="group"
               aria-label={`Pilihan jenis ${categoryData.tabLabel}`}
-              className="inline-flex items-center justify-center gap-1 p-1 bg-white/55 backdrop-blur-md border border-white/65 shadow-sm rounded-full"
+              className="inline-flex items-center justify-center gap-1 p-1 bg-surface/65 backdrop-blur-md border border-line/80 shadow-sm rounded-full"
             >
               {categoryData.subCategories.map((sub) => {
                 const isSubActive = (activeSubCategory || categoryData.subCategories?.[0]?.id) === sub.id;
@@ -761,7 +814,7 @@ export function HangerRack({
               })}
             </div>
           ) : (
-            hasFlashEffect &&
+            (hasFlashEffect || isFlashActive) &&
             onToggleFlash && (
               <button
                 type="button"
@@ -769,12 +822,18 @@ export function HangerRack({
                 aria-pressed={isFlashActive}
                 className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[12.5px] font-bold border transition-all cursor-pointer shadow-sm ${
                   isFlashActive
-                    ? 'bg-ink text-surface border-ink shadow-soft'
-                    : 'bg-surface/95 backdrop-blur-md text-ink border-line hover:border-brand/50 hover:text-brand'
+                    ? 'bg-surface/95 backdrop-blur-md text-ink border-line shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:border-brand/50'
+                    : 'bg-surface/95 backdrop-blur-md text-ink border-line hover:border-brand/50 hover:text-brand-ink'
                 }`}
               >
-                <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand'}`} />
-                <span>{isFlashActive ? 'Sablon Menyala: Aktif' : 'Tes Sablon Menyala (Flash)'}</span>
+                <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand-ink'}`} />
+                <span>
+                  {isFlashActive
+                    ? hasFlashEffect
+                      ? 'Mode Malam · Flash Aktif'
+                      : 'Mode Malam: Aktif'
+                    : 'Tes Sablon Menyala (Flash)'}
+                </span>
               </button>
             )
           )}
@@ -842,8 +901,8 @@ export function HangerRack({
             className="press hidden md:inline-flex shrink-0 items-center gap-2.5 sm:gap-3 bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.08)] whitespace-nowrap cursor-pointer group transition-colors"
             title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
           >
-            <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 text-brand shrink-0" />
-            <span className="text-[13.5px] sm:text-[14.5px] font-bold text-ink group-hover:text-brand transition-colors">
+            <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 text-brand-ink shrink-0" />
+            <span className="text-[13.5px] sm:text-[14.5px] font-bold text-ink group-hover:text-brand-ink transition-colors">
               Desain custom? Chat via WhatsApp
             </span>
           </a>

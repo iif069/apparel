@@ -44,15 +44,12 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
    - Musik latar hanya boleh berputar saat halaman website sedang dibuka & aktif; wajib otomatis jeda saat pengguna pindah tab, pindah aplikasi, atau mengunci layar (`visibilitychange`, `blur`, `pagehide`, `freeze`).
 7. **Arsitektur Tetap Next.js Static Export**:
    - Tetap pertahankan Next.js (`output: 'export'`) — tidak perlu migrasi ke React SPA biasa agar HTML awal tetap pre-rendered untuk SEO/preview link sekaligus tetap bisa di-host statis dengan ringan.
-8. **Latar Belakang Pemandangan Bertingkat (`public/bg/*.webp`)**:
-   - Baik panggung rak utama (`page.tsx`, `HangerRack.tsx`) maupun panggung detail produk (`DetailStage.tsx`) menggunakan latar pemandangan bergaya padang rumput & bukit yang dipisahkan per layer:
-     - `sky.webp` & `clouds.webp` (`z-0`, membentang hingga belakang Topbar kaca dengan gerak drift halus).
-     - `hills.webp` (`z-[1]` di belakang watermark & produk; di layar HP ikut bergeser halus secara *parallax* saat rak digeser kiri/kanan).
-     - `butterflies-left.webp` & `butterflies-right.webp` (`z-[4]` di ruang langit samping agar tidak menutupi baju di HP).
-     - `WindBreezeOverlay.tsx` (`z-[15]` di rak, `z-[1]` di detail) — efek tiupan angin lembut sesekali (pita udara & serpihan benih dandelion) tanpa menggoyang produk.
-     - `flowers-peek.webp`, `flowers-left.webp`, `flowers-right.webp` (`z-20 pointer-events-none` di depan ujung bawah baju & sudut bawah layar, di belakang kontrol UI `z-30`).
-   - Saat mode Flash aktif (`isFlashActive`), seluruh layer pemandangan meredup halus menjadi nuansa senja/malam sehingga sablon reflektif tetap kontras.
-   - Seluruh animasi ambient & tiupan angin menghormati `prefers-reduced-motion: reduce`.
+8. **Latar Belakang Pemandangan Bertingkat 2 Versi Siang & Malam (`public/bg/*.webp`)**:
+   - Baik panggung rak utama (`page.tsx`, `HangerRack.tsx`) maupun panggung detail produk (`DetailStage.tsx`) memiliki **2 versi lengkap (Siang & Malam)** yang berpindah mulus saat fitur *Tes Sablon Menyala (Flash)* aktif (`isFlashActive`):
+     - **Versi Siang (default)**: `sky.webp`, `clouds.webp`, `hills.webp`, `butterflies-left.webp`, `butterflies-right.webp`, `flowers-peek.webp`, `flowers-left.webp`, `flowers-right.webp`, dan palet terang MIG UI.
+     - **Versi Malam (saat Mode Flash aktif)**: `sky-night.webp`, `clouds-night.webp`, `hills-night.webp`, `flowers-peek-night.webp`, `flowers-left-night.webp`, `flowers-right-night.webp`, kupu-kupu memudar digantikan `NightAtmosphereOverlay.tsx` (bulan sabit Ramadan, bintang berkelip, dan kunang-kunang padang rumput), seluruh elemen UI & kartu ikut beralih ke tema gelap (`[data-night='true']` / `--rgb-*` + `brand-ink`), serta baju tampak samping maupun non-reflektif ikut meredup alami agar menyatu dengan suasana malam.
+     - `WindBreezeOverlay.tsx` (`z-[15]` di rak, `z-[1]` di detail) menjaga efek tiupan angin lembut tanpa menggoyang produk.
+   - Seluruh animasi ambient, kunang-kunang, bintang, dan tiupan angin menghormati `prefers-reduced-motion: reduce`.
 
 ---
 

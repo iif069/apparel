@@ -131,7 +131,7 @@ export function Topbar({
                 <button
                   type="button"
                   onClick={onOpenCustomModal}
-                  className="flex items-center gap-1.5 min-h-[36px] text-[12.5px] font-semibold text-brand hover:text-brand-hover press"
+                  className="flex items-center gap-1.5 min-h-[36px] text-[12.5px] font-semibold text-brand-ink hover:opacity-80 press"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Atur katalog</span>
@@ -141,7 +141,7 @@ export function Topbar({
                   onClick={onToggleAdmin}
                   title="Kunci & Keluar Mode Admin"
                   aria-label="Kunci dan keluar mode admin"
-                  className="p-1.5 rounded-full text-muted hover:text-danger-fg hover:bg-white/80 transition-colors press"
+                  className="p-1.5 rounded-full text-muted hover:text-danger-fg hover:bg-surface/80 transition-colors press"
                 >
                   <Lock className="w-3.5 h-3.5" />
                 </button>
@@ -158,7 +158,7 @@ export function Topbar({
                 aria-pressed={soundEnabled}
                 className="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-surface text-ink border border-line shadow-sm hover:bg-page transition-colors press"
               >
-                {soundEnabled ? <Volume2 className="w-4 h-4 text-brand" /> : <VolumeX className="w-4 h-4 text-ink/40" />}
+                {soundEnabled ? <Volume2 className="w-4 h-4 text-brand-ink" /> : <VolumeX className="w-4 h-4 text-ink/40" />}
               </button>
             )}
 
@@ -173,10 +173,10 @@ export function Topbar({
                   onClick={() => setShowMoreMenu((prev) => !prev)}
                   aria-expanded={showMoreMenu}
                   aria-haspopup="menu"
-                  className="flex items-center justify-center w-11 h-11 rounded-full bg-brand-soft text-brand border border-brand/30 shadow-sm hover:bg-brand/10 press-active"
+                  className="flex items-center justify-center w-11 h-11 rounded-full bg-brand-soft text-brand-ink border border-brand/30 shadow-sm hover:bg-brand/10 press-active"
                   aria-label="Menu Admin"
                 >
-                  <MoreVertical className="w-4 h-4 text-brand" />
+                  <MoreVertical className="w-4 h-4 text-brand-ink" />
                 </button>
 
                 {showMoreMenu && (
@@ -191,9 +191,9 @@ export function Topbar({
                         setShowMoreMenu(false);
                         onOpenCustomModal();
                       }}
-                      className="flex items-center gap-2.5 min-h-[44px] px-3 py-2 text-[13px] font-semibold text-brand hover:bg-brand-soft rounded-xl text-left"
+                      className="flex items-center gap-2.5 min-h-[44px] px-3 py-2 text-[13px] font-semibold text-brand-ink hover:bg-brand-soft rounded-xl text-left"
                     >
-                      <Edit3 className="w-4 h-4 text-brand" />
+                      <Edit3 className="w-4 h-4 text-brand-ink" />
                       <span>Atur katalog</span>
                     </button>
                     <button
@@ -216,7 +216,7 @@ export function Topbar({
                       }}
                       className="flex items-center gap-2.5 min-h-[44px] px-3 py-2 text-[13px] font-medium text-ink hover:bg-page rounded-xl text-left"
                     >
-                      {soundEnabled ? <Volume2 className="w-4 h-4 text-brand" /> : <VolumeX className="w-4 h-4 text-ink/40" />}
+                      {soundEnabled ? <Volume2 className="w-4 h-4 text-brand-ink" /> : <VolumeX className="w-4 h-4 text-ink/40" />}
                       <span>Suara: {soundEnabled ? 'Aktif' : 'Mati'}</span>
                     </button>
                   </div>

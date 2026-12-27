@@ -13,20 +13,21 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#7b29ba',
-          hover: '#6a21a3',
-          deep: '#551c7d',
-          soft: '#f4ebfa',
+          DEFAULT: 'rgb(var(--rgb-brand) / <alpha-value>)',
+          hover: 'rgb(var(--rgb-brand-hover) / <alpha-value>)',
+          deep: 'rgb(var(--rgb-brand-deep) / <alpha-value>)',
+          soft: 'rgb(var(--rgb-brand-soft) / <alpha-value>)',
+          ink: 'rgb(var(--rgb-brand-ink) / <alpha-value>)',
           glow: 'rgba(123, 41, 186, 0.35)',
         },
-        page: '#f5f4f8',
-        surface: '#ffffff',
-        line: '#e2e0ea',
+        page: 'rgb(var(--rgb-page) / <alpha-value>)',
+        surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+        line: 'rgb(var(--rgb-line) / <alpha-value>)',
         ink: {
-          DEFAULT: '#1c1b1a',
-          muted: '#6b675e',
+          DEFAULT: 'rgb(var(--rgb-ink) / <alpha-value>)',
+          muted: 'rgb(var(--rgb-muted) / <alpha-value>)',
         },
-        muted: '#6b675e',
+        muted: 'rgb(var(--rgb-muted) / <alpha-value>)',
         success: {
           bg: '#dcfce7',
           fg: '#15803d',

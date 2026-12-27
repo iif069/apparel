@@ -224,6 +224,19 @@ export default function HomePage() {
     setIsFlashActive((prev) => !prev);
   };
 
+  // Sinkronkan tema malam pada dokumen utama saat mode Flash aktif
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isFlashActive) {
+      root.dataset.night = 'true';
+    } else {
+      delete root.dataset.night;
+    }
+    return () => {
+      delete root.dataset.night;
+    };
+  }, [isFlashActive]);
+
   const handleToggleAdmin = () => {
     setIsAdmin((prev) => {
       const next = !prev;
@@ -440,24 +453,37 @@ export default function HomePage() {
       />
 
       <main
+        data-night={isFlashActive ? 'true' : undefined}
         aria-hidden={!isCatalogReady || isDetailOpen || isCustomModalOpen}
         inert={!isCatalogReady || isDetailOpen || isCustomModalOpen ? true : undefined}
-        className="min-h-[100dvh] w-full bg-[#64a2d3] flex flex-col relative overflow-x-hidden"
+        className={`min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden transition-colors duration-500 ${
+          isFlashActive ? 'bg-[#070c1b]' : 'bg-[#64a2d3]'
+        }`}
       >
         <h1 className="sr-only">MIG Apparel — Katalog Gantungan Interaktif Edisi Ramadan &amp; Lebaran</h1>
 
-        {/* Latar Langit & Awan Bertingkat (Membentang hingga belakang Topbar kaca, ikut parallax halus di HP) */}
+        {/* Latar Langit & Awan Bertingkat Versi Siang & Malam (Membentang hingga belakang Topbar kaca, ikut parallax halus di HP) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-all duration-300 ${
-            isFlashActive ? 'brightness-[0.26] saturate-[0.65]' : ''
-          }`}
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
+          {/* Versi Siang */}
           <img
             src="/bg/sky.webp"
             alt=""
-            className="w-full h-full object-cover object-top select-none"
+            className={`w-full h-full object-cover object-top select-none transition-opacity duration-500 motion-reduce:transition-none ${
+              isFlashActive ? 'opacity-0' : 'opacity-100'
+            }`}
           />
+          {/* Versi Malam */}
+          <img
+            src="/bg/sky-night.webp"
+            alt=""
+            className={`absolute inset-0 w-full h-full object-cover object-top select-none transition-opacity duration-500 motion-reduce:transition-none ${
+              isFlashActive ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+
           <div
             className="absolute inset-y-0 inset-x-0 max-md:w-[116%] max-md:-left-[8%] max-md:right-auto will-change-transform"
             style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 44px), 0, 0)' }}
@@ -465,7 +491,16 @@ export default function HomePage() {
             <img
               src="/bg/clouds.webp"
               alt=""
-              className="w-full h-full object-cover object-top animate-cloud-drift select-none"
+              className={`w-full h-full object-cover object-top animate-cloud-drift select-none transition-opacity duration-500 motion-reduce:transition-none ${
+                isFlashActive ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
+            <img
+              src="/bg/clouds-night.webp"
+              alt=""
+              className={`absolute inset-0 w-full h-full object-cover object-top animate-cloud-drift select-none transition-opacity duration-500 motion-reduce:transition-none ${
+                isFlashActive ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           </div>
         </div>
@@ -536,7 +571,7 @@ export default function HomePage() {
           className="fixed top-3 md:top-6 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-2xl bg-ink/95 text-surface border border-line/20 shadow-float flex items-center gap-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap backdrop-blur-md transition-all"
         >
           {toast.icon === 'unlock' ? (
-            <Unlock className="w-3.5 h-3.5 text-brand-soft shrink-0" />
+            <Unlock className="w-3.5 h-3.5 text-brand-ink shrink-0" />
           ) : (
             <Lock className="w-3.5 h-3.5 text-surface/60 shrink-0" />
           )}

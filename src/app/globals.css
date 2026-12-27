@@ -3,6 +3,17 @@
 @tailwind utilities;
 
 :root {
+  --rgb-brand: 123 41 186;
+  --rgb-brand-soft: 244 235 250;
+  --rgb-brand-hover: 106 33 163;
+  --rgb-brand-deep: 85 28 125;
+  --rgb-brand-ink: 123 41 186;
+  --rgb-page: 245 244 248;
+  --rgb-surface: 255 255 255;
+  --rgb-line: 226 224 234;
+  --rgb-ink: 28 27 26;
+  --rgb-muted: 107 103 94;
+
   --color-brand: #7b29ba;
   --color-brand-soft: #f4ebfa;
   --color-brand-hover: #6a21a3;
@@ -22,6 +33,27 @@
   --shadow-glass: 0 8px 28px rgba(40, 14, 62, 0.14);
 }
 
+[data-night='true'] {
+  --rgb-brand: 123 41 186;
+  --rgb-brand-soft: 36 27 58;
+  --rgb-brand-hover: 138 56 204;
+  --rgb-brand-deep: 85 28 125;
+  --rgb-brand-ink: 201 152 248;
+  --rgb-page: 9 14 28;
+  --rgb-surface: 17 24 42;
+  --rgb-line: 38 49 77;
+  --rgb-ink: 241 244 250;
+  --rgb-muted: 156 168 194;
+
+  --color-brand-soft: #241b3a;
+  --color-page: #090e1c;
+  --color-surface: #11182a;
+  --color-line: #26314d;
+  --color-ink: #f1f4fa;
+  --color-muted: #9ca8c2;
+  --shadow-glass: 0 8px 28px rgba(3, 6, 16, 0.55);
+}
+
 html {
   scroll-padding-top: 72px;
 }
@@ -35,11 +67,15 @@ body {
 }
 
 @layer components {
-  /* Glass material khas Web Pembeli MIG Digital Printing */
+  /* Glass material khas Web Pembeli MIG Digital Printing (siang & malam) */
   .glass {
     background-color: color-mix(in srgb, var(--color-surface) 62%, transparent);
     backdrop-filter: blur(20px) saturate(170%);
     -webkit-backdrop-filter: blur(20px) saturate(170%);
+  }
+
+  [data-night='true'] .glass {
+    background-color: color-mix(in srgb, var(--color-surface) 76%, transparent);
   }
 }
 
@@ -440,13 +476,16 @@ body {
   .wind-ribbon-path-b,
   .wind-ribbon-path-c,
   .wind-wisp,
+  .night-star,
+  .night-firefly,
   .animate-bump,
   .reflective-print-lit {
     animation: none !important;
   }
   .wind-gust-a,
   .wind-gust-b,
-  .wind-wisp {
+  .wind-wisp,
+  .night-firefly {
     opacity: 0 !important;
   }
 }
@@ -477,6 +516,68 @@ body {
   50% {
     transform: translate3d(-5px, -6px, 0) rotate(-3deg);
   }
+}
+
+/* Animasi bintang berkelip & kunang-kunang padang rumput mode malam */
+@keyframes night-star-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes night-firefly-float-a {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translate3d(14px, -18px, 0) scale(1.15);
+  }
+  70% {
+    opacity: 0.55;
+    transform: translate3d(-8px, -28px, 0) scale(0.95);
+  }
+}
+
+@keyframes night-firefly-float-b {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  40% {
+    opacity: 0.92;
+    transform: translate3d(-16px, -14px, 0) scale(1.15);
+  }
+  75% {
+    opacity: 0.5;
+    transform: translate3d(10px, -24px, 0) scale(0.92);
+  }
+}
+
+.night-star {
+  box-shadow: 0 0 6px rgba(226, 238, 255, 0.7);
+  animation: night-star-twinkle 4.2s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.night-firefly {
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.96) 0%, rgba(190, 242, 100, 0.4) 48%, rgba(190, 242, 100, 0) 75%);
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.68);
+  will-change: transform, opacity;
+}
+
+.night-firefly-a {
+  animation: night-firefly-float-a 6.8s ease-in-out infinite;
+}
+
+.night-firefly-b {
+  animation: night-firefly-float-b 7.6s ease-in-out infinite;
 }
 
 /* Efek tiupan angin lembut sesekali (muncul lalu jeda tenang agar tidak ramai) */

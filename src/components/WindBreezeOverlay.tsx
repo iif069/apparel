@@ -19,7 +19,7 @@ export function WindBreezeOverlay({
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${
-        isFlashActive ? 'opacity-25' : 'opacity-100'
+        isFlashActive ? 'opacity-50' : 'opacity-100'
       } ${className}`}
     >
       {/* Aliran angin utama (melintas lembut tiap ~10 detik) */}

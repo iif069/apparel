@@ -488,7 +488,7 @@ export function CustomCatalogModal({
                     setConfirmReset(false);
                     onResetCustom();
                   }}
-                  className="min-h-[36px] px-3 py-1 rounded-full text-[12px] font-bold bg-danger-fg text-surface hover:opacity-90 press-active"
+                  className="min-h-[36px] px-3 py-1 rounded-full text-[12px] font-bold bg-danger-fg text-white hover:opacity-90 press-active"
                 >
                   Ya, reset lokal
                 </button>
@@ -559,7 +559,7 @@ export function CustomCatalogModal({
               type="button"
               onClick={handlePublishToGitHub}
               disabled={isPublishing}
-              className="flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full text-[12.5px] font-bold bg-brand text-surface hover:bg-brand-hover shadow-sm press-active disabled:opacity-60"
+              className="flex items-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full text-[12.5px] font-bold bg-brand text-white hover:bg-brand-hover shadow-sm press-active disabled:opacity-60"
             >
               {isPublishing ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

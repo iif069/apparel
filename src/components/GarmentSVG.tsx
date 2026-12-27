@@ -20,6 +20,10 @@ export function GarmentSVG({
   isFlashActive = false,
   className = '',
 }: GarmentSVGProps) {
+  const nightAmbientClass = isFlashActive
+    ? 'brightness-[0.36] saturate-[0.82] contrast-[1.06]'
+    : '';
+
   // 1. Jika ada foto kustom yang diunggah pengguna
   if (custom) {
     if (viewAngle.startsWith('side') && custom.sideDataUrl) {
@@ -27,7 +31,7 @@ export function GarmentSVG({
         <img
           src={custom.sideDataUrl}
           alt={`${item.name} tampak samping`}
-          className={`h-full w-auto max-w-none object-contain object-top ${className}`}
+          className={`h-full w-auto max-w-none object-contain object-top transition-[filter] duration-300 ${nightAmbientClass} ${className}`}
         />
       );
     }
@@ -36,7 +40,7 @@ export function GarmentSVG({
         <img
           src={custom.frontDataUrl}
           alt={`${item.name} tampak depan`}
-          className={`w-auto max-w-full h-full object-contain object-top ${className}`}
+          className={`w-auto max-w-full h-full object-contain object-top transition-[filter] duration-300 ${nightAmbientClass} ${className}`}
         />
       );
     }
@@ -45,7 +49,7 @@ export function GarmentSVG({
         <img
           src={custom.backDataUrl || custom.frontDataUrl}
           alt={`${item.name} tampak belakang`}
-          className={`w-auto max-w-full h-full object-contain object-top ${className}`}
+          className={`w-auto max-w-full h-full object-contain object-top transition-[filter] duration-300 ${nightAmbientClass} ${className}`}
         />
       );
     }
@@ -57,13 +61,16 @@ export function GarmentSVG({
       <img
         src={item.side}
         alt={`${item.name} tampak samping`}
-        className={`h-full w-auto max-w-none object-contain object-top ${className}`}
+        className={`h-full w-auto max-w-none object-contain object-top transition-[filter] duration-300 ${
+          isFlashActive ? 'brightness-[0.34] saturate-[0.78] contrast-[1.06]' : ''
+        } ${className}`}
       />
     );
   }
   if (viewAngle === 'front' && item.front) {
     const showFlashPhoto = isFlashActive && !!item.flashFront;
     const showReflectiveOverlay = isFlashActive && !showFlashPhoto && !!item.reflectiveFront;
+    const showNightDimOnly = isFlashActive && !showFlashPhoto && !showReflectiveOverlay;
     return (
       <div className="relative h-full w-auto max-w-full flex items-center justify-center">
         <img
@@ -74,6 +81,8 @@ export function GarmentSVG({
               ? 'opacity-0'
               : showReflectiveOverlay
               ? 'opacity-100 brightness-[0.52] contrast-[1.08]'
+              : showNightDimOnly
+              ? 'opacity-100 brightness-[0.36] saturate-[0.82] contrast-[1.06]'
               : 'opacity-100'
           } ${className}`}
         />
@@ -104,6 +113,7 @@ export function GarmentSVG({
     const showFlashPhoto = isFlashActive && !!item.flashBack;
     const reflectiveBackSrc = item.reflectiveBack || (item.back ? null : item.reflectiveFront);
     const showReflectiveOverlay = isFlashActive && !showFlashPhoto && !!reflectiveBackSrc;
+    const showNightDimOnly = isFlashActive && !showFlashPhoto && !showReflectiveOverlay;
     return (
       <div className="relative h-full w-auto max-w-full flex items-center justify-center">
         <img
@@ -114,6 +124,8 @@ export function GarmentSVG({
               ? 'opacity-0'
               : showReflectiveOverlay
               ? 'opacity-100 brightness-[0.52] contrast-[1.08]'
+              : showNightDimOnly
+              ? 'opacity-100 brightness-[0.36] saturate-[0.82] contrast-[1.06]'
               : 'opacity-100'
           } ${className}`}
         />
