@@ -115,7 +115,7 @@ export function BackgroundMusic({ soundEnabled }: BackgroundMusicProps) {
       onClick={toggleMusic}
       title={isPlaying ? 'Jeda Musik Latar' : 'Putar Musik Latar'}
       aria-pressed={isPlaying}
-      className={`press shrink-0 whitespace-nowrap select-none flex items-center justify-center gap-2 min-h-[44px] h-11 w-11 sm:w-auto sm:px-3.5 rounded-full border transition-colors cursor-pointer shadow-sm ${
+      className={`press shrink-0 whitespace-nowrap select-none flex items-center justify-center gap-2 min-h-[44px] h-11 w-11 sm:w-auto sm:px-3.5 rounded-full border cursor-pointer shadow-sm ${
         isPlaying
           ? 'bg-brand-soft/80 text-brand-ink border-brand-ink/35'
           : 'bg-surface text-ink border-line hover:border-brand/40'

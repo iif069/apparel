@@ -2,6 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+@property --color-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1c1b1a;
+}
+
+@property --color-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #6b675e;
+}
+
+@property --color-brand-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7b29ba;
+}
+
+@property --color-on-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
 :root {
   --rgb-brand: 123 41 186;
   --rgb-brand-soft: 244 235 250;
@@ -18,11 +42,13 @@
   --color-brand-soft: #f4ebfa;
   --color-brand-hover: #6a21a3;
   --color-brand-deep: #551c7d;
+  --color-brand-ink: #7b29ba;
   --color-page: #f5f4f8;
   --color-surface: #ffffff;
   --color-line: #e2e0ea;
   --color-ink: #1c1b1a;
   --color-muted: #6b675e;
+  --color-on-ink: #ffffff;
   --color-success-bg: #dcfce7;
   --color-success-fg: #15803d;
   --color-warning-bg: #fdf0d5;
@@ -46,16 +72,26 @@
   --rgb-muted: 156 168 194;
 
   --color-brand-soft: #241b3a;
+  --color-brand-ink: #c998f8;
   --color-page: #090e1c;
   --color-surface: #11182a;
   --color-line: #26314d;
   --color-ink: #f1f4fa;
   --color-muted: #9ca8c2;
+  --color-on-ink: #11182a;
   --shadow-glass: 0 8px 28px rgba(3, 6, 16, 0.55);
 }
 
 html {
   scroll-padding-top: 72px;
+}
+
+html.flash-transitioning {
+  transition:
+    --color-ink 270ms steps(1, end),
+    --color-muted 270ms steps(1, end),
+    --color-brand-ink 270ms steps(1, end),
+    --color-on-ink 270ms steps(1, end);
 }
 
 body {
@@ -76,6 +112,68 @@ body {
 
   [data-night='true'] .glass {
     background-color: color-mix(in srgb, var(--color-surface) 76%, transparent);
+  }
+}
+
+/* Permukaan kartu/pill memudar halus 540ms sementara warna teks & pill kontras berpindah presisi di titik tengah (270ms) */
+html.flash-transitioning :is(main:not([aria-hidden='true']), [role='dialog']:not([aria-hidden='true'])) :is(
+  [class*='bg-surface'],
+  [class*='bg-page'],
+  [class*='bg-brand-soft'],
+  [class*='border-line'],
+  [class*='glass']
+):not([class*='bg-ink']) {
+  will-change: background-color, border-color;
+  transition-property: background-color, border-color !important;
+  transition-duration: 540ms, 540ms !important;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1) !important;
+  transition-delay: 0ms, 0ms !important;
+}
+
+html.flash-transitioning :is(main:not([aria-hidden='true']), [role='dialog']:not([aria-hidden='true'])) [class*='bg-ink'] {
+  background-color: var(--color-ink) !important;
+  color: var(--color-on-ink) !important;
+}
+
+/* Transisi berurutan Matahari keluar -> Bulan masuk saat Flash aktif (dan sebaliknya saat kembali ke siang) */
+.celestial-sun {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease-out;
+  transition-duration: 500ms, 400ms;
+  transition-delay: 240ms, 260ms;
+}
+
+[data-night='true'] .celestial-sun {
+  opacity: 0;
+  transform: translate3d(14px, 76px, 0) scale(0.82);
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1), ease-in;
+  transition-duration: 300ms, 260ms;
+  transition-delay: 0ms, 0ms;
+}
+
+.celestial-moon {
+  opacity: 0;
+  transform: translate3d(-12px, 72px, 0) scale(0.82);
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1), ease-in;
+  transition-duration: 300ms, 260ms;
+  transition-delay: 0ms, 0ms;
+}
+
+[data-night='true'] .celestial-moon {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease-out;
+  transition-duration: 500ms, 400ms;
+  transition-delay: 240ms, 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestial-sun,
+  .celestial-moon {
+    transition: none;
   }
 }
 

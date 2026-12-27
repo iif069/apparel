@@ -37,6 +37,7 @@ import { OrderBottomBar } from './OrderBottomBar';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WindBreezeOverlay } from './WindBreezeOverlay';
 import { NightAtmosphereOverlay } from './NightAtmosphereOverlay';
+import { CelestialSkyLayer } from './CelestialSkyLayer';
 import { trackProductDetailView, trackWhatsAppClick } from '@/lib/analytics';
 
 const DETAIL_ICON_MAP: Record<DetailIconName, LucideIcon> = {
@@ -356,10 +357,10 @@ export function DetailStage({
         type="button"
         onClick={handleStageToggleFlash}
         aria-pressed={isFlashActive}
-        className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[13px] font-bold border transition-all cursor-pointer shadow-sm ${
+        className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[13px] font-bold border bg-surface/95 backdrop-blur-md text-ink border-line hover:border-brand/50 cursor-pointer ${
           isFlashActive
-            ? 'bg-surface/95 backdrop-blur-md text-ink border-line shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:border-brand/50'
-            : 'bg-surface text-ink border-line hover:border-brand/50 hover:text-brand-ink'
+            ? 'shadow-[0_6px_22px_rgba(0,0,0,0.35)]'
+            : 'shadow-sm hover:text-brand-ink'
         }`}
       >
         <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand-ink'}`} />
@@ -454,12 +455,11 @@ export function DetailStage({
 
   return (
     <section
-      data-night={isFlashActive ? 'true' : undefined}
       role="dialog"
       aria-modal="true"
       aria-hidden={!isVisible ? true : undefined}
       aria-label={`Detail ${productName}`}
-      className={`fixed inset-0 z-50 flex flex-col w-full h-[100dvh] overflow-hidden transition-[opacity,background-color] duration-[350ms] ease-out motion-reduce:transition-none ${
+      className={`fixed inset-0 z-50 flex flex-col w-full h-[100dvh] overflow-hidden transition-[opacity,background-color] duration-[540ms] ease-in-out motion-reduce:transition-none ${
         isFlashActive ? 'bg-[#070c1b]' : 'bg-[#64a2d3]'
       } ${
         isVisible
@@ -472,50 +472,49 @@ export function DetailStage({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {/* Langit Siang & Malam */}
+        {/* Langit Siang tetap penuh di bawah agar tidak terjadi kedip alpha */}
         <img
           src="/bg/sky.webp"
           alt=""
-          className={`w-full h-full object-cover object-top select-none transition-opacity duration-500 motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-0' : 'opacity-100'
-          }`}
+          className="w-full h-full object-cover object-top select-none"
         />
         <img
           src="/bg/sky-night.webp"
           alt=""
-          className={`absolute inset-0 w-full h-full object-cover object-top select-none transition-opacity duration-500 motion-reduce:transition-none ${
+          className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
 
-        {/* Awan Siang & Malam */}
-        <img
-          src="/bg/clouds.webp"
-          alt=""
-          className={`absolute inset-0 w-full h-full object-cover object-top animate-cloud-drift select-none transition-opacity duration-500 motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-0' : 'opacity-100'
-          }`}
-        />
-        <img
-          src="/bg/clouds-night.webp"
-          alt=""
-          className={`absolute inset-0 w-full h-full object-cover object-top animate-cloud-drift select-none transition-opacity duration-500 motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
+        {/* Matahari (bersembunyi di balik awan) & Bulan Sabit (keluar/masuk berurutan) */}
+        <CelestialSkyLayer isNight={isFlashActive} variant="detail" />
+
+        {/* Awan Siang & Malam dalam satu pembungkus animasi agar selalu seirama */}
+        <div className="absolute inset-0 animate-cloud-drift">
+          <img
+            src="/bg/clouds.webp"
+            alt=""
+            className="w-full h-full object-cover object-top select-none"
+          />
+          <img
+            src="/bg/clouds-night.webp"
+            alt=""
+            className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+              isFlashActive ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        </div>
 
         {/* Bukit Siang & Malam */}
         <img
           src="/bg/hills.webp"
           alt=""
-          className={`absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-0' : 'opacity-100'
-          }`}
+          className="absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none"
         />
         <img
           src="/bg/hills-night.webp"
           alt=""
-          className={`absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+          className={`absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -524,14 +523,14 @@ export function DetailStage({
         <img
           src="/bg/butterflies-left.webp"
           alt=""
-          className={`hidden sm:block absolute left-4 lg:left-[26%] xl:left-[29%] top-[18%] lg:top-[22%] w-[56px] lg:w-[74px] h-auto animate-butterfly-a select-none transition-opacity duration-500 motion-reduce:transition-none ${
+          className={`hidden sm:block absolute left-4 lg:left-[26%] xl:left-[29%] top-[18%] lg:top-[22%] w-[56px] lg:w-[74px] h-auto animate-butterfly-a select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-0' : 'opacity-90'
           }`}
         />
         <img
           src="/bg/butterflies-right.webp"
           alt=""
-          className={`hidden sm:block absolute right-4 lg:right-[26%] xl:right-[29%] top-[16%] lg:top-[20%] w-[52px] lg:w-[70px] h-auto animate-butterfly-b select-none transition-opacity duration-500 motion-reduce:transition-none ${
+          className={`hidden sm:block absolute right-4 lg:right-[26%] xl:right-[29%] top-[16%] lg:top-[20%] w-[52px] lg:w-[70px] h-auto animate-butterfly-b select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-0' : 'opacity-90'
           }`}
         />
@@ -540,28 +539,24 @@ export function DetailStage({
         <img
           src="/bg/flowers-left.webp"
           alt=""
-          className={`absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-0' : 'opacity-100'
-          }`}
+          className="absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none"
         />
         <img
           src="/bg/flowers-right.webp"
           alt=""
-          className={`absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-0' : 'opacity-100'
-          }`}
+          className="absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none"
         />
         <img
           src="/bg/flowers-left-night.webp"
           alt=""
-          className={`absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+          className={`absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
         <img
           src="/bg/flowers-right-night.webp"
           alt=""
-          className={`absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+          className={`absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -572,14 +567,17 @@ export function DetailStage({
       {/* 1. HEADER DETAIL TETAP DI ATAS (Kapsul mengambang di mobile & auto-hide saat scroll turun) */}
       <div
         aria-hidden="true"
-        className={`lg:hidden pointer-events-none absolute top-0 left-0 right-0 h-24 bg-gradient-to-b ${
-          isFlashActive
-            ? 'from-[#070c1b]/65 via-[#070c1b]/20 to-transparent'
-            : 'from-white/35 via-white/10 to-transparent'
-        } backdrop-blur-lg [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] z-40 transition-opacity duration-300 ${
+        className={`lg:hidden pointer-events-none absolute top-0 left-0 right-0 h-24 overflow-hidden backdrop-blur-lg [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] z-40 transition-opacity duration-200 ease-out motion-reduce:transition-none ${
           !isHeaderHidden && isScrolled ? 'opacity-100' : 'opacity-0'
         }`}
-      />
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/10 to-transparent" />
+        <div
+          className={`absolute inset-0 bg-gradient-to-b from-[#070c1b]/65 via-[#070c1b]/20 to-transparent will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+            isFlashActive ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      </div>
       <header
         className={`absolute top-3 left-3 right-3 h-[58px] rounded-full px-2 bg-surface/95 backdrop-blur-md border border-line shadow-[0_6px_24px_rgba(0,0,0,0.08)] lg:static lg:inset-auto lg:w-full lg:h-[72px] lg:rounded-none lg:px-7 lg:glass lg:border-0 lg:border-b lg:border-line/60 lg:shadow-none flex-shrink-0 flex items-center z-50 transition-transform duration-300 ease-out motion-reduce:transition-none ${
           isHeaderHidden ? '-translate-y-[calc(100%+18px)] lg:translate-y-0' : 'translate-y-0'
@@ -591,7 +589,7 @@ export function DetailStage({
             ref={backButtonRef}
             type="button"
             onClick={onClose}
-            className="press inline-flex items-center gap-2.5 min-w-[44px] h-11 px-2.5 md:px-3.5 rounded-full bg-surface border border-line shadow-sm hover:border-brand/40 text-ink hover:text-brand-ink transition-colors cursor-pointer shrink-0"
+            className="press inline-flex items-center gap-2.5 min-w-[44px] h-11 px-2.5 md:px-3.5 rounded-full bg-surface border border-line shadow-sm hover:border-brand/40 text-ink hover:text-brand-ink cursor-pointer shrink-0"
             aria-label="Kembali ke rak"
           >
             <ArrowLeft className="w-5 h-5 stroke-[2] shrink-0" />
@@ -613,7 +611,7 @@ export function DetailStage({
                     onSelectIndex((itemIndex - 1 + items.length) % items.length);
                   }}
                   aria-label="Model sebelumnya"
-                  className="min-w-[40px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-ink/75 hover:text-ink hover:bg-surface transition-colors press-active cursor-pointer"
+                  className="min-w-[40px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-ink/75 hover:text-ink hover:bg-surface press-active cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -627,7 +625,7 @@ export function DetailStage({
                     onSelectIndex((itemIndex + 1) % items.length);
                   }}
                   aria-label="Model berikutnya"
-                  className="min-w-[40px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-ink/75 hover:text-ink hover:bg-surface transition-colors press-active cursor-pointer"
+                  className="min-w-[40px] sm:min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-ink/75 hover:text-ink hover:bg-surface press-active cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -654,7 +652,7 @@ export function DetailStage({
                 colorName,
               })
             }
-            className="press flex items-center justify-center gap-1.5 sm:gap-2 h-11 px-3 sm:px-4 rounded-full bg-surface text-ink border border-line hover:border-brand/40 shadow-sm transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+            className="press flex items-center justify-center gap-1.5 sm:gap-2 h-11 px-3 sm:px-4 rounded-full bg-surface text-ink border border-line hover:border-brand/40 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
             aria-label="Hubungi WhatsApp CS"
           >
             <WhatsAppIcon className="w-4 h-4 flex-shrink-0" />
@@ -811,12 +809,15 @@ export function DetailStage({
         {/* Progressive blur + gradasi transparan di tepi bawah agar kartu di belakang memudar halus & tidak menyatu dengan dock CTA */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none fixed inset-x-0 bottom-0 h-44 z-30 bg-gradient-to-t ${
-            isFlashActive
-              ? 'from-black/60 via-black/25 to-transparent'
-              : 'from-black/20 via-black/5 to-transparent'
-          } backdrop-blur-md [mask-image:linear-gradient(to_top,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_65%,transparent_100%)]`}
-        />
+          className="pointer-events-none fixed inset-x-0 bottom-0 h-44 z-30 overflow-hidden backdrop-blur-md [mask-image:linear-gradient(to_top,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_65%,transparent_100%)]"
+        >
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-black/5 to-transparent" />
+          <div
+            className={`absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+              isFlashActive ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        </div>
         <OrderBottomBar
           onOrderViaWhatsApp={handleWhatsAppClick}
           variant="floating"

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Lock, Unlock } from 'lucide-react';
 import { INITIAL_CATEGORIES } from '@/data/catalog';
 import { CategoryId, CategoryData, CustomPhotoData, CustomCategoryData } from '@/types';
@@ -10,6 +10,7 @@ import { HangerRack } from '@/components/HangerRack';
 import { DetailStage } from '@/components/DetailStage';
 import { CustomCatalogModal } from '@/components/CustomCatalogModal';
 import { CatalogPreloader } from '@/components/CatalogPreloader';
+import { CelestialSkyLayer } from '@/components/CelestialSkyLayer';
 import { collectSplitCatalogImageUrls, preloadAllCatalogImages } from '@/lib/preloadCatalog';
 import { getWhatsAppUrl } from '@/config/store';
 import {
@@ -219,13 +220,45 @@ export default function HomePage() {
     setIsDetailOpen(false);
   };
 
+  const flashRafRef = useRef<number | null>(null);
+  const flashCleanupTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const handleToggleFlash = () => {
     playSound('click');
-    setIsFlashActive((prev) => !prev);
+
+    const root = document.documentElement;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (flashRafRef.current) {
+      cancelAnimationFrame(flashRafRef.current);
+      flashRafRef.current = null;
+    }
+    if (flashCleanupTimerRef.current) {
+      clearTimeout(flashCleanupTimerRef.current);
+      flashCleanupTimerRef.current = null;
+    }
+
+    if (prefersReducedMotion) {
+      setIsFlashActive((prev) => !prev);
+      return;
+    }
+
+    // Pasang kelas transisi 1 frame sebelum state/data-night diubah agar browser merekam warna awal
+    root.classList.add('flash-transitioning');
+    flashRafRef.current = requestAnimationFrame(() => {
+      flashRafRef.current = null;
+      setIsFlashActive((prev) => !prev);
+      flashCleanupTimerRef.current = setTimeout(() => {
+        root.classList.remove('flash-transitioning');
+        flashCleanupTimerRef.current = null;
+      }, 950);
+    });
   };
 
-  // Sinkronkan tema malam pada dokumen utama saat mode Flash aktif
-  useEffect(() => {
+  // Sinkronkan data-night tepat setelah React commit DOM agar benda langit, awan, baju, kartu & teks berjalan serempak
+  useLayoutEffect(() => {
     const root = document.documentElement;
     if (isFlashActive) {
       root.dataset.night = 'true';
@@ -236,6 +269,19 @@ export default function HomePage() {
       delete root.dataset.night;
     };
   }, [isFlashActive]);
+
+  useEffect(() => {
+    return () => {
+      if (flashRafRef.current) {
+        cancelAnimationFrame(flashRafRef.current);
+      }
+      if (flashCleanupTimerRef.current) {
+        clearTimeout(flashCleanupTimerRef.current);
+      }
+      document.documentElement.classList.remove('flash-transitioning');
+      delete document.documentElement.dataset.night;
+    };
+  }, []);
 
   const handleToggleAdmin = () => {
     setIsAdmin((prev) => {
@@ -453,10 +499,9 @@ export default function HomePage() {
       />
 
       <main
-        data-night={isFlashActive ? 'true' : undefined}
         aria-hidden={!isCatalogReady || isDetailOpen || isCustomModalOpen}
         inert={!isCatalogReady || isDetailOpen || isCustomModalOpen ? true : undefined}
-        className={`min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden transition-colors duration-500 ${
+        className={`min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden transition-colors duration-[540ms] ease-in-out ${
           isFlashActive ? 'bg-[#070c1b]' : 'bg-[#64a2d3]'
         }`}
       >
@@ -467,41 +512,42 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
-          {/* Versi Siang */}
+          {/* Versi Siang tetap penuh di bawah agar tidak ada kedip alpha saat transisi */}
           <img
             src="/bg/sky.webp"
             alt=""
-            className={`w-full h-full object-cover object-top select-none transition-opacity duration-500 motion-reduce:transition-none ${
-              isFlashActive ? 'opacity-0' : 'opacity-100'
-            }`}
+            className="w-full h-full object-cover object-top select-none"
           />
           {/* Versi Malam */}
           <img
             src="/bg/sky-night.webp"
             alt=""
-            className={`absolute inset-0 w-full h-full object-cover object-top select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
               isFlashActive ? 'opacity-100' : 'opacity-0'
             }`}
           />
+
+          {/* Matahari (bersembunyi di balik awan) & Bulan Sabit (keluar/masuk berurutan) */}
+          <CelestialSkyLayer isNight={isFlashActive} variant="rack" />
 
           <div
             className="absolute inset-y-0 inset-x-0 max-md:w-[116%] max-md:-left-[8%] max-md:right-auto will-change-transform"
             style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 44px), 0, 0)' }}
           >
-            <img
-              src="/bg/clouds.webp"
-              alt=""
-              className={`w-full h-full object-cover object-top animate-cloud-drift select-none transition-opacity duration-500 motion-reduce:transition-none ${
-                isFlashActive ? 'opacity-0' : 'opacity-100'
-              }`}
-            />
-            <img
-              src="/bg/clouds-night.webp"
-              alt=""
-              className={`absolute inset-0 w-full h-full object-cover object-top animate-cloud-drift select-none transition-opacity duration-500 motion-reduce:transition-none ${
-                isFlashActive ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
+            <div className="w-full h-full animate-cloud-drift">
+              <img
+                src="/bg/clouds.webp"
+                alt=""
+                className="w-full h-full object-cover object-top select-none"
+              />
+              <img
+                src="/bg/clouds-night.webp"
+                alt=""
+                className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+                  isFlashActive ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </div>
           </div>
         </div>
 

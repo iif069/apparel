@@ -37,42 +37,15 @@ const FIREFLIES = [
  */
 export function NightAtmosphereOverlay({
   isNight,
-  variant = 'rack',
   className = '',
 }: NightAtmosphereOverlayProps) {
-  const moonPositionClass =
-    variant === 'detail'
-      ? 'top-[84px] right-4 sm:right-7 lg:top-[94px] lg:right-[332px] xl:right-[412px]'
-      : 'top-[14px] right-3 sm:top-[16px] sm:right-6 md:top-[22px] md:right-[8%] lg:right-[9%]';
-
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-500 motion-reduce:transition-none ${
-        isNight ? 'opacity-100' : 'opacity-0'
+      className={`pointer-events-none absolute inset-0 overflow-hidden will-change-[opacity] transition-opacity ease-out motion-reduce:transition-none ${
+        isNight ? 'opacity-100 duration-[460ms] delay-[160ms]' : 'opacity-0 duration-[260ms] delay-0'
       } ${className}`}
     >
-      {/* Bulan Sabit & Cahaya Lembut Ramadan di Ruang Langit Terbuka */}
-      <div
-        className={`absolute ${moonPositionClass} transition-transform duration-500 motion-reduce:transition-none ${
-          isNight ? 'translate-y-0 scale-100' : '-translate-y-2 scale-90'
-        }`}
-      >
-        <div className="relative flex items-center justify-center">
-          <span className="absolute w-14 h-14 md:w-24 md:h-24 rounded-full bg-[#bfd6ff]/15 blur-xl" />
-          <svg
-            viewBox="0 0 48 48"
-            className="relative w-7 h-7 sm:w-8 sm:h-8 md:w-11 md:h-11 drop-shadow-[0_0_12px_rgba(226,238,255,0.55)]"
-            fill="none"
-          >
-            <path
-              d="M31.6 34.4C23.5 34.4 17 27.9 17 19.8C17 14.3 20 9.5 24.5 7C15.5 7.4 8.4 14.8 8.4 23.9C8.4 33.2 16 40.8 25.3 40.8C32.4 40.8 38.5 36.4 41 30.2C38.3 32.8 35.1 34.4 31.6 34.4Z"
-              fill="#F3F6FF"
-            />
-          </svg>
-        </div>
-      </div>
-
       {/* Bintang Berkelip Halus di Langit Atas */}
       {STARS.map((star) => (
         <span

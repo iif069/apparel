@@ -153,7 +153,7 @@ export function GarmentRotator({
       {/* 1. Kait Gantungan Atas (Disembunyikan jika foto custom punya gantungan sendiri - tanpa pop-up tooltip) */}
       {!hasOwnHanger && (
         <div
-          className={`w-[116px] md:w-[130px] lg:w-[144px] h-[52px] md:h-[60px] lg:h-[66px] flex-shrink-0 z-20 transition-[filter] duration-300 ${
+          className={`w-[116px] md:w-[130px] lg:w-[144px] h-[52px] md:h-[60px] lg:h-[66px] flex-shrink-0 z-20 transition-[filter] duration-[540ms] ease-in-out ${
             isFlashActive ? 'brightness-[0.65]' : ''
           }`}
         >

@@ -73,7 +73,7 @@ export function Topbar({
 
   return (
     <>
-      <header className="sticky top-0 w-full h-[64px] md:h-[72px] z-50 glass border-b border-line/60 flex items-center px-3 sm:px-4 md:px-7 transition-colors">
+      <header className="sticky top-0 w-full h-[64px] md:h-[72px] z-50 glass border-b border-line/60 flex items-center px-3 sm:px-4 md:px-7">
         <div className="w-full max-w-[1340px] mx-auto flex items-center justify-between gap-2.5 sm:gap-3">
           {/* Logo & Brand (Secret click area) */}
           <div
@@ -112,7 +112,7 @@ export function Topbar({
                 type="button"
                 aria-pressed={currentCategory === cat.id}
                 onClick={() => onSelectCategory(cat.id)}
-                className={`press min-h-[44px] px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                className={`press min-h-[44px] px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap ${
                   currentCategory === cat.id
                     ? 'bg-ink text-surface shadow-sm'
                     : 'bg-surface text-ink border border-line hover:border-ink/30'
@@ -141,7 +141,7 @@ export function Topbar({
                   onClick={onToggleAdmin}
                   title="Kunci & Keluar Mode Admin"
                   aria-label="Kunci dan keluar mode admin"
-                  className="p-1.5 rounded-full text-muted hover:text-danger-fg hover:bg-surface/80 transition-colors press"
+                  className="p-1.5 rounded-full text-muted hover:text-danger-fg hover:bg-surface/80 press"
                 >
                   <Lock className="w-3.5 h-3.5" />
                 </button>
@@ -156,7 +156,7 @@ export function Topbar({
                 title={soundEnabled ? 'Matikan suara (Mode Admin)' : 'Aktifkan suara (Mode Admin)'}
                 aria-label={soundEnabled ? 'Matikan efek suara' : 'Aktifkan efek suara'}
                 aria-pressed={soundEnabled}
-                className="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-surface text-ink border border-line shadow-sm hover:bg-page transition-colors press"
+                className="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-surface text-ink border border-line shadow-sm hover:bg-page press"
               >
                 {soundEnabled ? <Volume2 className="w-4 h-4 text-brand-ink" /> : <VolumeX className="w-4 h-4 text-ink/40" />}
               </button>

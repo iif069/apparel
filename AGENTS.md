@@ -45,11 +45,11 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
 7. **Arsitektur Tetap Next.js Static Export**:
    - Tetap pertahankan Next.js (`output: 'export'`) — tidak perlu migrasi ke React SPA biasa agar HTML awal tetap pre-rendered untuk SEO/preview link sekaligus tetap bisa di-host statis dengan ringan.
 8. **Latar Belakang Pemandangan Bertingkat 2 Versi Siang & Malam (`public/bg/*.webp`)**:
-   - Baik panggung rak utama (`page.tsx`, `HangerRack.tsx`) maupun panggung detail produk (`DetailStage.tsx`) memiliki **2 versi lengkap (Siang & Malam)** yang berpindah mulus saat fitur *Tes Sablon Menyala (Flash)* aktif (`isFlashActive`):
-     - **Versi Siang (default)**: `sky.webp`, `clouds.webp`, `hills.webp`, `butterflies-left.webp`, `butterflies-right.webp`, `flowers-peek.webp`, `flowers-left.webp`, `flowers-right.webp`, dan palet terang MIG UI.
-     - **Versi Malam (saat Mode Flash aktif)**: `sky-night.webp`, `clouds-night.webp`, `hills-night.webp`, `flowers-peek-night.webp`, `flowers-left-night.webp`, `flowers-right-night.webp`, kupu-kupu memudar digantikan `NightAtmosphereOverlay.tsx` (bulan sabit Ramadan, bintang berkelip, dan kunang-kunang padang rumput), seluruh elemen UI & kartu ikut beralih ke tema gelap (`[data-night='true']` / `--rgb-*` + `brand-ink`), serta baju tampak samping maupun non-reflektif ikut meredup alami agar menyatu dengan suasana malam.
+   - Baik panggung rak utama (`page.tsx`, `HangerRack.tsx`) maupun panggung detail produk (`DetailStage.tsx`) memiliki **2 versi lengkap (Siang & Malam)** yang berpindah bertahap dan mulus saat fitur *Tes Sablon Menyala (Flash)* aktif (`isFlashActive`):
+     - **Versi Siang (default)**: `sky.webp`, `clouds.webp`, `hills.webp`, `butterflies-left.webp`, `butterflies-right.webp`, `flowers-peek.webp`, `flowers-left.webp`, `flowers-right.webp`, `CelestialSkyLayer.tsx` (matahari besar hangat bersembunyi sebagian di balik awan), dan palet terang MIG UI.
+     - **Versi Malam (saat Mode Flash aktif)**: `sky-night.webp`, `clouds-night.webp`, `hills-night.webp`, `flowers-peek-night.webp`, `flowers-left-night.webp`, `flowers-right-night.webp`, transisi berurutan *matahari turun keluar → bulan sabit naik masuk* di `CelestialSkyLayer.tsx`, kupu-kupu memudar digantikan bintang & kunang-kunang di `NightAtmosphereOverlay.tsx`, seluruh elemen UI & kartu ikut beralih ke tema gelap (`[data-night='true']` + `@property` *midpoint ink flip* di `globals.css` agar bebas kedip/teks pudar), serta baju tampak samping maupun non-reflektif ikut meredup alami agar menyatu dengan suasana malam.
      - `WindBreezeOverlay.tsx` (`z-[15]` di rak, `z-[1]` di detail) menjaga efek tiupan angin lembut tanpa menggoyang produk.
-   - Seluruh animasi ambient, kunang-kunang, bintang, dan tiupan angin menghormati `prefers-reduced-motion: reduce`.
+   - Seluruh animasi ambient, matahari/bulan, kunang-kunang, bintang, dan tiupan angin menghormati `prefers-reduced-motion: reduce`.
 
 ---
 

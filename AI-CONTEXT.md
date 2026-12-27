@@ -26,6 +26,24 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-27 (17:55 WIB) — Perbaiki Kedip² Transisi Mode Gelap/Terang Halaman Detail + Matahari di Balik Awan & Transisi Berurutan Matahari ↔ Bulan
+* **Perintah Pengguna**:
+  * *"Saat coba tes flash di halaman detail, kok kayak ada kedip² dikit ya / Saat perpindahan mode gelap dan terang"*
+  * *"Kasih matahari agak gedean, tapi bersembunyi dibalik awan, nanti pas model flash jadi bulan, efeknya matahari keluar, terus bulan masuk, jadi gak instant gitu transisi nya"*
+* **Perubahan Dilakukan**:
+  * **Perbaikan Kedip² (*Flicker*) Perpindahan Mode Gelap ↔ Terang**:
+    * `src/app/globals.css`, `tailwind.config.ts` & `src/app/page.tsx`: Meregistrasi token warna teks/aksen (`@property --color-ink`, `--color-muted`, `--color-brand-ink`, `--color-on-ink`) dengan transisi `270ms steps(1, end)` dan memasang `flash-transitioning` 1 frame lebih awal (`requestAnimationFrame`) sebelum `useLayoutEffect` menyetel `[data-night='true']` agar perubahan warna kartu (`540ms`), *border*, latar, & teks berjalan pada satu jam browser yang sama — menghilangkan teks menghilang abu-abu/putih-di-atas-putih dan jeda 150ms.
+    * `src/components/DetailStage.tsx`, `src/components/HangerRack.tsx`, `src/components/GarmentSVG.tsx`, `src/components/AngleTabs.tsx`, `src/components/Topbar.tsx`, `src/components/BackgroundMusic.tsx`: Menahan lapisan dasar versi Siang (`sky`, `clouds`, `hills`, `flowers`, baju `front`/`back`) tetap `opacity-100` di bawah overlay Malam agar tidak terjadi jeda transparansi (*alpha dip*) di tengah transisi, menyatukan `clouds.webp` & `clouds-night.webp` dalam satu wrapper `.animate-cloud-drift`, menumpuk gradasi *scrim* mobile Siang/Malam via fade `opacity` alih-alih *gradient stop swap* `0ms`, menjaga `backdrop-blur-md` permanen tanpa `transition-all` pada tombol Flash, serta melepas `transition-colors` yang tertinggal pada tombol header/pill.
+  * **Matahari Besar di Balik Awan & Koreografi Berurutan Matahari ↔ Bulan (`~750ms`)**:
+    * `src/components/CelestialSkyLayer.tsx` *(baru)* & `src/components/NightAtmosphereOverlay.tsx`: Memindahkan bulan sabit ke lapisan benda langit bersama Matahari besar hangat di antara layer `sky` dan `clouds` pada panggung rak (`page.tsx`) maupun detail (`DetailStage.tsx`), dilengkapi awan tipis lembut khusus layar HP (`sm:hidden`) agar matahari selalu tampak bersembunyi sebagian di balik awan di desktop maupun mobile. Saat Mode Flash aktif, matahari turun tenggelam duluan (`0–300ms`) lalu bulan sabit naik masuk (`240–740ms`) bersamaan dengan langit, awan, bukit, bintang/kunang-kunang, dan efek sablon menyala (`540ms`, berjeda awal `90ms` supaya kartu dan langit bergerak serasi; berbalik mulus saat kembali ke siang dan menghormati `prefers-reduced-motion`).
+  * `AGENTS.md`: Memperbarui dokumentasi arsitektur komponen `CelestialSkyLayer.tsx` & `NightAtmosphereOverlay.tsx`.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, `Exporting (2/2)`) lulus dengan `0` error.
+  * Verifikasi Chrome headless (`out/`) lulus: mobile `390×844` & `375×667` (`0px` horizontal overflow), screenshot desktop & mobile rak + halaman detail (Matahari di balik awan & Bulan malam), serta rekaman frame CDP `ON`/`OFF` memastikan zero flicker teks tak terbaca maupun *alpha dip*.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2026-12-27 (15:30 WIB) — 2 Versi Latar & UI Siang–Malam Lengkap Saat Mode Flash Aktif
 * **Perintah Pengguna**:
   * *"Aku suka konsep nya. Mungkin yang ada coba flash, bg dan semuanya jadi mode malam, jadi kamu bikin 2 versi siang dan malam saat mode flash aktif"*

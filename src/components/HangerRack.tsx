@@ -325,26 +325,24 @@ export function HangerRack({
         <img
           src="/bg/hills.webp"
           alt=""
-          className={`w-full h-full object-cover object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-0' : 'opacity-100'
-          }`}
+          className="w-full h-full object-cover object-bottom select-none"
         />
         <img
           src="/bg/hills-night.webp"
           alt=""
-          className={`absolute inset-0 w-full h-full object-cover object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+          className={`absolute inset-0 w-full h-full object-cover object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
             isFlashActive ? 'opacity-100' : 'opacity-0'
           }`}
         />
       </div>
 
-      {/* Atmosfer Malam (Bulan Sabit, Bintang Berkelip & Kunang-kunang Padang Rumput) */}
+      {/* Atmosfer Malam (Bintang Berkelip & Kunang-kunang Padang Rumput) */}
       <NightAtmosphereOverlay isNight={isFlashActive} variant="rack" className="z-[3]" />
 
       {/* Kupu-kupu di Langit Samping (z-[4]: hanya tampil di mode Siang, menghilang lembut di malam hari) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-[4] overflow-hidden transition-opacity duration-500 motion-reduce:transition-none ${
+        className={`pointer-events-none absolute inset-0 z-[4] overflow-hidden will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
           isFlashActive ? 'opacity-0' : 'opacity-100'
         }`}
       >
@@ -376,29 +374,25 @@ export function HangerRack({
           <img
             src="/bg/flowers-left.webp"
             alt=""
-            className={`absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
-              isFlashActive ? 'opacity-0' : 'opacity-100'
-            }`}
+            className="absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none"
           />
           <img
             src="/bg/flowers-right.webp"
             alt=""
-            className={`absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
-              isFlashActive ? 'opacity-0' : 'opacity-100'
-            }`}
+            className="absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none"
           />
           {/* Malam */}
           <img
             src="/bg/flowers-left-night.webp"
             alt=""
-            className={`absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            className={`absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
               isFlashActive ? 'opacity-100' : 'opacity-0'
             }`}
           />
           <img
             src="/bg/flowers-right-night.webp"
             alt=""
-            className={`absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none transition-opacity duration-500 motion-reduce:transition-none ${
+            className={`absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
               isFlashActive ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -421,7 +415,7 @@ export function HangerRack({
               colorName: activeColorName,
             })
           }
-          className="press inline-flex items-center gap-2.5 min-h-[44px] px-4 py-2 rounded-full bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 shadow-[0_6px_24px_rgba(0,0,0,0.08)] text-[13px] font-semibold text-ink hover:text-brand-ink transition-colors cursor-pointer"
+          className="press inline-flex items-center gap-2.5 min-h-[44px] px-4 py-2 rounded-full bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 shadow-[0_6px_24px_rgba(0,0,0,0.08)] text-[13px] font-semibold text-ink hover:text-brand-ink cursor-pointer"
           title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
         >
           <WhatsAppIcon className="w-4 h-4 text-brand-ink shrink-0" />
@@ -435,7 +429,7 @@ export function HangerRack({
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-[2]">
           <div className="flex flex-col items-center select-none transform -translate-y-16 md:-translate-y-20">
             <span
-              className={`font-display text-[22vw] sm:text-[20vw] md:text-[17vw] leading-none tracking-wider select-none transition-[opacity,transform,color] duration-500 motion-reduce:transition-none motion-reduce:transform-none ${
+              className={`font-display text-[22vw] sm:text-[20vw] md:text-[17vw] leading-none tracking-wider select-none transition-[opacity,transform,color] duration-[540ms] ease-in-out motion-reduce:transition-none motion-reduce:transform-none ${
                 isFlashActive
                   ? 'text-indigo-100/15 drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]'
                   : 'text-white/35 drop-shadow-[0_4px_24px_rgba(28,72,116,0.16)]'
@@ -453,7 +447,7 @@ export function HangerRack({
           } flex-col absolute left-6 xl:left-8 2xl:left-12 top-[44%] -translate-y-1/2 z-[4] pointer-events-none text-left`}
         >
           <span
-            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight transition-colors duration-300 ${
+            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight transition-colors duration-[540ms] ease-in-out ${
               isFlashActive
                 ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
                 : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
@@ -462,7 +456,7 @@ export function HangerRack({
             Sambut
           </span>
           <span
-            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight transition-colors duration-300 ${
+            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight transition-colors duration-[540ms] ease-in-out ${
               isFlashActive
                 ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
                 : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
@@ -478,7 +472,7 @@ export function HangerRack({
           } flex-col absolute right-6 xl:right-8 2xl:right-12 top-[44%] -translate-y-1/2 z-[4] pointer-events-none text-right`}
         >
           <span
-            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight transition-colors duration-300 ${
+            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight transition-colors duration-[540ms] ease-in-out ${
               isFlashActive
                 ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
                 : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
@@ -491,7 +485,7 @@ export function HangerRack({
               : 'Edisi Ramadan'}
           </span>
           <span
-            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight transition-colors duration-300 ${
+            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight transition-colors duration-[540ms] ease-in-out ${
               isFlashActive
                 ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
                 : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
@@ -505,14 +499,13 @@ export function HangerRack({
           {/* Panggung Rak Baju (z-10) */}
           <div className="relative w-full z-10">
             {/* Batang Kawat Chrome Horizontal (Tepat menembus lengkung kait hanger di y=6px + pt-3) */}
-            <div
-              className={`absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] z-0 shadow-sm pointer-events-none transition-colors duration-500 ${
-                isFlashActive
-                  ? 'bg-gradient-to-b from-[#4a5772] via-[#94a3b8] via-28% to-[#090d16]'
-                  : 'bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a]'
-              }`}
-            >
-              <div className={`w-full h-[2px] transition-colors duration-500 ${isFlashActive ? 'bg-white/30' : 'bg-white/85'}`} />
+            <div className="absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] z-0 shadow-sm pointer-events-none overflow-hidden bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a]">
+              <div
+                className={`absolute inset-0 bg-gradient-to-b from-[#4a5772] via-[#94a3b8] via-28% to-[#090d16] will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
+                  isFlashActive ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+              <div className={`relative w-full h-[2px] transition-colors duration-[540ms] ease-in-out ${isFlashActive ? 'bg-white/30' : 'bg-white/85'}`} />
             </div>
 
             {/* Deretan Baju Gantungan yang Bisa Digeser, Di-hover, & Di-klik di HP */}
@@ -686,7 +679,7 @@ export function HangerRack({
                     >
                       {/* Gantungan Hook SVG (tanpa tag harga) */}
                       <div
-                        className={`w-[100px] md:w-[110px] h-[52px] md:h-[58px] flex-shrink-0 transition-[filter] duration-300 ${
+                        className={`w-[100px] md:w-[110px] h-[52px] md:h-[58px] flex-shrink-0 transition-[filter] duration-[540ms] ease-in-out ${
                           isFlashActive ? 'brightness-[0.65]' : ''
                         }`}
                       >
@@ -771,14 +764,12 @@ export function HangerRack({
               <img
                 src="/bg/flowers-peek.webp"
                 alt=""
-                className={`w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
-                  isFlashActive ? 'opacity-0' : 'opacity-100'
-                }`}
+                className="w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none"
               />
               <img
                 src="/bg/flowers-peek-night.webp"
                 alt=""
-                className={`absolute inset-0 w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none transition-opacity duration-500 motion-reduce:transition-none ${
+                className={`absolute inset-0 w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] delay-[90ms] ease-in-out motion-reduce:transition-none ${
                   isFlashActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -802,7 +793,7 @@ export function HangerRack({
                     type="button"
                     aria-pressed={isSubActive}
                     onClick={() => onSelectSubCategory?.(sub.id)}
-                    className={`min-h-[44px] h-11 px-4 sm:px-5 rounded-full text-[13px] whitespace-nowrap transition-all press-active cursor-pointer ${
+                    className={`min-h-[44px] h-11 px-4 sm:px-5 rounded-full text-[13px] whitespace-nowrap press-active cursor-pointer ${
                       isSubActive
                         ? 'bg-surface text-ink font-semibold shadow-sm'
                         : 'text-ink/80 font-medium hover:text-ink'
@@ -820,10 +811,10 @@ export function HangerRack({
                 type="button"
                 onClick={onToggleFlash}
                 aria-pressed={isFlashActive}
-                className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[12.5px] font-bold border transition-all cursor-pointer shadow-sm ${
+                className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[12.5px] font-bold border bg-surface/95 backdrop-blur-md text-ink border-line hover:border-brand/50 cursor-pointer ${
                   isFlashActive
-                    ? 'bg-surface/95 backdrop-blur-md text-ink border-line shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:border-brand/50'
-                    : 'bg-surface/95 backdrop-blur-md text-ink border-line hover:border-brand/50 hover:text-brand-ink'
+                    ? 'shadow-[0_6px_22px_rgba(0,0,0,0.35)]'
+                    : 'shadow-sm hover:text-brand-ink'
                 }`}
               >
                 <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand-ink'}`} />
@@ -868,7 +859,7 @@ export function HangerRack({
                   type="button"
                   aria-pressed={currentCategory === cat.id}
                   onClick={() => onSelectCategory && onSelectCategory(cat.id)}
-                  className={`h-[44px] min-h-[44px] px-2 rounded-full text-[13px] font-semibold flex items-center justify-center transition-all duration-200 ease-out press-active cursor-pointer ${
+                  className={`h-[44px] min-h-[44px] px-2 rounded-full text-[13px] font-semibold flex items-center justify-center press-active cursor-pointer ${
                     currentCategory === cat.id
                       ? 'bg-ink text-surface shadow-sm'
                       : 'bg-surface text-ink border border-line hover:border-ink/30'
@@ -898,11 +889,11 @@ export function HangerRack({
                 colorName: activeColorName,
               })
             }
-            className="press hidden md:inline-flex shrink-0 items-center gap-2.5 sm:gap-3 bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.08)] whitespace-nowrap cursor-pointer group transition-colors"
+            className="press hidden md:inline-flex shrink-0 items-center gap-2.5 sm:gap-3 bg-surface/95 backdrop-blur-md border border-line hover:border-brand/40 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.08)] whitespace-nowrap cursor-pointer group"
             title="Konsultasi Desain Custom Lebaran & THR via WhatsApp"
           >
             <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 text-brand-ink shrink-0" />
-            <span className="text-[13.5px] sm:text-[14.5px] font-bold text-ink group-hover:text-brand-ink transition-colors">
+            <span className="text-[13.5px] sm:text-[14.5px] font-bold text-ink group-hover:text-brand-ink">
               Desain custom? Chat via WhatsApp
             </span>
           </a>
@@ -914,7 +905,7 @@ export function HangerRack({
               onPlaySound('open');
               onOpenDetail(displayIndex);
             }}
-            className="press flex items-center justify-between gap-2 sm:gap-5 bg-surface/95 backdrop-blur-md border border-line pl-3.5 pr-2 py-2 sm:pl-5 sm:pr-2.5 sm:py-2.5 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:border-brand/40 cursor-pointer transition-all w-full max-w-[440px] md:max-w-[560px] md:w-auto text-left group"
+            className="press flex items-center justify-between gap-2 sm:gap-5 bg-surface/95 backdrop-blur-md border border-line pl-3.5 pr-2 py-2 sm:pl-5 sm:pr-2.5 sm:py-2.5 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:border-brand/40 cursor-pointer w-full max-w-[440px] md:max-w-[560px] md:w-auto text-left group"
           >
             <div className={`flex items-center gap-2.5 sm:gap-3 min-w-0 transition-[opacity,transform] motion-reduce:transition-none motion-reduce:transform-none ${metaTransitionClass}`}>
               <span
