@@ -431,10 +431,183 @@ body {
   .animate-music-bar-1,
   .animate-music-bar-2,
   .animate-music-bar-3,
+  .animate-cloud-drift,
+  .animate-butterfly-a,
+  .animate-butterfly-b,
+  .wind-gust-a,
+  .wind-gust-b,
+  .wind-ribbon-path-a,
+  .wind-ribbon-path-b,
+  .wind-ribbon-path-c,
+  .wind-wisp,
   .animate-bump,
   .reflective-print-lit {
     animation: none !important;
   }
+  .wind-gust-a,
+  .wind-gust-b,
+  .wind-wisp {
+    opacity: 0 !important;
+  }
+}
+
+/* Gerak halus awan & kupu-kupu di panggung latar */
+@keyframes cloud-drift {
+  0%, 100% {
+    transform: translate3d(-0.8%, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0.8%, -0.4%, 0) scale(1.03);
+  }
+}
+
+@keyframes butterfly-hover-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(4px, -7px, 0) rotate(3deg);
+  }
+}
+
+@keyframes butterfly-hover-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(-5px, -6px, 0) rotate(-3deg);
+  }
+}
+
+/* Efek tiupan angin lembut sesekali (muncul lalu jeda tenang agar tidak ramai) */
+@keyframes wind-gust-cycle {
+  0%, 6% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  32% {
+    opacity: 0.65;
+  }
+  42%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wind-streak-draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  36% {
+    stroke-dashoffset: -100;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes wind-wisp-glide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12vw, 18px, 0) scale(0.8) rotate(0deg);
+  }
+  10% {
+    opacity: 0.85;
+  }
+  26% {
+    opacity: 0.75;
+    transform: translate3d(52vw, -16px, 0) scale(1.05) rotate(120deg);
+  }
+  40% {
+    opacity: 0;
+    transform: translate3d(112vw, -34px, 0) scale(0.75) rotate(240deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(112vw, -34px, 0);
+  }
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-butterfly-a {
+  animation: butterfly-hover-a 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-butterfly-b {
+  animation: butterfly-hover-b 6.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wind-gust-a {
+  opacity: 0;
+  animation: wind-gust-cycle 9.5s ease-in-out 1.2s infinite;
+}
+
+.wind-gust-b {
+  opacity: 0;
+  animation: wind-gust-cycle 11.5s ease-in-out 5.6s infinite;
+}
+
+.wind-ribbon-path-a {
+  stroke-dasharray: 28 110;
+  stroke-dashoffset: 100;
+  animation: wind-streak-draw 9.5s cubic-bezier(0.35, 0, 0.25, 1) 1.2s infinite;
+}
+
+.wind-ribbon-path-b {
+  stroke-dasharray: 22 110;
+  stroke-dashoffset: 100;
+  animation: wind-streak-draw 9.5s cubic-bezier(0.35, 0, 0.25, 1) 1.55s infinite;
+}
+
+.wind-ribbon-path-c {
+  stroke-dasharray: 32 115;
+  stroke-dashoffset: 100;
+  animation: wind-streak-draw 11.5s cubic-bezier(0.35, 0, 0.25, 1) 5.6s infinite;
+}
+
+.wind-wisp {
+  position: absolute;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 72%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.wind-wisp-1 {
+  top: 24%;
+  animation: wind-wisp-glide 9.5s linear 1.3s infinite;
+}
+
+.wind-wisp-2 {
+  top: 39%;
+  width: 5px;
+  height: 5px;
+  animation: wind-wisp-glide 9.5s linear 1.85s infinite;
+}
+
+.wind-wisp-3 {
+  top: 56%;
+  width: 7px;
+  height: 4px;
+  animation: wind-wisp-glide 11.5s linear 5.75s infinite;
+}
+
+.wind-wisp-4 {
+  top: 66%;
+  width: 5px;
+  height: 5px;
+  animation: wind-wisp-glide 11.5s linear 6.2s infinite;
 }
 
 /* ============================================================

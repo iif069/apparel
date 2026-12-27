@@ -26,6 +26,46 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-27 (14:05 WIB) — Perbaiki Callout Desktop, Lubang Hanger Transparan, Parallax Bukit HP, Efek Tiupan Angin & Latar Halaman Detail
+* **Perintah Pengguna**:
+  * *"di dekstop sambut ramadan ketutup rak gantungan, beberapa baju bagian hangernya ada yang masih putih gak bolong, di bagian hp kalau bisa pas geser kiri atau kanan bg bukitnya juga ikut geser, terus kasih efek kayak tiupan angin gitu sesekali bukan bajunya yang bergoyang tapi kayak efek tiupan, kalau bisa bagian detail juga bg nya di samain dengan depan ini, kemudian push"*
+* **Perubahan Dilakukan**:
+  * `public/products/*.webp` (39 file tampak depan & belakang pada `kaos-04`, `kaos-05`, `kaos-07`, `kaos-08`, `jersey-02`, `jersey-03`, `jersey-sedusi`, `jersey-koko-01` s/d `07`, dan `jersey-sport-01` s/d `06`): Melubangi area putih tertutup di dalam lengkungan gantungan menjadi transparan + menghaluskan tepinya agar latar langit biru menembus bersih tanpa merusak kerah atau label leher baju.
+  * `src/components/WindBreezeOverlay.tsx` *(baru)* & `src/app/globals.css`: Menambahkan efek tiupan angin lembut sesekali (pita aliran udara transparan & serpihan benih dandelion halus) tanpa menggerakkan produk, nonaktif otomatis pada `prefers-reduced-motion: reduce`.
+  * `src/components/HangerRack.tsx` & `src/app/page.tsx`:
+    * Memindahkan posisi callout desktop (`Sambut RAMADAN`, `Jersey Koko`, `Edisi Ramadan`, `Edisi THR`) ke ruang langit tengah samping (`top-[44%] -translate-y-1/2`, tampil mulai `1140px+` dan `1360px+` untuk rak 10 item) agar tidak pernah terpotong rel gantungan di laptop pendek maupun bertabrakan dengan baju.
+    * Menambahkan *horizontal scroll parallax* halus (`--rack-pan`) pada bukit, awan, dan bunga sudut saat rak digeser kiri/kanan di HP.
+    * Memasang `<WindBreezeOverlay />` di panggung depan.
+  * `src/components/DetailStage.tsx`: Menyamakan latar halaman detail produk (Stage 2) dengan panggung depan (`sky`, `clouds`, `hills`, `flowers-left/right`, `butterflies`, dan `WindBreezeOverlay`), membersihkan kotak `bg-page` di panggung putar 3D mobile, menaruh teks petunjuk di dalam kapsul kaca terbaca, serta menjaga peredupan malam saat mode Flash aktif.
+  * `AGENTS.md`: Memperbarui dokumentasi latar pemandangan bertingkat dan tiupan angin.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, dan `npm run build` lulus (`0` error); verifikasi screenshot Chrome headless pada panggung depan desktop (`1280×720` laptop pendek, `1280×800`), mobile (`390×844` + swipe parallax), dan halaman detail (`DetailStage` desktop & mobile) terkonfirmasi bersih.
+  * Status Git: **Siap / sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna.
+
+---
+
+### 2026-12-27 (13:50 WIB) — Latar Pemandangan Padang Rumput Bertingkat (Langit, Awan, Bukit, Bunga Depan, Kupu-kupu)
+* **Perintah Pengguna**:
+  * *"background bisa dibuat seperti yang atas gak? bukit, terus langit, ada awan nya juga, ada yang di depan produk dikit. buat dulu background nya pakai banana 3, terus pisahin antara latar langit, bukit, bunga dll, terus nanti gabung"* (disertai screenshot referensi).
+* **Perubahan Dilakukan**:
+  * Membuat *master scene* via Nano Banana 3 (`gemini-nano-banana-3`), lalu memisahkannya menjadi layer terpisah dan mengekstrak alpha transparan bebas halo warna (*chroma-key matting + despill*) ke `public/bg/*.webp` (total ~357 KB):
+    * `public/bg/sky.webp` *(baru)*: Latar langit gradasi biru lembut hingga kabut cakrawala hangat.
+    * `public/bg/clouds.webp` *(baru)*: Awan putih lembut transparan dengan tepi halus.
+    * `public/bg/hills.webp` *(baru)*: Perbukitan hijau bertingkat di belakang produk dengan langit transparan.
+    * `public/bg/flowers-peek.webp`, `public/bg/flowers-left.webp`, `public/bg/flowers-right.webp` *(baru)*: Rumpun bunga liar (tulip, daisy, lavender) & rumput depan transparan untuk bingkai sudut dan sedikit menyentuh ujung bawah produk (`"ada yang di depan produk dikit"`).
+    * `public/bg/butterflies-left.webp`, `public/bg/butterflies-right.webp` *(baru)*: Kupu-kupu di ruang langit samping.
+  * `src/app/page.tsx`: Memasang `sky.webp` dan `clouds.webp` di `<main>` hingga belakang Topbar kaca, ikut meredup ke nuansa malam saat `isFlashActive`.
+  * `src/components/HangerRack.tsx`: Menggabungkan seluruh layer dengan urutan kedalaman `z-index` (`hills` `z-[1]` -> `watermark` `z-[2]` -> `butterflies` & `callouts` `z-[4]` -> `rak & baju` `z-10` -> `bunga depan & corner` `z-20 pointer-events-none` -> `kontrol UI & footer` `z-30`), mengganti fade tepi rak mobile dari blok `from-page` ke CSS `mask-image`, membungkus teks petunjuk dalam pill terbaca, menjaga posisi callout `top-5 min-[1400px]:top-[28%]` agar bebas tabrakan pada rak 10 item, dan memastikan mode Flash meredupkan latar dengan rapi.
+  * `src/app/globals.css`: Menambahkan animasi ambient halus awan & kupu-kupu (`animate-cloud-drift`, `animate-butterfly-a/b`) yang ikut dimatikan pada `prefers-reduced-motion: reduce`.
+  * `src/lib/preloadCatalog.ts`: Menambahkan aset `/bg/*.webp` ke antrean preload utama agar tampil serempak tanpa kedip.
+  * `AGENTS.md`: Mencatat keputusan arsitektur latar pemandangan bertingkat.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit` lulus, `npm run lint` lulus (`No ESLint warnings or errors`), dan `npm run build` lulus (`✓ Compiled successfully`, static export 4/4 halaman, `Exporting (2/2)`).
+  * Verifikasi visual Chrome headless pada `out/` (`1280×800`, `1440×900`, mode Flash `Kaos`, `Jersey Olahraga` 10 item, `390×844`, dan `375×667`) mengonfirmasi `0px` overflow, tidak ada tabrakan callout maupun kupu-kupu menutupi baju, bunga depan menyentuh halus ujung bawah produk, dan seluruh kontrol MIG UI tetap terbaca jelas.
+  * Status Git: **Belum di-commit / belum di-push** (menunggu verifikasi pengguna).
+
+---
+
 ### 2026-12-25 (17:15 WIB) — Seragamkan Pencahayaan Flash & Lubang Hanger Kaos (`kaos-01`, `kaos-02`, `kaos-03`)
 * **Perintah Pengguna**:
   * *"apakah versi web bajunya juga seperti ini? pencahyaan gelapnya gk sama, terus baju di kiri gak ada bolong di hangernya, coba seragam kan kaos yang ada fitur flash nya"*

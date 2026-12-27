@@ -35,6 +35,7 @@ import { GarmentRotator } from './GarmentRotator';
 import { AngleTabs } from './AngleTabs';
 import { OrderBottomBar } from './OrderBottomBar';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { WindBreezeOverlay } from './WindBreezeOverlay';
 import { trackProductDetailView, trackWhatsAppClick } from '@/lib/analytics';
 
 const DETAIL_ICON_MAP: Record<DetailIconName, LucideIcon> = {
@@ -220,7 +221,7 @@ export function DetailStage({
 
   // Kartu Identitas Model & Pilihan Warna di Gantungan (tanpa harga & tanpa ukuran)
   const renderIdentityCard = (titleClass: string) => (
-    <div className="bg-surface border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-soft">
+    <div className="bg-surface/95 backdrop-blur-md border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-soft">
       {/* Badge Status */}
       <div className="flex items-center gap-1.5 flex-wrap">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-brand-soft text-brand border border-brand/30">
@@ -299,7 +300,7 @@ export function DetailStage({
 
   // Kartu "Cocok untuk" ringkas dengan chip berikon seragam
   const renderAudienceCard = () => (
-    <div className="bg-surface border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-3.5 shadow-soft">
+    <div className="bg-surface/95 backdrop-blur-md border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-3.5 shadow-soft">
       <div className="flex items-center gap-2.5">
         {renderIconCircle(Users)}
         <h3 className="text-[16px] font-bold text-ink tracking-tight">{detailCopy.audienceHeading}</h3>
@@ -324,7 +325,7 @@ export function DetailStage({
 
   // Kartu "Keunggulan & bahan" ringkas tanpa duplikasi teks
   const renderReasonsCard = () => (
-    <div className="bg-surface border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-soft">
+    <div className="bg-surface/95 backdrop-blur-md border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-4 shadow-soft">
       <div className="flex items-center gap-2.5">
         {renderIconCircle(Sparkles)}
         <h3 className="text-[16px] font-bold text-ink tracking-tight">{detailCopy.reasonsHeading}</h3>
@@ -383,7 +384,7 @@ export function DetailStage({
     ];
 
     return (
-      <div className="bg-surface border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-3.5 shadow-soft">
+      <div className="bg-surface/95 backdrop-blur-md border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-3.5 shadow-soft">
         <div className="flex items-center gap-2.5">
           {renderIconCircle(Clock)}
           <h3 className="text-[16px] font-bold text-ink tracking-tight">Alur order &amp; estimasi</h3>
@@ -408,7 +409,7 @@ export function DetailStage({
 
   // Kartu Jaminan Kualitas, Minimal Pemesanan & Lokasi Workshop (ringkas dengan icon seragam)
   const renderVendorTrustCard = () => (
-    <div className="bg-surface border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-3.5 shadow-soft">
+    <div className="bg-surface/95 backdrop-blur-md border border-line rounded-[28px] p-5 sm:p-6 flex flex-col gap-3.5 shadow-soft">
       <div className="flex items-start gap-3">
         <div className="mt-0.5">{renderIconCircle(ShieldCheck)}</div>
         <div className="flex flex-col gap-0.5 min-w-0">
@@ -450,16 +451,61 @@ export function DetailStage({
       aria-modal="true"
       aria-hidden={!isVisible ? true : undefined}
       aria-label={`Detail ${productName}`}
-      className={`fixed inset-0 z-50 bg-page flex flex-col w-full h-[100dvh] overflow-hidden transition-opacity duration-[250ms] ease-out motion-reduce:transition-none ${
+      className={`fixed inset-0 z-50 bg-[#64a2d3] flex flex-col w-full h-[100dvh] overflow-hidden transition-opacity duration-[250ms] ease-out motion-reduce:transition-none ${
         isVisible
           ? 'opacity-100 pointer-events-auto'
           : 'opacity-0 pointer-events-none'
       }`}
     >
+      {/* Latar Pemandangan Seragam dengan Panggung Depan (Langit, Awan, Bukit, Bunga, Kupu-kupu & Tiupan Angin) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-all duration-300 ${
+          isFlashActive ? 'brightness-[0.28] saturate-[0.7]' : ''
+        }`}
+      >
+        <img
+          src="/bg/sky.webp"
+          alt=""
+          className="w-full h-full object-cover object-top select-none"
+        />
+        <img
+          src="/bg/clouds.webp"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover object-top animate-cloud-drift select-none"
+        />
+        <img
+          src="/bg/hills.webp"
+          alt=""
+          className="absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none"
+        />
+        <img
+          src="/bg/butterflies-left.webp"
+          alt=""
+          className="hidden sm:block absolute left-4 lg:left-[26%] xl:left-[29%] top-[18%] lg:top-[22%] w-[56px] lg:w-[74px] h-auto animate-butterfly-a select-none opacity-90"
+        />
+        <img
+          src="/bg/butterflies-right.webp"
+          alt=""
+          className="hidden sm:block absolute right-4 lg:right-[26%] xl:right-[29%] top-[16%] lg:top-[20%] w-[52px] lg:w-[70px] h-auto animate-butterfly-b select-none opacity-90"
+        />
+        <img
+          src="/bg/flowers-left.webp"
+          alt=""
+          className="absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none"
+        />
+        <img
+          src="/bg/flowers-right.webp"
+          alt=""
+          className="absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none"
+        />
+      </div>
+      <WindBreezeOverlay isFlashActive={isFlashActive} className="z-[1]" />
+
       {/* 1. HEADER DETAIL TETAP DI ATAS (Kapsul mengambang di mobile & auto-hide saat scroll turun) */}
       <div
         aria-hidden="true"
-        className={`lg:hidden pointer-events-none absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-page/60 via-page/25 to-transparent backdrop-blur-lg [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] z-40 transition-opacity duration-300 ${
+        className={`lg:hidden pointer-events-none absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/35 via-white/10 to-transparent backdrop-blur-lg [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] z-40 transition-opacity duration-300 ${
           !isHeaderHidden && isScrolled ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -550,14 +596,14 @@ export function DetailStage({
       <div
         ref={scrollAreaRef}
         onScroll={handleScroll}
-        className="relative flex-1 w-full overflow-y-auto lg:overflow-hidden overflow-x-hidden overscroll-contain scroll-pt-[76px] no-scrollbar flex flex-col min-h-0"
+        className="relative z-10 flex-1 w-full overflow-y-auto lg:overflow-hidden overflow-x-hidden overscroll-contain scroll-pt-[76px] no-scrollbar flex flex-col min-h-0"
       >
         {/* ========================================================================= */}
         {/* A. TAMPILAN KHUSUS HP / TABLET (lg:hidden)                               */}
         {/* ========================================================================= */}
         <div className="lg:hidden w-full max-w-[720px] mx-auto px-4 md:px-7 pt-[78px] md:pt-[86px] pb-[calc(132px+env(safe-area-inset-bottom))] flex flex-col gap-4">
           {/* Panggung Baju 3D Mobile */}
-          <div className="relative z-10 bg-page w-full px-0 pt-1 pb-2 flex flex-col items-center">
+          <div className="relative z-10 bg-transparent w-full px-0 pt-1 pb-2 flex flex-col items-center">
             <div
               className={`relative w-full flex justify-center transition-[opacity,transform] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                 isVisible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-[0.86] translate-y-3'
@@ -584,7 +630,7 @@ export function DetailStage({
               {renderFlashButton()}
             </div>
             {hasFlashEffect && (
-              <span className="text-[12px] text-muted font-medium text-center mt-1.5">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-line/75 shadow-sm text-[11.5px] text-ink/80 font-medium text-center mt-2">
                 Sablon memantul terang saat kena cahaya flash
               </span>
             )}
@@ -661,7 +707,7 @@ export function DetailStage({
 
             {/* Keterangan Putar */}
             <span
-              className={`text-[12px] text-muted mt-2 font-medium text-center transition-opacity duration-300 motion-reduce:transition-none ${
+              className={`inline-flex items-center px-3.5 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-line/75 shadow-sm text-[12px] text-ink/80 mt-2.5 font-medium text-center transition-opacity duration-300 motion-reduce:transition-none ${
                 isVisible ? 'opacity-100 delay-[180ms]' : 'opacity-0 delay-0'
               }`}
             >
@@ -688,7 +734,7 @@ export function DetailStage({
         {/* Progressive blur + gradasi transparan di tepi bawah agar kartu di belakang memudar halus & tidak menyatu dengan dock CTA */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 bottom-0 h-44 z-30 bg-gradient-to-t from-page via-page/90 via-55% to-transparent backdrop-blur-xl [mask-image:linear-gradient(to_top,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_65%,transparent_100%)]"
+          className="pointer-events-none fixed inset-x-0 bottom-0 h-44 z-30 bg-gradient-to-t from-black/20 via-black/5 to-transparent backdrop-blur-md [mask-image:linear-gradient(to_top,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_65%,transparent_100%)]"
         />
         <OrderBottomBar
           onOrderViaWhatsApp={handleWhatsAppClick}

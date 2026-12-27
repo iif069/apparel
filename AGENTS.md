@@ -44,6 +44,15 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
    - Musik latar hanya boleh berputar saat halaman website sedang dibuka & aktif; wajib otomatis jeda saat pengguna pindah tab, pindah aplikasi, atau mengunci layar (`visibilitychange`, `blur`, `pagehide`, `freeze`).
 7. **Arsitektur Tetap Next.js Static Export**:
    - Tetap pertahankan Next.js (`output: 'export'`) — tidak perlu migrasi ke React SPA biasa agar HTML awal tetap pre-rendered untuk SEO/preview link sekaligus tetap bisa di-host statis dengan ringan.
+8. **Latar Belakang Pemandangan Bertingkat (`public/bg/*.webp`)**:
+   - Baik panggung rak utama (`page.tsx`, `HangerRack.tsx`) maupun panggung detail produk (`DetailStage.tsx`) menggunakan latar pemandangan bergaya padang rumput & bukit yang dipisahkan per layer:
+     - `sky.webp` & `clouds.webp` (`z-0`, membentang hingga belakang Topbar kaca dengan gerak drift halus).
+     - `hills.webp` (`z-[1]` di belakang watermark & produk; di layar HP ikut bergeser halus secara *parallax* saat rak digeser kiri/kanan).
+     - `butterflies-left.webp` & `butterflies-right.webp` (`z-[4]` di ruang langit samping agar tidak menutupi baju di HP).
+     - `WindBreezeOverlay.tsx` (`z-[15]` di rak, `z-[1]` di detail) — efek tiupan angin lembut sesekali (pita udara & serpihan benih dandelion) tanpa menggoyang produk.
+     - `flowers-peek.webp`, `flowers-left.webp`, `flowers-right.webp` (`z-20 pointer-events-none` di depan ujung bawah baju & sudut bawah layar, di belakang kontrol UI `z-30`).
+   - Saat mode Flash aktif (`isFlashActive`), seluruh layer pemandangan meredup halus menjadi nuansa senja/malam sehingga sablon reflektif tetap kontras.
+   - Seluruh animasi ambient & tiupan angin menghormati `prefers-reduced-motion: reduce`.
 
 ---
 

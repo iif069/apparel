@@ -442,9 +442,33 @@ export default function HomePage() {
       <main
         aria-hidden={!isCatalogReady || isDetailOpen || isCustomModalOpen}
         inert={!isCatalogReady || isDetailOpen || isCustomModalOpen ? true : undefined}
-        className="min-h-[100dvh] w-full bg-page flex flex-col relative overflow-x-hidden"
+        className="min-h-[100dvh] w-full bg-[#64a2d3] flex flex-col relative overflow-x-hidden"
       >
         <h1 className="sr-only">MIG Apparel — Katalog Gantungan Interaktif Edisi Ramadan &amp; Lebaran</h1>
+
+        {/* Latar Langit & Awan Bertingkat (Membentang hingga belakang Topbar kaca, ikut parallax halus di HP) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-all duration-300 ${
+            isFlashActive ? 'brightness-[0.26] saturate-[0.65]' : ''
+          }`}
+        >
+          <img
+            src="/bg/sky.webp"
+            alt=""
+            className="w-full h-full object-cover object-top select-none"
+          />
+          <div
+            className="absolute inset-y-0 inset-x-0 max-md:w-[116%] max-md:-left-[8%] max-md:right-auto will-change-transform"
+            style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 44px), 0, 0)' }}
+          >
+            <img
+              src="/bg/clouds.webp"
+              alt=""
+              className="w-full h-full object-cover object-top animate-cloud-drift select-none"
+            />
+          </div>
+        </div>
 
         {/* 1. Bar Atas (Header Toko & Kategori) */}
         <Topbar

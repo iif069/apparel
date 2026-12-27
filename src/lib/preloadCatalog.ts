@@ -23,9 +23,21 @@ function collectItemUrls(
   }
 }
 
+// Aset latar pemandangan bertingkat (langit, awan, bukit, bunga depan, kupu-kupu)
+const SCENIC_BG_URLS = [
+  '/bg/sky.webp',
+  '/bg/clouds.webp',
+  '/bg/hills.webp',
+  '/bg/flowers-peek.webp',
+  '/bg/flowers-left.webp',
+  '/bg/flowers-right.webp',
+  '/bg/butterflies-left.webp',
+  '/bg/butterflies-right.webp',
+];
+
 /**
  * Mengumpulkan seluruh URL gambar katalog dalam urutan prioritas:
- * 1. Logo & tampak depan/samping kategori utama
+ * 1. Logo, latar pemandangan & tampak depan/samping kategori utama
  * 2. Tampak depan/samping kategori lainnya
  * 3. Tampak belakang & efek flash/reflektif semua kategori
  */
@@ -37,6 +49,9 @@ export function collectCatalogImageUrls(
   const seen = new Set<string>();
 
   pushUnique(urls, seen, '/logo.svg');
+  for (const bgUrl of SCENIC_BG_URLS) {
+    pushUnique(urls, seen, bgUrl);
+  }
 
   const categoryIds = Object.keys(categories) as CategoryId[];
   const orderedIds: CategoryId[] = [
@@ -81,6 +96,9 @@ export function collectSplitCatalogImageUrls(
   const seen = new Set<string>();
 
   pushUnique(primary, seen, '/logo.svg');
+  for (const bgUrl of SCENIC_BG_URLS) {
+    pushUnique(primary, seen, bgUrl);
+  }
 
   const categoryIds = Object.keys(categories) as CategoryId[];
   const orderedIds: CategoryId[] = [

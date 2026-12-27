@@ -7,6 +7,7 @@ import { STORE_CONFIG, getWhatsAppUrl } from '@/config/store';
 import { HangerHookSVG } from './HangerHookSVG';
 import { GarmentSVG } from './GarmentSVG';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { WindBreezeOverlay } from './WindBreezeOverlay';
 import { trackWhatsAppClick } from '@/lib/analytics';
 
 interface HangerRackProps {
@@ -109,6 +110,29 @@ export function HangerRack({
     });
   };
 
+  // Sinkronkan pergeseran horizontal bukit & lapisan latar saat rak digeser di HP (parallax 60fps via CSS var)
+  const syncMobileParallax = useCallback(() => {
+    const el = rackListRef.current;
+    if (!el) return;
+    const mainEl = el.closest('main');
+    if (!mainEl) return;
+
+    if (window.innerWidth >= 768) {
+      mainEl.style.setProperty('--rack-pan', '0');
+      return;
+    }
+
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 1) {
+      mainEl.style.setProperty('--rack-pan', '0');
+      return;
+    }
+
+    const progress = Math.max(0, Math.min(1, el.scrollLeft / maxScroll));
+    const pan = 0.5 - progress; // +0.5 di paling kiri -> -0.5 di paling kanan
+    mainEl.style.setProperty('--rack-pan', pan.toFixed(4));
+  }, []);
+
   // Reset hover & posisi scroll mobile saat kategori berganti
   useEffect(() => {
     if (hoverTimerRef.current) {
@@ -119,7 +143,14 @@ export function HangerRack({
     if (rackListRef.current) {
       rackListRef.current.scrollLeft = 0;
     }
-  }, [categoryData.id]);
+    syncMobileParallax();
+  }, [categoryData.id, activeSubCategory, syncMobileParallax]);
+
+  useEffect(() => {
+    syncMobileParallax();
+    window.addEventListener('resize', syncMobileParallax);
+    return () => window.removeEventListener('resize', syncMobileParallax);
+  }, [syncMobileParallax]);
 
   // Efek ayunan lembut cascading saat kategori atau indeks aktif berganti
   useEffect(() => {
@@ -256,10 +287,12 @@ export function HangerRack({
     };
   }, [isDragging, handlePointerUp]);
 
-  // Deteksi scroll sentuh alami (trackpad / swipe HP momentum)
+  // Deteksi scroll sentuh alami (trackpad / swipe HP momentum + parallax bukit)
   const handleScroll = () => {
     const el = rackListRef.current;
     if (!el) return;
+
+    syncMobileParallax();
 
     const currentScrollLeft = el.scrollLeft;
     const delta = currentScrollLeft - lastScrollLeftRef.current;
@@ -281,9 +314,70 @@ export function HangerRack({
   };
 
   return (
-    <section className="relative w-full flex-1 flex flex-col justify-between overflow-x-clip bg-page select-none min-h-0">
+    <section className="relative w-full flex-1 flex flex-col justify-between overflow-hidden bg-transparent select-none min-h-0">
+      {/* Lapisan Bukit Hijau di Belakang Produk (z-[1], ikut bergeser halus saat swipe kiri/kanan di HP) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute bottom-0 inset-x-0 max-md:w-[158%] max-md:-left-[29%] max-md:right-auto h-[132%] sm:h-[126%] md:h-[120%] z-[1] transition-[filter] duration-300 will-change-transform ${
+          isFlashActive ? 'brightness-[0.28] saturate-[0.7]' : ''
+        }`}
+        style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 144px), 0, 0)' }}
+      >
+        <img
+          src="/bg/hills.webp"
+          alt=""
+          className="w-full h-full object-cover object-bottom select-none"
+        />
+      </div>
+
+      {/* Kupu-kupu di Langit Samping (z-[4]: melayang di ruang udara, tidak menutupi desain baju) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-[4] overflow-hidden transition-all duration-300 ${
+          isFlashActive ? 'brightness-[0.34] saturate-[0.75]' : ''
+        }`}
+      >
+        <img
+          src="/bg/butterflies-left.webp"
+          alt=""
+          className="hidden sm:block absolute left-3 lg:left-[6%] xl:left-[8%] top-[18%] lg:top-[32%] w-[58px] lg:w-[82px] h-auto animate-butterfly-a select-none opacity-95"
+        />
+        <img
+          src="/bg/butterflies-right.webp"
+          alt=""
+          className="hidden sm:block absolute right-3 lg:right-[6%] xl:right-[8%] top-[16%] lg:top-[28%] w-[54px] lg:w-[78px] h-auto animate-butterfly-b select-none opacity-95"
+        />
+      </div>
+
+      {/* Efek Tiupan Angin Sesekali di Ruang Udara (z-[15], tanpa menggoyang baju) */}
+      <WindBreezeOverlay isFlashActive={isFlashActive} className="z-[15]" />
+
+      {/* Rumpun Bunga Corner Kiri & Kanan (z-20: melayang lembut di bingkai sudut bawah, sedikit parallax di HP) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-20 overflow-hidden transition-[filter] duration-300 ${
+          isFlashActive ? 'brightness-[0.34] saturate-[0.75]' : ''
+        }`}
+      >
+        <div
+          className="absolute inset-0 will-change-transform"
+          style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 42px), 0, 0)' }}
+        >
+          <img
+            src="/bg/flowers-left.webp"
+            alt=""
+            className="absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none"
+          />
+          <img
+            src="/bg/flowers-right.webp"
+            alt=""
+            className="absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none"
+          />
+        </div>
+      </div>
+
       {/* 1. Banner CTA Desain Custom di Atas Rak (Hanya Tampil di Mobile, Selaras Token Pill MIG UI) */}
-      <div className="w-full px-4 pt-2 pb-0.5 z-20 flex justify-center flex-shrink-0 md:hidden">
+      <div className="relative w-full px-4 pt-2 pb-0.5 z-30 flex justify-center flex-shrink-0 md:hidden">
         <a
           href={getWhatsAppUrl(STORE_CONFIG.whatsapp.customDesignMessage)}
           target="_blank"
@@ -306,68 +400,92 @@ export function HangerRack({
         </a>
       </div>
 
-      {/* 2. PANGGUNG TENGAH: WATERMARK, CALLOUT, PIPA CHROME, RAK BAJU, KONTROL & PETUNJUK */}
-      <div className="relative w-full z-10 flex-1 flex flex-col justify-center my-auto min-h-0">
-        {/* Latar Polos & Tipografi Raksasa "APPAREL" tepat di belakang deretan baju */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-0">
-          <div className="flex flex-col items-center select-none transform -translate-y-14 md:-translate-y-16">
+      {/* 2. PANGGUNG TENGAH: WATERMARK, CALLOUT, PIPA CHROME, RAK BAJU, BUNGA DEPAN, KONTROL & PETUNJUK */}
+      <div className="relative w-full flex-1 flex flex-col justify-center my-auto min-h-0">
+        {/* Tipografi Raksasa "APPAREL" lembut di langit belakang bukit & baju */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-[2]">
+          <div className="flex flex-col items-center select-none transform -translate-y-16 md:-translate-y-20">
             <span
-              className={`font-display text-[22vw] sm:text-[20vw] md:text-[17vw] leading-none text-[#e9e6f1] tracking-wider select-none transition-[opacity,transform] motion-reduce:transition-none motion-reduce:transform-none ${heroTransitionClass}`}
+              className={`font-display text-[22vw] sm:text-[20vw] md:text-[17vw] leading-none text-white/35 drop-shadow-[0_4px_24px_rgba(28,72,116,0.16)] tracking-wider select-none transition-[opacity,transform] motion-reduce:transition-none motion-reduce:transform-none ${heroTransitionClass}`}
             >
               {categoryData.heroTitle || 'APPAREL'}
             </span>
           </div>
         </div>
 
-        {/* Callout Kiri & Kanan (Tampil di Desktop lg+ pada margin samping rak) */}
-        <aside className="hidden lg:flex flex-col absolute left-6 xl:left-8 2xl:left-12 top-1/2 -translate-y-10 z-0 pointer-events-none text-left">
-          <span className="font-serif italic text-2xl xl:text-3xl 2xl:text-4xl text-ink leading-tight">
+        {/* Callout Kiri & Kanan (Di ruang langit samping di bawah rel agar bebas terpotong rel pada laptop pendek) */}
+        <aside
+          className={`hidden ${
+            items.length >= 9 ? 'min-[1360px]:flex' : 'min-[1140px]:flex'
+          } flex-col absolute left-6 xl:left-8 2xl:left-12 top-[44%] -translate-y-1/2 z-[4] pointer-events-none text-left`}
+        >
+          <span
+            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight transition-colors duration-300 ${
+              isFlashActive
+                ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
+                : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
+            }`}
+          >
             Sambut
           </span>
-          <span className="font-sans font-black text-xl xl:text-2xl 2xl:text-3xl text-ink tracking-tight">
+          <span
+            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight transition-colors duration-300 ${
+              isFlashActive
+                ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
+                : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
+            }`}
+          >
             RAMADAN
           </span>
         </aside>
 
-        <aside className="hidden lg:flex flex-col absolute right-6 xl:right-8 2xl:right-12 top-1/2 -translate-y-10 z-0 pointer-events-none text-right">
-          <span className="font-serif italic text-2xl xl:text-3xl 2xl:text-4xl text-ink leading-tight">
+        <aside
+          className={`hidden ${
+            items.length >= 9 ? 'min-[1360px]:flex' : 'min-[1140px]:flex'
+          } flex-col absolute right-6 xl:right-8 2xl:right-12 top-[44%] -translate-y-1/2 z-[4] pointer-events-none text-right`}
+        >
+          <span
+            className={`font-serif italic text-2xl xl:text-3xl 2xl:text-4xl leading-tight transition-colors duration-300 ${
+              isFlashActive
+                ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
+                : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
+            }`}
+          >
             {categoryData.id === 'kaos'
               ? 'Edisi THR'
               : categoryData.id === 'jersey' && activeSubCategory === 'koko'
               ? 'Jersey Koko'
               : 'Edisi Ramadan'}
           </span>
-          <span className="font-sans font-black text-xl xl:text-2xl 2xl:text-3xl text-ink tracking-tight">
+          <span
+            className={`font-sans font-black text-xl xl:text-2xl 2xl:text-3xl tracking-tight transition-colors duration-300 ${
+              isFlashActive
+                ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
+                : 'text-ink drop-shadow-[0_1px_14px_rgba(255,255,255,0.88)]'
+            }`}
+          >
             {categoryData.id === 'kaos' ? 'SATUAN & GROSIR' : '6 PCS & GROSIR'}
           </span>
         </aside>
 
-        <div className="relative w-full z-10">
-          {/* Batang Kawat Chrome Horizontal (Tepat menembus lengkung kait hanger di y=6px + pt-3) */}
-          <div className="absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a] z-0 shadow-sm pointer-events-none">
-            <div className="w-full h-[2px] bg-white/85" />
-          </div>
+        <div className="relative w-full">
+          {/* Panggung Rak Baju (z-10) */}
+          <div className="relative w-full z-10">
+            {/* Batang Kawat Chrome Horizontal (Tepat menembus lengkung kait hanger di y=6px + pt-3) */}
+            <div className="absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a] z-0 shadow-sm pointer-events-none">
+              <div className="w-full h-[2px] bg-white/85" />
+            </div>
 
-          {/* Gradient fade tepi kiri & kanan khusus mobile agar jelas bisa digeser horizontal */}
-          <div
-            aria-hidden="true"
-            className="md:hidden pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-page to-transparent z-20"
-          />
-          <div
-            aria-hidden="true"
-            className="md:hidden pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-page to-transparent z-20"
-          />
-
-          {/* Deretan Baju Gantungan yang Bisa Digeser, Di-hover, & Di-klik di HP */}
-          <div
-            ref={rackListRef}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onScroll={handleScroll}
-            className="w-full flex items-start justify-start overflow-x-auto overflow-y-hidden no-scrollbar px-6 md:px-12 pt-3 pb-2 md:pb-6 cursor-grab active:cursor-grabbing z-10"
-          >
+            {/* Deretan Baju Gantungan yang Bisa Digeser, Di-hover, & Di-klik di HP */}
+            <div
+              ref={rackListRef}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onScroll={handleScroll}
+              className="w-full flex items-start justify-start overflow-x-auto overflow-y-hidden no-scrollbar px-6 md:px-12 pt-3 pb-2 md:pb-6 cursor-grab active:cursor-grabbing z-10 max-md:[mask-image:linear-gradient(to_right,transparent_0px,black_24px,black_calc(100%-24px),transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_right,transparent_0px,black_24px,black_calc(100%-24px),transparent_100%)]"
+            >
             <div
               className={`flex items-start gap-1 md:gap-2.5 mx-auto transition-[opacity,transform] will-change-transform motion-reduce:transition-none motion-reduce:transform-none ${rackTransitionClass}`}
             >
@@ -597,15 +715,31 @@ export function HangerRack({
               })}
             </div>
           </div>
+          </div>
+
+          {/* Rumpun Bunga & Rumput Depan Tipis Menutup Sedikit Ujung Bawah Produk (z-20, pointer-events-none) */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-x-0 bottom-[-34px] sm:bottom-[-30px] md:bottom-[-26px] flex justify-center z-20 overflow-visible transition-[filter] duration-300 will-change-transform ${
+              isFlashActive ? 'brightness-[0.34] saturate-[0.75]' : ''
+            }`}
+            style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 48px), 0, 0)' }}
+          >
+            <img
+              src="/bg/flowers-peek.webp"
+              alt=""
+              className="w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none"
+            />
+          </div>
         </div>
 
         {/* Slot kontrol seragam (sub-kategori atau tombol Efek Flash) dengan tinggi tetap agar tinggi rak sama di semua kategori */}
-        <div className="w-full h-[54px] flex items-center justify-center my-0.5 md:my-1 px-4 z-20 flex-shrink-0">
+        <div className="relative w-full h-[54px] flex items-center justify-center my-0.5 md:my-1 px-4 z-30 flex-shrink-0">
           {categoryData.subCategories && categoryData.subCategories.length > 0 ? (
             <div
               role="group"
               aria-label={`Pilihan jenis ${categoryData.tabLabel}`}
-              className="inline-flex items-center justify-center gap-1 p-1 bg-ink/[0.055] border border-line/80 rounded-full"
+              className="inline-flex items-center justify-center gap-1 p-1 bg-white/55 backdrop-blur-md border border-white/65 shadow-sm rounded-full"
             >
               {categoryData.subCategories.map((sub) => {
                 const isSubActive = (activeSubCategory || categoryData.subCategories?.[0]?.id) === sub.id;
@@ -618,7 +752,7 @@ export function HangerRack({
                     className={`min-h-[44px] h-11 px-4 sm:px-5 rounded-full text-[13px] whitespace-nowrap transition-all press-active cursor-pointer ${
                       isSubActive
                         ? 'bg-surface text-ink font-semibold shadow-sm'
-                        : 'text-muted font-medium hover:text-ink'
+                        : 'text-ink/80 font-medium hover:text-ink'
                     }`}
                   >
                     {sub.label}
@@ -636,7 +770,7 @@ export function HangerRack({
                 className={`press inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-[12.5px] font-bold border transition-all cursor-pointer shadow-sm ${
                   isFlashActive
                     ? 'bg-ink text-surface border-ink shadow-soft'
-                    : 'bg-surface text-ink border-line hover:border-brand/50 hover:text-brand'
+                    : 'bg-surface/95 backdrop-blur-md text-ink border-line hover:border-brand/50 hover:text-brand'
                 }`}
               >
                 <Zap className={`w-4 h-4 ${isFlashActive ? 'text-yellow-300 fill-yellow-300' : 'text-brand'}`} />
@@ -646,23 +780,25 @@ export function HangerRack({
           )}
         </div>
 
-        {/* Petunjuk interaksi 1 baris + penghitung posisi item di rak */}
-        <div className="relative z-20 flex items-center justify-center gap-1.5 mt-0.5 md:mt-1 px-4 select-none">
-          <p className="md:hidden text-center text-[12px] font-medium text-muted">
-            Geser &amp; ketuk baju untuk detail
-          </p>
-          <p className="hidden md:block text-center text-[12px] font-medium text-muted">
-            Arahkan kursor atau klik baju · Bebas custom edisi Lebaran &amp; THR
-          </p>
-          <span aria-hidden="true" className="text-[12px] text-muted/60">·</span>
-          <span className="text-[12px] font-semibold text-ink/75 tabular-nums">
-            {rackCounterText}
-          </span>
+        {/* Petunjuk interaksi 1 baris + penghitung posisi item di rak dalam kapsul terbaca */}
+        <div className="relative z-30 flex items-center justify-center mt-0.5 md:mt-1 px-4 select-none">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-line/75 shadow-sm">
+            <p className="md:hidden text-center text-[11.5px] font-medium text-ink/75">
+              Geser &amp; ketuk baju untuk detail
+            </p>
+            <p className="hidden md:block text-center text-[12px] font-medium text-ink/75">
+              Arahkan kursor atau klik baju · Bebas custom edisi Lebaran &amp; THR
+            </p>
+            <span aria-hidden="true" className="text-[12px] text-muted/60">·</span>
+            <span className="text-[12px] font-semibold text-ink tabular-nums">
+              {rackCounterText}
+            </span>
+          </div>
         </div>
       </div>
 
       {/* 3. DOCK BAWAH: NAVIGASI KATEGORI HP (< 900px) & KARTU AKSI FOOTER */}
-      <div className="relative w-full z-20 flex-shrink-0 flex flex-col gap-2.5 md:gap-0">
+      <div className="relative w-full z-30 flex-shrink-0 flex flex-col gap-2.5 md:gap-0">
         {/* Bar Kategori di Bawah Rak Baju (Tampil di HP & layar < 900px di zona jempol bawah) */}
         {categories && categories.length > 0 && (
           <div className="min-[900px]:hidden w-full max-w-[500px] mx-auto px-3.5 pt-1">
