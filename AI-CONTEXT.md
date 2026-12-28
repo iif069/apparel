@@ -26,6 +26,24 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-28 — Satukan Latar Pemandangan Jadi 2 Versi Sama (Siang & Malam Realistis)
+* **Perintah Pengguna**:
+  * *"Kayaknya bagusan semua nyatu ya bg ya. Coba gak usah dipisah, jadi cukup bikin bg yang sama 2 aja, versi siang dan malam"*
+  * Konfirmasi preferensi: matahari & bulan dilukis langsung di 2 gambar latar, seluruh elemen latar berada di belakang produk (tanpa layer bunga terpisah di depan baju), efek tiupan angin & kunang-kunang/bintang halus tetap dipertahankan.
+  * Masukan visual lanjutan: *"Bagian bg malamnya kurang realistis harusnya ada bagian yang terkena cahaya bulan ada yang gelap"*
+* **Perubahan Dilakukan**:
+  * [`public/bg/day.webp`](./public/bg/day.webp) & [`public/bg/night.webp`](./public/bg/night.webp) *(baru; menggantikan 14 file layer terpisah lama)*: Membuat satu pemandangan utuh bergaya cat air padang rumput & perbukitan hijau versi siang (dengan matahari hangat bersinar di balik awan) dan versi malam berkomposisi 1:1 (dengan bulan sabit, langit malam berbintang, serta pencahayaan bulan terarah yang menerangi tepi awan & lembah tengah sementara pepohonan kiri, bagian bawah awan/bukit, dan sudut padang rumput jatuh ke bayangan gelap malam yang realistis).
+  * [`src/components/ScenicBackground.tsx`](./src/components/ScenicBackground.tsx) *(baru)*: Komponen latar bersama untuk panggung rak dan halaman detail yang menampilkan `day.webp` + `night.webp` (crossfade `540ms`), parallax geser HP opsional (`--rack-pan`), [`NightAtmosphereOverlay.tsx`](./src/components/NightAtmosphereOverlay.tsx), dan [`WindBreezeOverlay.tsx`](./src/components/WindBreezeOverlay.tsx).
+  * [`src/app/page.tsx`](./src/app/page.tsx), [`src/components/HangerRack.tsx`](./src/components/HangerRack.tsx), & [`src/components/DetailStage.tsx`](./src/components/DetailStage.tsx): Menghubungkan `<ScenicBackground />` secara seragam dan menghapus seluruh layer gambar terpisah (`sky`, `clouds`, `hills`, `butterflies`, `flowers-*`) serta [`CelestialSkyLayer.tsx`](./src/components/CelestialSkyLayer.tsx) *(dihapus)*.
+  * [`src/lib/preloadCatalog.ts`](./src/lib/preloadCatalog.ts) & [`src/app/globals.css`](./src/app/globals.css): Memperbarui daftar preload latar menjadi hanya `/bg/day.webp` (primer) & `/bg/night.webp` (sekunder) serta membersihkan CSS animasi celestial, awan, dan kupu-kupu yang tidak terpakai.
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui dokumentasi Bagian 2 poin 8 sesuai arsitektur latar menyatu 2 versi.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, static export 4/4 halaman, `Exporting (2/2)`) lulus dengan `0` error.
+  * Audit visual Playwright pada `out/` untuk desktop (`1280×800`) dan mobile (`390×844` & `375×667`, `0` error console, `0px` horizontal overflow) pada rak utama maupun `DetailStage` (mode Siang & Malam) mengonfirmasi latar tampil menyatu bersih tanpa garis/halo potongan, kontras cahaya bulan & bayangan gelap malam realistis, serta teks callout & UI tetap terbaca jelas.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2026-12-27 (19:11 WIB) — Hilangkan Kedip Sisa Saat Transisi ke Mode Gelap (Halaman Rak & Detail)
 * **Perintah Pengguna**:
   * *"Masih ada kedip² pas transisi ke mode gelap"*

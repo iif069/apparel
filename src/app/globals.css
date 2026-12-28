@@ -81,48 +81,6 @@ body {
   }
 }
 
-/* Transisi berurutan Matahari keluar -> Bulan masuk saat Flash aktif (dan sebaliknya saat kembali ke siang) */
-.celestial-sun {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  transition-property: transform, opacity;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease-out;
-  transition-duration: 480ms, 380ms;
-  transition-delay: 180ms, 200ms;
-}
-
-[data-night='true'] .celestial-sun {
-  opacity: 0;
-  transform: translate3d(14px, 76px, 0) scale(0.82);
-  transition-timing-function: cubic-bezier(0.4, 0, 1, 1), ease-in;
-  transition-duration: 280ms, 240ms;
-  transition-delay: 0ms, 0ms;
-}
-
-.celestial-moon {
-  opacity: 0;
-  transform: translate3d(-12px, 72px, 0) scale(0.82);
-  transition-property: transform, opacity;
-  transition-timing-function: cubic-bezier(0.4, 0, 1, 1), ease-in;
-  transition-duration: 280ms, 240ms;
-  transition-delay: 0ms, 0ms;
-}
-
-[data-night='true'] .celestial-moon {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease-out;
-  transition-duration: 480ms, 380ms;
-  transition-delay: 180ms, 200ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .celestial-sun,
-  .celestial-moon {
-    transition: none;
-  }
-}
-
 /* Press micro-interaction */
 .press {
   transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -511,9 +469,6 @@ body {
   .animate-music-bar-1,
   .animate-music-bar-2,
   .animate-music-bar-3,
-  .animate-cloud-drift,
-  .animate-butterfly-a,
-  .animate-butterfly-b,
   .wind-gust-a,
   .wind-gust-b,
   .wind-ribbon-path-a,
@@ -531,34 +486,6 @@ body {
   .wind-wisp,
   .night-firefly {
     opacity: 0 !important;
-  }
-}
-
-/* Gerak halus awan & kupu-kupu di panggung latar */
-@keyframes cloud-drift {
-  0%, 100% {
-    transform: translate3d(-0.8%, 0, 0) scale(1.03);
-  }
-  50% {
-    transform: translate3d(0.8%, -0.4%, 0) scale(1.03);
-  }
-}
-
-@keyframes butterfly-hover-a {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-2deg);
-  }
-  50% {
-    transform: translate3d(4px, -7px, 0) rotate(3deg);
-  }
-}
-
-@keyframes butterfly-hover-b {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(2deg);
-  }
-  50% {
-    transform: translate3d(-5px, -6px, 0) rotate(-3deg);
   }
 }
 
@@ -672,21 +599,6 @@ body {
     opacity: 0;
     transform: translate3d(112vw, -34px, 0);
   }
-}
-
-.animate-cloud-drift {
-  animation: cloud-drift 22s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-butterfly-a {
-  animation: butterfly-hover-a 5.2s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-butterfly-b {
-  animation: butterfly-hover-b 6.1s ease-in-out infinite;
-  will-change: transform;
 }
 
 .wind-gust-a {

@@ -7,8 +7,6 @@ import { STORE_CONFIG, getWhatsAppUrl } from '@/config/store';
 import { HangerHookSVG } from './HangerHookSVG';
 import { GarmentSVG } from './GarmentSVG';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { WindBreezeOverlay } from './WindBreezeOverlay';
-import { NightAtmosphereOverlay } from './NightAtmosphereOverlay';
 import { trackWhatsAppClick } from '@/lib/analytics';
 
 interface HangerRackProps {
@@ -316,88 +314,6 @@ export function HangerRack({
 
   return (
     <section className="relative w-full flex-1 flex flex-col justify-between overflow-hidden bg-transparent select-none min-h-0">
-      {/* Lapisan Bukit Hijau Versi Siang & Malam di Belakang Produk (z-[1], ikut parallax saat swipe di HP) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 max-md:w-[158%] max-md:-left-[29%] max-md:right-auto h-[132%] sm:h-[126%] md:h-[120%] z-[1] will-change-transform"
-        style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 144px), 0, 0)' }}
-      >
-        <img
-          src="/bg/hills.webp"
-          alt=""
-          className="w-full h-full object-cover object-bottom select-none"
-        />
-        <img
-          src="/bg/hills-night.webp"
-          alt=""
-          className={`absolute inset-0 w-full h-full object-cover object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      </div>
-
-      {/* Atmosfer Malam (Bintang Berkelip & Kunang-kunang Padang Rumput) */}
-      <NightAtmosphereOverlay isNight={isFlashActive} variant="rack" className="z-[3]" />
-
-      {/* Kupu-kupu di Langit Samping (z-[4]: hanya tampil di mode Siang, menghilang lembut di malam hari) */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-[4] overflow-hidden will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-          isFlashActive ? 'opacity-0' : 'opacity-100'
-        }`}
-      >
-        <img
-          src="/bg/butterflies-left.webp"
-          alt=""
-          className="hidden sm:block absolute left-3 lg:left-[6%] xl:left-[8%] top-[18%] lg:top-[32%] w-[58px] lg:w-[82px] h-auto animate-butterfly-a select-none opacity-95"
-        />
-        <img
-          src="/bg/butterflies-right.webp"
-          alt=""
-          className="hidden sm:block absolute right-3 lg:right-[6%] xl:right-[8%] top-[16%] lg:top-[28%] w-[54px] lg:w-[78px] h-auto animate-butterfly-b select-none opacity-95"
-        />
-      </div>
-
-      {/* Efek Tiupan Angin Sesekali di Ruang Udara (z-[15], tanpa menggoyang baju) */}
-      <WindBreezeOverlay isFlashActive={isFlashActive} className="z-[15]" />
-
-      {/* Rumpun Bunga Corner Kiri & Kanan Versi Siang & Malam (z-20: melayang lembut di sudut bawah, ikut parallax di HP) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-      >
-        <div
-          className="absolute inset-0 will-change-transform"
-          style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 42px), 0, 0)' }}
-        >
-          {/* Siang */}
-          <img
-            src="/bg/flowers-left.webp"
-            alt=""
-            className="absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none"
-          />
-          <img
-            src="/bg/flowers-right.webp"
-            alt=""
-            className="absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none"
-          />
-          {/* Malam */}
-          <img
-            src="/bg/flowers-left-night.webp"
-            alt=""
-            className={`absolute bottom-0 -left-6 md:left-0 w-[195px] sm:w-[255px] md:w-[305px] xl:w-[385px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-              isFlashActive ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-          <img
-            src="/bg/flowers-right-night.webp"
-            alt=""
-            className={`absolute bottom-0 -right-6 md:right-0 w-[185px] sm:w-[245px] md:w-[295px] xl:w-[370px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-              isFlashActive ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        </div>
-      </div>
 
       {/* 1. Banner CTA Desain Custom di Atas Rak (Hanya Tampil di Mobile, Selaras Token Pill MIG UI) */}
       <div className="relative w-full px-4 pt-2 pb-0.5 z-30 flex justify-center flex-shrink-0 md:hidden">
@@ -754,27 +670,6 @@ export function HangerRack({
           </div>
           </div>
 
-          {/* Rumpun Bunga & Rumput Depan Versi Siang & Malam Menutup Sedikit Ujung Bawah Produk (z-20, pointer-events-none) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-[-34px] sm:bottom-[-30px] md:bottom-[-26px] flex justify-center z-20 overflow-visible will-change-transform"
-            style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 48px), 0, 0)' }}
-          >
-            <div className="relative flex justify-center">
-              <img
-                src="/bg/flowers-peek.webp"
-                alt=""
-                className="w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none"
-              />
-              <img
-                src="/bg/flowers-peek-night.webp"
-                alt=""
-                className={`absolute inset-0 w-[560px] sm:w-[760px] md:w-[980px] lg:w-[1140px] max-w-none h-[128px] sm:h-[148px] md:h-[172px] object-contain object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-                  isFlashActive ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            </div>
-          </div>
         </div>
 
         {/* Slot kontrol seragam (sub-kategori atau tombol Efek Flash) dengan tinggi tetap agar tinggi rak sama di semua kategori */}

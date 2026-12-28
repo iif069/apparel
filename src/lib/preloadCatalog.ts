@@ -23,27 +23,11 @@ function collectItemUrls(
   }
 }
 
-// Aset latar pemandangan bertingkat versi siang (langit, awan, bukit, bunga depan, kupu-kupu)
-const SCENIC_BG_URLS = [
-  '/bg/sky.webp',
-  '/bg/clouds.webp',
-  '/bg/hills.webp',
-  '/bg/flowers-peek.webp',
-  '/bg/flowers-left.webp',
-  '/bg/flowers-right.webp',
-  '/bg/butterflies-left.webp',
-  '/bg/butterflies-right.webp',
-];
+// Aset latar pemandangan menyatu versi siang
+const SCENIC_BG_URLS = ['/bg/day.webp'];
 
-// Aset latar pemandangan versi malam (dimuat di latar belakang agar peralihan ke Mode Flash instan)
-const SCENIC_NIGHT_BG_URLS = [
-  '/bg/sky-night.webp',
-  '/bg/clouds-night.webp',
-  '/bg/hills-night.webp',
-  '/bg/flowers-peek-night.webp',
-  '/bg/flowers-left-night.webp',
-  '/bg/flowers-right-night.webp',
-];
+// Aset latar pemandangan menyatu versi malam (dimuat di latar belakang agar peralihan ke Mode Flash instan)
+const SCENIC_NIGHT_BG_URLS = ['/bg/night.webp'];
 
 /**
  * Mengumpulkan seluruh URL gambar katalog dalam urutan prioritas:

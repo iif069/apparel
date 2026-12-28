@@ -35,9 +35,7 @@ import { GarmentRotator } from './GarmentRotator';
 import { AngleTabs } from './AngleTabs';
 import { OrderBottomBar } from './OrderBottomBar';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { WindBreezeOverlay } from './WindBreezeOverlay';
-import { NightAtmosphereOverlay } from './NightAtmosphereOverlay';
-import { CelestialSkyLayer } from './CelestialSkyLayer';
+import { ScenicBackground } from './ScenicBackground';
 import { trackProductDetailView, trackWhatsAppClick } from '@/lib/analytics';
 
 const DETAIL_ICON_MAP: Record<DetailIconName, LucideIcon> = {
@@ -467,102 +465,8 @@ export function DetailStage({
           : 'opacity-0 pointer-events-none'
       }`}
     >
-      {/* Latar Pemandangan Versi Siang & Malam Seragam dengan Panggung Depan */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-      >
-        {/* Langit Siang tetap penuh di bawah agar tidak terjadi kedip alpha */}
-        <img
-          src="/bg/sky.webp"
-          alt=""
-          className="w-full h-full object-cover object-top select-none"
-        />
-        <img
-          src="/bg/sky-night.webp"
-          alt=""
-          className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-
-        {/* Matahari (bersembunyi di balik awan) & Bulan Sabit (keluar/masuk berurutan) */}
-        <CelestialSkyLayer isNight={isFlashActive} variant="detail" />
-
-        {/* Awan Siang & Malam dalam satu pembungkus animasi agar selalu seirama */}
-        <div className="absolute inset-0 animate-cloud-drift">
-          <img
-            src="/bg/clouds.webp"
-            alt=""
-            className="w-full h-full object-cover object-top select-none"
-          />
-          <img
-            src="/bg/clouds-night.webp"
-            alt=""
-            className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-              isFlashActive ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        </div>
-
-        {/* Bukit Siang & Malam */}
-        <img
-          src="/bg/hills.webp"
-          alt=""
-          className="absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none"
-        />
-        <img
-          src="/bg/hills-night.webp"
-          alt=""
-          className={`absolute inset-x-0 bottom-0 w-full h-[126%] sm:h-[120%] md:h-[114%] object-cover object-bottom select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-
-        {/* Kupu-kupu (Siang) */}
-        <img
-          src="/bg/butterflies-left.webp"
-          alt=""
-          className={`hidden sm:block absolute left-4 lg:left-[26%] xl:left-[29%] top-[18%] lg:top-[22%] w-[56px] lg:w-[74px] h-auto animate-butterfly-a select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-0' : 'opacity-90'
-          }`}
-        />
-        <img
-          src="/bg/butterflies-right.webp"
-          alt=""
-          className={`hidden sm:block absolute right-4 lg:right-[26%] xl:right-[29%] top-[16%] lg:top-[20%] w-[52px] lg:w-[70px] h-auto animate-butterfly-b select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-0' : 'opacity-90'
-          }`}
-        />
-
-        {/* Bunga Sudut Siang & Malam */}
-        <img
-          src="/bg/flowers-left.webp"
-          alt=""
-          className="absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none"
-        />
-        <img
-          src="/bg/flowers-right.webp"
-          alt=""
-          className="absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none"
-        />
-        <img
-          src="/bg/flowers-left-night.webp"
-          alt=""
-          className={`absolute bottom-0 left-0 w-[175px] sm:w-[235px] md:w-[285px] xl:w-[350px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-        <img
-          src="/bg/flowers-right-night.webp"
-          alt=""
-          className={`absolute bottom-0 right-0 w-[165px] sm:w-[225px] md:w-[275px] xl:w-[340px] h-auto select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-            isFlashActive ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      </div>
-      <NightAtmosphereOverlay isNight={isFlashActive} variant="detail" className="z-[1]" />
-      <WindBreezeOverlay isFlashActive={isFlashActive} className="z-[1]" />
+      {/* Latar Pemandangan Menyatu Versi Siang & Malam (Seragam dengan Panggung Utama) */}
+      <ScenicBackground isNight={isFlashActive} />
 
       {/* 1. HEADER DETAIL TETAP DI ATAS (Kapsul mengambang di mobile & auto-hide saat scroll turun) */}
       <div

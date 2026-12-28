@@ -10,7 +10,7 @@ import { HangerRack } from '@/components/HangerRack';
 import { DetailStage } from '@/components/DetailStage';
 import { CustomCatalogModal } from '@/components/CustomCatalogModal';
 import { CatalogPreloader } from '@/components/CatalogPreloader';
-import { CelestialSkyLayer } from '@/components/CelestialSkyLayer';
+import { ScenicBackground } from '@/components/ScenicBackground';
 import { collectSplitCatalogImageUrls, preloadAllCatalogImages } from '@/lib/preloadCatalog';
 import { getWhatsAppUrl } from '@/config/store';
 import {
@@ -462,49 +462,8 @@ export default function HomePage() {
       >
         <h1 className="sr-only">MIG Apparel — Katalog Gantungan Interaktif Edisi Ramadan &amp; Lebaran</h1>
 
-        {/* Latar Langit & Awan Bertingkat Versi Siang & Malam (Membentang hingga belakang Topbar kaca, ikut parallax halus di HP) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        >
-          {/* Versi Siang tetap penuh di bawah agar tidak ada kedip alpha saat transisi */}
-          <img
-            src="/bg/sky.webp"
-            alt=""
-            className="w-full h-full object-cover object-top select-none"
-          />
-          {/* Versi Malam */}
-          <img
-            src="/bg/sky-night.webp"
-            alt=""
-            className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-              isFlashActive ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-
-          {/* Matahari (bersembunyi di balik awan) & Bulan Sabit (keluar/masuk berurutan) */}
-          <CelestialSkyLayer isNight={isFlashActive} variant="rack" />
-
-          <div
-            className="absolute inset-y-0 inset-x-0 max-md:w-[116%] max-md:-left-[8%] max-md:right-auto will-change-transform"
-            style={{ transform: 'translate3d(calc(var(--rack-pan, 0) * 44px), 0, 0)' }}
-          >
-            <div className="w-full h-full animate-cloud-drift">
-              <img
-                src="/bg/clouds.webp"
-                alt=""
-                className="w-full h-full object-cover object-top select-none"
-              />
-              <img
-                src="/bg/clouds-night.webp"
-                alt=""
-                className={`absolute inset-0 w-full h-full object-cover object-top select-none will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
-                  isFlashActive ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            </div>
-          </div>
-        </div>
+        {/* Latar Pemandangan Menyatu Versi Siang & Malam (Membentang hingga belakang Topbar kaca, ikut parallax halus di HP) */}
+        <ScenicBackground isNight={isFlashActive} enableRackPan />
 
         {/* 1. Bar Atas (Header Toko & Kategori) */}
         <Topbar
