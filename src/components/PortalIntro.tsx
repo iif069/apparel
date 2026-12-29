@@ -17,11 +17,11 @@ interface PortalIntroProps {
   children: React.ReactNode;
 }
 
-const ACTIVE_VIDEO_END_SECONDS = 3.55;
-const CROSSFADE_START = 0.8;
-const CROSSFADE_END = 0.98;
-const PAN_START = 0.64;
-const PAN_END = 0.88;
+const ACTIVE_VIDEO_END_SECONDS = 3.92;
+const CROSSFADE_START = 0.87;
+const CROSSFADE_END = 0.985;
+const PAN_START = 0.72;
+const PAN_END = 0.9;
 const LOCK_RAW_THRESHOLD = 0.985;
 const LOCK_VISUAL_THRESHOLD = 0.99;
 
@@ -137,11 +137,11 @@ export function PortalIntro({
       const hintBottom = uiHintBottomRef.current;
       const progressBar = progressBarRef.current;
 
-      // 1. Seek video halus ke timestamp sesuai progress scroll (0 .. 0.88 -> 0 .. 3.55s)
+      // 1. Seek video halus ke timestamp sesuai progress scroll (0 .. 0.90 -> 0 .. 3.92s)
       if (video && video.readyState >= 1) {
         const videoEnd =
           video.duration && Number.isFinite(video.duration)
-            ? Math.min(ACTIVE_VIDEO_END_SECONDS, Math.max(0.1, video.duration - 0.12))
+            ? Math.min(ACTIVE_VIDEO_END_SECONDS, Math.max(0.1, video.duration - 0.05))
             : ACTIVE_VIDEO_END_SECONDS;
         const travelProgress = clamp01(p / PAN_END);
         const desiredTime = travelProgress * videoEnd;

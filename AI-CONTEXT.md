@@ -26,6 +26,18 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-29 (15:15 WIB) — Ganti Video Pembuka ke Taman Malam Ramadan & Pintu Terbuka Bertahap
+* **Perintah Pengguna**:
+  * *"kurang suka bagian depan nya, ada gambar suasana yang lain gak, yang pas buat ramadan"* → memilih suasana **taman malam Ramadan bernuansa biru malam tenang dengan lentera keemasan hangat**, lalu meminta *"aku pengen pintu awalnya agak tertutup kemudian semakin mendekat semakin terbuka"* sebelum menghasilkan video `Camera_moving_down_garden_path_9867e964_1080p.mp4` di Google Flow.
+* **Perubahan Dilakukan**:
+  * [`public/intro/portal.mp4`](./public/intro/portal.mp4) (`3.403.941` byte, `1280×720`, 24fps, 4.01s, *all-intra* `-g 1 -bf 0` CRF 26 tanpa audio) & [`public/intro/portal-poster.webp`](./public/intro/portal-poster.webp) (`234.694` byte): Mengganti video & poster pembuka ke adegan jalan setapak taman malam Ramadan dengan gerbang pintu kayu hampir menutup yang berangsur terbuka lebar hingga menembus ke `day.webp`.
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Menyelaraskan jendela waktu aktif video (`ACTIVE_VIDEO_END_SECONDS = 3.92`) serta ambang pan & *crossfade* (`0.87` → `0.985`) supaya kedua daun pintu sudah bersih keluar layar sebelum menyatu ke `<ScenicBackground />`.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), serta audit Chrome headless pada `out/` (`desktop` `1280×800` & `mobile` `390×844`, `0` runtime error, `0px` horizontal overflow, video ter-preload Blob, dan penguncian ke rak + tombol `Lewati` berjalan bersih).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
 ### 2026-12-29 — Tambah Adegan Pembuka Video Portal Ramadan Berbasis Scroll & Kunci ke Rak
 * **Perintah Pengguna**:
   * *"sekarang aku ingin buat website apparel tapi pake video gitu, misal dari lubang kecil gitu, terus masuk di dalamnya masuk jadi ke website yang jadi bg ini"* -> memilih adegan pembuka sinematik tema Ramadan yang **digerakkan ikut scroll** dan **langsung mengunci di tampilan rak**, serta membuat Frame Awal malam sinematik redup yang proporsional untuk HP & desktop sebelum digenerate di Google Flow (`Camera_moving_through_stone_hall_27e0428b.mp4`).
