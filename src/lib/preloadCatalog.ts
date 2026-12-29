@@ -212,7 +212,8 @@ export async function preloadAllCatalogImages(
   await Promise.all(Array.from({ length: workerCount }, runWorker));
 }
 
-const INTRO_VIDEO_TIMEOUT_MS = 12000;
+const INTRO_VIDEO_STALL_TIMEOUT_MS = 10000;
+const INTRO_VIDEO_MAX_TIMEOUT_MS = 35000;
 
 /**
  * Mengunduh poster & video portal intro ke Blob URL di memori agar scroll-scrubbing
@@ -232,7 +233,12 @@ export async function preloadIntroPortalMedia(
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), INTRO_VIDEO_TIMEOUT_MS);
+  const maxTimer = setTimeout(() => controller.abort(), INTRO_VIDEO_MAX_TIMEOUT_MS);
+  let stallTimer = setTimeout(() => controller.abort(), INTRO_VIDEO_STALL_TIMEOUT_MS);
+  const resetStallTimer = () => {
+    clearTimeout(stallTimer);
+    stallTimer = setTimeout(() => controller.abort(), INTRO_VIDEO_STALL_TIMEOUT_MS);
+  };
 
   try {
     const response = await fetch(videoUrl, { signal: controller.signal });
@@ -241,6 +247,7 @@ export async function preloadIntroPortalMedia(
       return null;
     }
 
+    resetStallTimer();
     const totalBytes = Number(response.headers.get('content-length') || 0);
     if (response.body && totalBytes > 0) {
       const reader = response.body.getReader();
@@ -251,6 +258,7 @@ export async function preloadIntroPortalMedia(
         const { done, value } = await reader.read();
         if (done) break;
         if (value) {
+          resetStallTimer();
           chunks.push(value);
           receivedBytes += value.byteLength;
           const fraction = Math.min(0.98, 0.1 + 0.88 * (receivedBytes / totalBytes));
@@ -270,7 +278,8 @@ export async function preloadIntroPortalMedia(
     onProgress?.(1);
     return null;
   } finally {
-    clearTimeout(timeoutId);
+    clearTimeout(stallTimer);
+    clearTimeout(maxTimer);
   }
 }
 

@@ -12,6 +12,8 @@ interface PortalIntroProps {
   videoSrc: string;
   /** Gambar poster frame awal agar bebas kedip hitam sebelum frame video ter-decode */
   posterSrc: string;
+  /** True jika memakai aset native portrait 9:16 khusus layar HP */
+  isPortraitAsset?: boolean;
   /** Dipanggil sekali saat scroll menembus pintu penuh atau tombol Lewati ditekan */
   onComplete: () => void;
   children: React.ReactNode;
@@ -45,6 +47,7 @@ export function PortalIntro({
   isReady,
   videoSrc,
   posterSrc,
+  isPortraitAsset = false,
   onComplete,
   children,
 }: PortalIntroProps) {
@@ -156,13 +159,16 @@ export function PortalIntro({
           }
         }
 
-        // Selaraskan titik fokus horizontal HP (50% di pintu -> 62% di padang rumput) dan vertikal Desktop (50% -> 42%)
+        // Selaraskan titik fokus: aset portrait HP sudah terpusat ke frame akhir HP; desktop bergeser halus 50% -> 42% vertikal
         const panMix = smoothstep(PAN_START, PAN_END, p);
-        const isDesktop = window.innerWidth >= 768;
-        const objPos = isDesktop
-          ? `50% ${(50 - 8 * panMix).toFixed(2)}%`
-          : `${(50 + 12 * panMix).toFixed(2)}% 50%`;
-        video.style.objectPosition = objPos;
+        if (isPortraitAsset) {
+          video.style.objectPosition = '50% 50%';
+        } else {
+          const isDesktop = window.innerWidth >= 768;
+          video.style.objectPosition = isDesktop
+            ? `50% ${(50 - 8 * panMix).toFixed(2)}%`
+            : `${(50 + 12 * panMix).toFixed(2)}% 50%`;
+        }
       }
 
       // 2. Fade-out petunjuk overlay awal setelah mulai masuk pintu (p: 0.04 .. 0.26)
@@ -263,7 +269,7 @@ export function PortalIntro({
       window.removeEventListener('touchstart', primeVideoDecoder);
       window.removeEventListener('wheel', primeVideoDecoder);
     };
-  }, [isActive, isReady, finishIntro, primeVideoDecoder]);
+  }, [isActive, isReady, isPortraitAsset, finishIntro, primeVideoDecoder]);
 
   if (!isActive) {
     return <>{children}</>;
@@ -287,25 +293,29 @@ export function PortalIntro({
           className="absolute inset-0 z-40 bg-[#050811] select-none will-change-[opacity]"
         >
           {/* Poster Frame 0 di bawah video agar selalu tajam sejak milidetik pertama */}
-          <img
-            src={posterSrc}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-          />
+          {posterSrc && (
+            <img
+              src={posterSrc}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+            />
+          )}
 
-          <video
-            ref={videoRef}
-            src={videoSrc}
-            poster={posterSrc}
-            muted
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            disableRemotePlayback
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-          />
+          {videoSrc && (
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              poster={posterSrc || undefined}
+              muted
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              disableRemotePlayback
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+            />
+          )}
 
           {/* Vignette tipis atas-bawah agar label editorial terbaca tanpa menyentuh pintu tengah */}
           <div

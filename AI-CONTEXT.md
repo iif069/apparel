@@ -26,6 +26,31 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-30 — Tambah Video Portal Khusus Portrait HP (`1080×1920`)
+* **Perintah Pengguna**:
+  * *"buat khusus buat hp juga biar maksimal hehe"* → memasang video hasil Google Flow versi `9:16` (`Camera_moves_down_garden_path_92e91a82_1080p.mp4`) sebagai video & poster khusus layar HP (`< 768px`).
+* **Perubahan Dilakukan**:
+  * [`public/intro/portal-mobile.mp4`](./public/intro/portal-mobile.mp4) (`7.689.935` byte, `1080×1920`, 24fps, *all-intra* `-g 1 -bf 0` CRF 23 tanpa audio) & [`public/intro/portal-mobile-poster.webp`](./public/intro/portal-mobile-poster.webp) (`448.460` byte, `1080×1920`, WebP kualitas 92): Video & poster portrait native khusus HP yang berakhir tepat pada framing `object-[62%_center]` `day.webp`.
+  * [`src/app/page.tsx`](./src/app/page.tsx) & [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Memilih aset portrait `portal-mobile.*` secara eksklusif pada layar `< 768px` dan landscape `portal.*` pada `>= 768px` (tanpa mengunduh ganda), serta menahan `objectPosition: 50% 50%` pada varian portrait (`isPortraitAsset`) agar langsung selaras dengan `ScenicBackground`.
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui catatan arsitektur portal responsif 2 orientasi.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), dan uji Chrome headless (`desktop` memverifikasi `1920×1080`; `mobile` memverifikasi `1080×1920`, `0` runtime error, `0px` overflow, penguncian rak & tombol `Lewati`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
+### 2026-12-29 (16:15 WIB) — Tingkatkan Video & Poster Portal ke 1080p Tajam
+* **Perintah Pengguna**:
+  * *"videonya jadi burik"*
+* **Perubahan Dilakukan**:
+  * [`public/intro/portal.mp4`](./public/intro/portal.mp4) (`7.993.724` byte, `1920×1080`, 24fps, *all-intra* `-g 1 -bf 0` CRF 23 tanpa audio) & [`public/intro/portal-poster.webp`](./public/intro/portal-poster.webp) (`506.502` byte, `1920×1080`, WebP kualitas 92): Menghilangkan *downscale* `720p` CRF 26 dan mengembalikan resolusi asli penuh `1080p` agar dedaunan, ukiran kayu pintu, dan jalan setapak batu tampil tajam di layar desktop maupun HP DPR tinggi.
+  * [`src/lib/preloadCatalog.ts`](./src/lib/preloadCatalog.ts): Mengubah timeout *preload* video dari batas total keras `12s` menjadi *stall timeout* `10s` (batas total `35s`) agar unduhan `1080p` tidak terputus di tengah pada koneksi seluler.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), dan verifikasi Chrome headless (`desktop` `1280×800`, `mobile` `390×844`, `0` runtime error, `0px` horizontal overflow).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
 ### 2026-12-29 (15:15 WIB) — Ganti Video Pembuka ke Taman Malam Ramadan & Pintu Terbuka Bertahap
 * **Perintah Pengguna**:
   * *"kurang suka bagian depan nya, ada gambar suasana yang lain gak, yang pas buat ramadan"* → memilih suasana **taman malam Ramadan bernuansa biru malam tenang dengan lentera keemasan hangat**, lalu meminta *"aku pengen pintu awalnya agak tertutup kemudian semakin mendekat semakin terbuka"* sebelum menghasilkan video `Camera_moving_down_garden_path_9867e964_1080p.mp4` di Google Flow.

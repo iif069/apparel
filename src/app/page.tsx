@@ -41,7 +41,9 @@ export default function HomePage() {
   const [preloadProgress, setPreloadProgress] = useState({ loaded: 0, total: 0 });
   const [isCatalogReady, setIsCatalogReady] = useState(false);
   const [hasEnteredPortal, setHasEnteredPortal] = useState(false);
-  const [portalVideoSrc, setPortalVideoSrc] = useState('/intro/portal.mp4');
+  const [isPortraitPortal, setIsPortraitPortal] = useState(false);
+  const [portalVideoSrc, setPortalVideoSrc] = useState('');
+  const [portalPosterSrc, setPortalPosterSrc] = useState('');
   const portalBlobUrlRef = useRef<string | null>(null);
 
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -155,6 +157,17 @@ export default function HomePage() {
       setHasEnteredPortal(true);
     }
 
+    const useMobileIntro = window.innerWidth < 768;
+    const introVideoUrl = useMobileIntro ? '/intro/portal-mobile.mp4' : '/intro/portal.mp4';
+    const introPosterUrl = useMobileIntro
+      ? '/intro/portal-mobile-poster.webp'
+      : '/intro/portal-poster.webp';
+
+    if (!shouldSkipIntro) {
+      setIsPortraitPortal(useMobileIntro);
+      setPortalPosterSrc(introPosterUrl);
+    }
+
     // Catat kunjungan kategori awal ke analitik
     const initCatData = INITIAL_CATEGORIES[initialCat] || INITIAL_CATEGORIES.jersey;
     const initLabel =
@@ -193,7 +206,7 @@ export default function HomePage() {
 
     const portalPromise = shouldSkipIntro
       ? Promise.resolve<string | null>(null)
-      : preloadIntroPortalMedia('/intro/portal.mp4', '/intro/portal-poster.webp', (fraction) => {
+      : preloadIntroPortalMedia(introVideoUrl, introPosterUrl, (fraction) => {
           loadedVideoSteps = Math.round(fraction * videoSteps);
           syncProgress();
         });
@@ -203,9 +216,13 @@ export default function HomePage() {
         revokeIntroPortalUrl(blobUrl);
         return;
       }
-      if (blobUrl) {
-        portalBlobUrlRef.current = blobUrl;
-        setPortalVideoSrc(blobUrl);
+      if (!shouldSkipIntro) {
+        if (blobUrl) {
+          portalBlobUrlRef.current = blobUrl;
+          setPortalVideoSrc(blobUrl);
+        } else {
+          setPortalVideoSrc(introVideoUrl);
+        }
       }
       requestAnimationFrame(() => {
         if (!cancelled) {
@@ -519,7 +536,8 @@ export default function HomePage() {
         isActive={!hasEnteredPortal}
         isReady={isCatalogReady}
         videoSrc={portalVideoSrc}
-        posterSrc="/intro/portal-poster.webp"
+        posterSrc={portalPosterSrc}
+        isPortraitAsset={isPortraitPortal}
         onComplete={handleCompletePortal}
       >
         <main
