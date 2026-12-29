@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { Lock, Unlock } from 'lucide-react';
 import { INITIAL_CATEGORIES } from '@/data/catalog';
 import { CategoryId, CategoryData, CustomPhotoData, CustomCategoryData } from '@/types';
@@ -10,8 +10,14 @@ import { HangerRack } from '@/components/HangerRack';
 import { DetailStage } from '@/components/DetailStage';
 import { CustomCatalogModal } from '@/components/CustomCatalogModal';
 import { CatalogPreloader } from '@/components/CatalogPreloader';
+import { PortalIntro } from '@/components/PortalIntro';
 import { ScenicBackground } from '@/components/ScenicBackground';
-import { collectSplitCatalogImageUrls, preloadAllCatalogImages } from '@/lib/preloadCatalog';
+import {
+  collectSplitCatalogImageUrls,
+  preloadAllCatalogImages,
+  preloadIntroPortalMedia,
+  revokeIntroPortalUrl,
+} from '@/lib/preloadCatalog';
 import { getWhatsAppUrl } from '@/config/store';
 import {
   resolveCategoryFromParam,
@@ -34,6 +40,9 @@ export default function HomePage() {
 
   const [preloadProgress, setPreloadProgress] = useState({ loaded: 0, total: 0 });
   const [isCatalogReady, setIsCatalogReady] = useState(false);
+  const [hasEnteredPortal, setHasEnteredPortal] = useState(false);
+  const [portalVideoSrc, setPortalVideoSrc] = useState('/intro/portal.mp4');
+  const portalBlobUrlRef = useRef<string | null>(null);
 
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const enterRafRef = useRef<number | null>(null);
@@ -133,6 +142,19 @@ export default function HomePage() {
       // Abaikan jika localStorage tidak tersedia
     }
 
+    const paramsForIntro = new URLSearchParams(window.location.search);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shouldSkipIntro =
+      prefersReducedMotion ||
+      paramsForIntro.get('skipIntro') === '1' ||
+      paramsForIntro.get('intro') === '0' ||
+      window.location.hash.includes('detail') ||
+      window.location.search.includes('detail');
+
+    if (shouldSkipIntro) {
+      setHasEnteredPortal(true);
+    }
+
     // Catat kunjungan kategori awal ke analitik
     const initCatData = INITIAL_CATEGORIES[initialCat] || INITIAL_CATEGORIES.jersey;
     const initLabel =
@@ -141,21 +163,50 @@ export default function HomePage() {
         : initCatData.tabLabel;
     trackCategoryView(initialCat, initLabel);
 
-    // Preload gambar utama kategori/sub-kategori yang dibuka terlebih dahulu, lalu lanjutkan aset lain di latar belakang
+    // Preload gambar utama + video portal intro secara paralel agar scroll-scrubbing mulus sejak awal
     let cancelled = false;
     const { primary, secondary } = collectSplitCatalogImageUrls(
       INITIAL_CATEGORIES,
       initialCat,
       initialCat === 'jersey' ? initialSub : undefined
     );
-    setPreloadProgress({ loaded: 0, total: primary.length });
+    const videoSteps = shouldSkipIntro ? 0 : 4;
+    const totalSteps = primary.length + videoSteps;
+    let loadedImages = 0;
+    let loadedVideoSteps = 0;
 
-    preloadAllCatalogImages(primary, (loaded, total) => {
+    const syncProgress = () => {
       if (!cancelled) {
-        setPreloadProgress({ loaded, total });
+        setPreloadProgress({
+          loaded: Math.min(totalSteps, loadedImages + loadedVideoSteps),
+          total: totalSteps,
+        });
       }
-    }).then(() => {
-      if (cancelled) return;
+    };
+
+    syncProgress();
+
+    const imagesPromise = preloadAllCatalogImages(primary, (loaded) => {
+      loadedImages = loaded;
+      syncProgress();
+    });
+
+    const portalPromise = shouldSkipIntro
+      ? Promise.resolve<string | null>(null)
+      : preloadIntroPortalMedia('/intro/portal.mp4', '/intro/portal-poster.webp', (fraction) => {
+          loadedVideoSteps = Math.round(fraction * videoSteps);
+          syncProgress();
+        });
+
+    Promise.all([imagesPromise, portalPromise]).then(([, blobUrl]) => {
+      if (cancelled) {
+        revokeIntroPortalUrl(blobUrl);
+        return;
+      }
+      if (blobUrl) {
+        portalBlobUrlRef.current = blobUrl;
+        setPortalVideoSrc(blobUrl);
+      }
       requestAnimationFrame(() => {
         if (!cancelled) {
           setIsCatalogReady(true);
@@ -168,6 +219,8 @@ export default function HomePage() {
 
     return () => {
       cancelled = true;
+      revokeIntroPortalUrl(portalBlobUrlRef.current);
+      portalBlobUrlRef.current = null;
     };
   }, []);
 
@@ -445,6 +498,15 @@ export default function HomePage() {
     setIsCustomModalOpen(false);
   };
 
+  // Lepas Blob URL video dari memori setelah portal mengunci di tampilan rak
+  const handleCompletePortal = useCallback(() => {
+    setHasEnteredPortal(true);
+    setTimeout(() => {
+      revokeIntroPortalUrl(portalBlobUrlRef.current);
+      portalBlobUrlRef.current = null;
+    }, 150);
+  }, []);
+
   return (
     <>
       <CatalogPreloader
@@ -453,49 +515,57 @@ export default function HomePage() {
         isReady={isCatalogReady}
       />
 
-      <main
-        aria-hidden={!isCatalogReady || isDetailOpen || isCustomModalOpen}
-        inert={!isCatalogReady || isDetailOpen || isCustomModalOpen ? true : undefined}
-        className={`min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden ${
-          isFlashActive ? 'bg-[#070c1b]' : 'bg-[#64a2d3]'
-        }`}
+      <PortalIntro
+        isActive={!hasEnteredPortal}
+        isReady={isCatalogReady}
+        videoSrc={portalVideoSrc}
+        posterSrc="/intro/portal-poster.webp"
+        onComplete={handleCompletePortal}
       >
-        <h1 className="sr-only">MIG Apparel — Katalog Gantungan Interaktif Edisi Ramadan &amp; Lebaran</h1>
+        <main
+          aria-hidden={!isCatalogReady || !hasEnteredPortal || isDetailOpen || isCustomModalOpen}
+          inert={!isCatalogReady || !hasEnteredPortal || isDetailOpen || isCustomModalOpen ? true : undefined}
+          className={`min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden ${
+            isFlashActive ? 'bg-[#070c1b]' : 'bg-[#64a2d3]'
+          }`}
+        >
+          <h1 className="sr-only">MIG Apparel — Katalog Gantungan Interaktif Edisi Ramadan &amp; Lebaran</h1>
 
-        {/* Latar Pemandangan Menyatu Versi Siang & Malam (Membentang hingga belakang Topbar kaca, ikut parallax halus di HP) */}
-        <ScenicBackground isNight={isFlashActive} enableRackPan />
+          {/* Latar Pemandangan Menyatu Versi Siang & Malam (Membentang hingga belakang Topbar kaca, ikut parallax halus di HP) */}
+          <ScenicBackground isNight={isFlashActive} enableRackPan />
 
-        {/* 1. Bar Atas (Header Toko & Kategori) */}
-        <Topbar
-          currentCategory={currentCategory}
-          categories={categoryTabList}
-          onSelectCategory={handleSelectCategory}
-          onOpenCustomModal={() => setIsCustomModalOpen(true)}
-          soundEnabled={soundEnabled}
-          onToggleSound={() => setSoundEnabled((prev) => !prev)}
-          isAdmin={isAdmin}
-          onToggleAdmin={handleToggleAdmin}
-        />
+          {/* 1. Bar Atas (Header Toko & Kategori) */}
+          <Topbar
+            currentCategory={currentCategory}
+            categories={categoryTabList}
+            onSelectCategory={handleSelectCategory}
+            onOpenCustomModal={() => setIsCustomModalOpen(true)}
+            soundEnabled={soundEnabled}
+            onToggleSound={() => setSoundEnabled((prev) => !prev)}
+            isAdmin={isAdmin}
+            onToggleAdmin={handleToggleAdmin}
+          />
 
-        {/* 2. Panggung Rak Gantungan 3D (Stage 1) */}
-        <HangerRack
-          categoryData={activeCategoryData}
-          categories={categoryTabList}
-          currentCategory={currentCategory}
-          onSelectCategory={handleSelectCategory}
-          activeSubCategory={currentSubCategory}
-          onSelectSubCategory={handleSelectSubCategory}
-          transitionPhase={transitionPhase}
-          transitionDirection={transitionDirection}
-          activeIndex={activeSlotIndex}
-          onSelectIndex={setActiveSlotIndex}
-          onOpenDetail={handleOpenDetail}
-          customPhotos={customPhotos}
-          isFlashActive={isFlashActive}
-          onToggleFlash={handleToggleFlash}
-          onPlaySound={playSound}
-        />
-      </main>
+          {/* 2. Panggung Rak Gantungan 3D (Stage 1) */}
+          <HangerRack
+            categoryData={activeCategoryData}
+            categories={categoryTabList}
+            currentCategory={currentCategory}
+            onSelectCategory={handleSelectCategory}
+            activeSubCategory={currentSubCategory}
+            onSelectSubCategory={handleSelectSubCategory}
+            transitionPhase={transitionPhase}
+            transitionDirection={transitionDirection}
+            activeIndex={activeSlotIndex}
+            onSelectIndex={setActiveSlotIndex}
+            onOpenDetail={handleOpenDetail}
+            customPhotos={customPhotos}
+            isFlashActive={isFlashActive}
+            onToggleFlash={handleToggleFlash}
+            onPlaySound={playSound}
+          />
+        </main>
+      </PortalIntro>
 
       {/* 3. Modal / Halaman Detail Produk (Stage 2) */}
       <DetailStage

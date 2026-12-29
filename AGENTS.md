@@ -50,6 +50,9 @@ File ini adalah titik masuk utama bagi setiap AI Assistant (lintas perangkat mau
      - **Versi Malam (`night.webp`, saat Mode Flash aktif)**: Pemandangan identik versi malam berbintang dengan bulan sabit, awan bertepi cahaya bulan, serta kontras cahaya bulan terarah & bayangan malam gelap yang realistis pada perbukitan dan bunga; dipadukan dengan kelip bintang & kunang-kunang halus di [`NightAtmosphereOverlay.tsx`](./src/components/NightAtmosphereOverlay.tsx), peralihan tema gelap atomik (`[data-night='true']` lewat `useLayoutEffect` di `page.tsx`), serta peredupan alami baju tampak samping dan non-reflektif.
      - [`WindBreezeOverlay.tsx`](./src/components/WindBreezeOverlay.tsx) di dalam `ScenicBackground` menjaga efek tiupan angin lembut sesekali tanpa menggoyang produk, dan pada layar HP latar rak utama ikut bergeser parallax halus (`--rack-pan`).
    - Seluruh animasi ambient, kunang-kunang, bintang, dan tiupan angin menghormati `prefers-reduced-motion: reduce`.
+9. **Adegan Pembuka Portal Video Scroll-Scrubbing (`PortalIntro.tsx`, `public/intro/portal.mp4`)**:
+   - Pengunjung yang membuka halaman utama disambut adegan pintu gerbang malam Ramadan (`public/intro/portal-poster.webp` & `public/intro/portal.mp4`, dikodekan *all-intra* `-g 1 -bf 0` tanpa audio dan di-preload ke Blob URL saat preloader berjalan agar *seeking* mulus 60fps).
+   - Gerakan *scroll* ke bawah memajukan video menembus pintu menuju padang rumput `day.webp`, menyelaraskan titik fokus `object-position` ke `ScenicBackground` (`62%` HP / `50% 42%` desktop), lalu otomatis **mengunci permanen di tampilan rak** setelah melewati ujung portal (atau lewat tombol `Lewati`). Dilewati otomatis untuk deep link `#detail` / `?detail`, `?skipIntro=1`, dan `prefers-reduced-motion: reduce`.
 
 ---
 

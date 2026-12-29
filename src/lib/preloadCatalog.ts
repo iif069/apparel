@@ -211,3 +211,75 @@ export async function preloadAllCatalogImages(
   const workerCount = Math.min(IMAGE_CONCURRENCY, total);
   await Promise.all(Array.from({ length: workerCount }, runWorker));
 }
+
+const INTRO_VIDEO_TIMEOUT_MS = 12000;
+
+/**
+ * Mengunduh poster & video portal intro ke Blob URL di memori agar scroll-scrubbing
+ * berjalan mulus tanpa jeda range-request saat pengguna mulai men-scroll.
+ */
+export async function preloadIntroPortalMedia(
+  videoUrl: string,
+  posterUrl: string,
+  onProgress?: (fraction: number) => void
+): Promise<string | null> {
+  await loadAndDecodeImage(posterUrl);
+  onProgress?.(0.1);
+
+  if (typeof window === 'undefined' || typeof fetch !== 'function') {
+    onProgress?.(1);
+    return null;
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), INTRO_VIDEO_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(videoUrl, { signal: controller.signal });
+    if (!response.ok) {
+      onProgress?.(1);
+      return null;
+    }
+
+    const totalBytes = Number(response.headers.get('content-length') || 0);
+    if (response.body && totalBytes > 0) {
+      const reader = response.body.getReader();
+      const chunks: BlobPart[] = [];
+      let receivedBytes = 0;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          chunks.push(value);
+          receivedBytes += value.byteLength;
+          const fraction = Math.min(0.98, 0.1 + 0.88 * (receivedBytes / totalBytes));
+          onProgress?.(fraction);
+        }
+      }
+
+      const blob = new Blob(chunks, { type: response.headers.get('content-type') || 'video/mp4' });
+      onProgress?.(1);
+      return URL.createObjectURL(blob);
+    }
+
+    const blob = await response.blob();
+    onProgress?.(1);
+    return URL.createObjectURL(blob);
+  } catch {
+    onProgress?.(1);
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+export function revokeIntroPortalUrl(blobUrl: string | null) {
+  if (blobUrl && blobUrl.startsWith('blob:')) {
+    try {
+      URL.revokeObjectURL(blobUrl);
+    } catch {
+      // Abaikan jika sudah dibersihkan
+    }
+  }
+}

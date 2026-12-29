@@ -26,6 +26,22 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-29 — Tambah Adegan Pembuka Video Portal Ramadan Berbasis Scroll & Kunci ke Rak
+* **Perintah Pengguna**:
+  * *"sekarang aku ingin buat website apparel tapi pake video gitu, misal dari lubang kecil gitu, terus masuk di dalamnya masuk jadi ke website yang jadi bg ini"* -> memilih adegan pembuka sinematik tema Ramadan yang **digerakkan ikut scroll** dan **langsung mengunci di tampilan rak**, serta membuat Frame Awal malam sinematik redup yang proporsional untuk HP & desktop sebelum digenerate di Google Flow (`Camera_moving_through_stone_hall_27e0428b.mp4`).
+* **Perubahan Dilakukan**:
+  * [`public/intro/portal.mp4`](./public/intro/portal.mp4) & [`public/intro/portal-poster.webp`](./public/intro/portal-poster.webp) *(baru)*: Mengoptimalkan video hasil Google Flow (`1280×720`, 24fps, 4.03s) menjadi video *all-intra* (`-g 1 -bf 0`, tanpa audio, `+faststart`, `2,19 MB`) serta mengekstrak poster frame 0 WebP (`38,7 KB`) agar bebas kedip hitam dan responsif saat *scroll-scrubbing*.
+  * [`src/lib/preloadCatalog.ts`](./src/lib/preloadCatalog.ts): Menambahkan `preloadIntroPortalMedia` dan `revokeIntroPortalUrl` untuk memuat poster & video portal ke Blob URL di memori bersamaan dengan `CatalogPreloader`.
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx) *(baru)*: Komponen pembuka `260svh` dengan panggung *sticky* `100dvh` berbasis `requestAnimationFrame` (tanpa re-render React saat scroll), penyelarasan `object-position` HP (`50%` → `62%`) dan desktop (`50% 50%` → `50% 42%`), *crossfade* mulus ke `<ScenicBackground />`, tombol aksesibilitas **`Lewati`**, dan penguncian otomatis ke tampilan rak (`window.scrollTo(0, 0)` + melepas spacer).
+  * [`src/app/page.tsx`](./src/app/page.tsx): Mengintegrasikan `<PortalIntro />`, preload paralel video + katalog utama, proteksi `inert`/`aria-hidden` pada `<main>` selama masih di gerbang pembuka, serta bypass otomatis untuk tautan `#detail`/`?detail`, `?skipIntro=1`, dan `prefers-reduced-motion: reduce`.
+  * [`AGENTS.md`](./AGENTS.md): Mencatat keputusan desain Bagian 2 poin 9 terkait portal video pembuka *scroll-scrubbing*.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, static export 4/4 halaman, `Exporting (2/2)`) lulus dengan `0` error.
+  * Audit browser Chrome headless pada `out/` untuk desktop (`1280×800`) dan mobile (`390×844`, `0` error runtime, `0px` horizontal overflow) memverifikasi video dimuat sebagai Blob URL (`readyState: 4`), `currentTime` mengikuti scroll dengan mulus (`0s` → `2.22s` → crossfade `day.webp`), penguncian rak berjalan bersih (`scrollY = 0`, `scrollHeight = innerHeight`), dan tombol `Lewati` langsung membuka rak.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
 ### 2026-12-28 — Satukan Latar Pemandangan Jadi 2 Versi Sama (Siang & Malam Realistis)
 * **Perintah Pengguna**:
   * *"Kayaknya bagusan semua nyatu ya bg ya. Coba gak usah dipisah, jadi cukup bikin bg yang sama 2 aja, versi siang dan malam"*
