@@ -26,6 +26,18 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-30 (10:20 WIB) — Jaga Navbar Bawaan Browser HP Tetap Konsisten Saat Di-scroll
+* **Perintah Pengguna**:
+  * *"oh ya, inikan website ini klo di scroll jadi mode bersih yang di browser, gimana kalau mau di scroll pun navbar bawaan browser gk usah hilang, jadi biar konsisten"*
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Memindahkan jalur scroll `260%` ke dalam kontainer scroll internal `fixed inset-0 overflow-y-auto overscroll-y-contain` (`[data-portal-scroll="true"]`) sembari mengunci `html` & `body` di `overflow: hidden; height: 100%; overscroll-behavior: none` selama portal aktif. Dengan `window.scrollY` selalu `0`, Chrome Android & Safari iOS tidak lagi menyembunyikan address bar bawaan browser saat pengunjung men-scroll, menjaga tinggi layar dan bingkai visual 100% konsisten dari awal hingga mengunci di rak.
+  * [`AGENTS.md`](./AGENTS.md): Mencatat mekanisme kontainer scroll internal pada Bagian 2 poin 9.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), dan uji Chrome headless (`desktop` `1280×800` & `mobile` `390×844`) memverifikasi scroll internal berjalan mulus sementara `window.scrollY` tetap `0` di seluruh tahap, `0px` overflow, dan tombol `Lewati` lulus.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
 ### 2026-12-30 (07:10 WIB) — Hilangkan Celah Putih Saat Navbar Browser HP Menyusut
 * **Perintah Pengguna**:
   * *"saat aku coba di browser kan biasanya suka ada navbar bawaan browser ya, pas di scroll baru hilang, nah pas hilang video openingnya gak langsung penuh, ada putih dulu. kalau dari awal di hp hp layar penuh bisa gak, jadi navbar bawaan browser gk ada"*

@@ -118,11 +118,12 @@ export function PortalIntro({
   onComplete,
   children,
 }: PortalIntroProps) {
-  const trackRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const portalLayerRef = useRef<HTMLDivElement>(null);
   const stageRevealRef = useRef<HTMLDivElement>(null);
   const uiHintTopRef = useRef<HTMLDivElement>(null);
   const uiHintBottomRef = useRef<HTMLDivElement>(null);
+  const skipBtnRef = useRef<HTMLButtonElement>(null);
   const leftCalloutRef = useRef<HTMLDivElement>(null);
   const rightCalloutRef = useRef<HTMLDivElement>(null);
   const doorwayTitleRef = useRef<HTMLDivElement>(null);
@@ -144,7 +145,7 @@ export function PortalIntro({
     onCompleteRef.current();
   }, []);
 
-  // Reset scroll ke 0 tepat pada frame penguncian & samakan warna dasar halaman saat portal aktif agar bebas kilas putih
+  // Kunci scroll dokumen utama (window.scrollY === 0) selama portal aktif supaya navbar bawaan browser HP tidak menghilang/melompat
   useLayoutEffect(() => {
     if (!isActive) {
       if (window.scrollY > 0) {
@@ -153,26 +154,54 @@ export function PortalIntro({
       return;
     }
 
-    const prevHtmlBg = document.documentElement.style.backgroundColor;
-    const prevBodyBg = document.body.style.backgroundColor;
-    document.documentElement.style.backgroundColor = '#050811';
-    document.body.style.backgroundColor = '#050811';
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = {
+      overflow: html.style.overflow,
+      height: html.style.height,
+      overscrollBehavior: html.style.overscrollBehavior,
+      backgroundColor: html.style.backgroundColor,
+    };
+    const prevBody = {
+      overflow: body.style.overflow,
+      height: body.style.height,
+      overscrollBehavior: body.style.overscrollBehavior,
+      backgroundColor: body.style.backgroundColor,
+    };
+
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+
+    html.style.overflow = 'hidden';
+    html.style.height = '100%';
+    html.style.overscrollBehavior = 'none';
+    html.style.backgroundColor = '#050811';
+
+    body.style.overflow = 'hidden';
+    body.style.height = '100%';
+    body.style.overscrollBehavior = 'none';
+    body.style.backgroundColor = '#050811';
 
     return () => {
-      document.documentElement.style.backgroundColor = prevHtmlBg;
-      document.body.style.backgroundColor = prevBodyBg;
+      html.style.overflow = prevHtml.overflow;
+      html.style.height = prevHtml.height;
+      html.style.overscrollBehavior = prevHtml.overscrollBehavior;
+      html.style.backgroundColor = prevHtml.backgroundColor;
+
+      body.style.overflow = prevBody.overflow;
+      body.style.height = prevBody.height;
+      body.style.overscrollBehavior = prevBody.overscrollBehavior;
+      body.style.backgroundColor = prevBody.backgroundColor;
     };
   }, [isActive]);
 
-  // Kunci scroll saat preloader masih menutup layar supaya posisi awal tetap tepat di frame 0
+  // Kunci kontainer scroll internal di posisi 0 saat preloader masih menutup layar
   useEffect(() => {
     if (!isActive || isReady) return;
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    const prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.documentElement.style.overflow = prevOverflow;
-    };
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
   }, [isActive, isReady]);
 
   // Pancing decoder video di iOS/Android pada sentuhan pertama bila belum siap seek
@@ -219,6 +248,7 @@ export function PortalIntro({
       const stageReveal = stageRevealRef.current;
       const hintTop = uiHintTopRef.current;
       const hintBottom = uiHintBottomRef.current;
+      const skipBtn = skipBtnRef.current;
       const leftCallout = leftCalloutRef.current;
       const rightCallout = rightCalloutRef.current;
       const doorwayTitle = doorwayTitleRef.current;
@@ -269,19 +299,21 @@ export function PortalIntro({
       if (hintBottom) {
         hintBottom.style.opacity = hintOpacity.toFixed(3);
         hintBottom.style.transform = `translate3d(0, ${(16 * (1 - hintOpacity)).toFixed(1)}px, 0)`;
-        hintBottom.style.pointerEvents = hintOpacity > 0.15 ? 'auto' : 'none';
+      }
+      if (skipBtn) {
+        skipBtn.style.pointerEvents = hintOpacity > 0.15 ? 'auto' : 'none';
+        skipBtn.tabIndex = hintOpacity > 0.15 ? 0 : -1;
       }
 
-      // 3. Progress hairline di tepi bawah selama menelusuri gerbang
+      // 4. Progress hairline di tepi bawah selama menelusuri gerbang
       if (progressBar) {
         progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
       }
 
-      // 4. Crossfade lapisan video ke panggung padang rumput + rak baju MIG Apparel di ujung scroll
+      // 5. Crossfade lapisan video ke panggung padang rumput + rak baju MIG Apparel di ujung scroll
       const fadeOut = 1 - smoothstep(CROSSFADE_START, CROSSFADE_END, p);
       if (portalLayer) {
         portalLayer.style.opacity = fadeOut.toFixed(3);
-        portalLayer.style.pointerEvents = fadeOut > 0.05 ? 'auto' : 'none';
       }
 
       if (stageReveal) {
@@ -296,10 +328,27 @@ export function PortalIntro({
         targetProgressRef.current = 0;
         return;
       }
-      const track = trackRef.current;
-      if (!track) return;
-      const maxScroll = Math.max(1, track.getBoundingClientRect().height - window.innerHeight);
-      targetProgressRef.current = clamp01(window.scrollY / maxScroll);
+      const scroller = scrollContainerRef.current;
+      if (!scroller) return;
+      const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+      targetProgressRef.current = clamp01(scroller.scrollTop / maxScroll);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isReady) return;
+      const scroller = scrollContainerRef.current;
+      if (!scroller || document.activeElement === scroller) return;
+      const step = Math.round(scroller.clientHeight * 0.25);
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        scroller.scrollBy({ top: e.key === 'ArrowDown' ? step : step * 2, behavior: 'smooth' });
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        scroller.scrollBy({ top: -(e.key === 'ArrowUp' ? step : step * 2), behavior: 'smooth' });
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+      }
     };
 
     const tick = (now: number) => {
@@ -336,16 +385,17 @@ export function PortalIntro({
     };
 
     const videoEl = videoRef.current;
+    const scrollerEl = scrollContainerRef.current;
     videoEl?.addEventListener('seeked', handleSeeked);
     videoEl?.addEventListener('loadeddata', handleLoadedData);
+    scrollerEl?.addEventListener('scroll', readScrollTarget, { passive: true });
+    window.addEventListener('resize', readScrollTarget, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('touchstart', primeVideoDecoder, { passive: true, once: true });
+    window.addEventListener('wheel', primeVideoDecoder, { passive: true, once: true });
 
     readScrollTarget();
     applyVisualFrame(0);
-
-    window.addEventListener('scroll', readScrollTarget, { passive: true });
-    window.addEventListener('resize', readScrollTarget, { passive: true });
-    window.addEventListener('touchstart', primeVideoDecoder, { passive: true, once: true });
-    window.addEventListener('wheel', primeVideoDecoder, { passive: true, once: true });
 
     rafId = requestAnimationFrame(tick);
 
@@ -353,8 +403,9 @@ export function PortalIntro({
       cancelAnimationFrame(rafId);
       videoEl?.removeEventListener('seeked', handleSeeked);
       videoEl?.removeEventListener('loadeddata', handleLoadedData);
-      window.removeEventListener('scroll', readScrollTarget);
+      scrollerEl?.removeEventListener('scroll', readScrollTarget);
       window.removeEventListener('resize', readScrollTarget);
+      window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('touchstart', primeVideoDecoder);
       window.removeEventListener('wheel', primeVideoDecoder);
     };
@@ -365,8 +416,8 @@ export function PortalIntro({
   }
 
   return (
-    <div ref={trackRef} className="relative w-full h-[260svh] bg-[#050811]">
-      {/* Panggung MIG Apparel siap di lapisan bawah (fixed agar bebas celah putih saat toolbar HP bergerak) */}
+    <>
+      {/* Panggung MIG Apparel siap di lapisan bawah */}
       <div
         ref={stageRevealRef}
         className="fixed inset-0 z-0 overflow-hidden bg-[#64a2d3] will-change-transform origin-center"
@@ -375,12 +426,12 @@ export function PortalIntro({
         {children}
       </div>
 
-      {/* Lapisan Portal Video Interaktif (UI ikut fixed inset-0; media video membentang 100lvh agar langsung penuh saat navbar HP hilang) */}
+      {/* Lapisan Visual Portal (pointer-events-none agar sentuhan/scroll langsung masuk ke kontainer scroll internal) */}
       <div
         ref={portalLayerRef}
-        className="fixed inset-0 z-40 overflow-hidden bg-[#050811] select-none will-change-[opacity]"
+        className="pointer-events-none fixed inset-0 z-40 overflow-hidden bg-[#050811] select-none will-change-[opacity]"
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[100vh] min-h-[100lvh] overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
           {/* Poster Frame 0 di bawah video agar selalu tajam sejak milidetik pertama */}
           {posterSrc && (
             <img
@@ -482,30 +533,6 @@ export function PortalIntro({
             </div>
           </div>
 
-          {/* Petunjuk Scroll + Tombol Lewati (memudar saat mulai masuk) */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-6 md:bottom-8 z-10 flex justify-center px-4">
-            <div
-              ref={uiHintBottomRef}
-              className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 will-change-[transform,opacity]"
-            >
-              <div className="pointer-events-none inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white shadow-sm">
-                <ChevronDown className="w-4 h-4 text-amber-200 animate-bounce shrink-0" />
-                <span className="text-[12.5px] sm:text-[13px] font-medium whitespace-nowrap">
-                  Scroll ke bawah untuk masuk
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={finishIntro}
-                className="press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-[12.5px] sm:text-[13px] font-semibold whitespace-nowrap cursor-pointer shadow-sm"
-              >
-                <span>Lewati</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-              </button>
-            </div>
-          </div>
-
           {/* Garis tipis penanda progres scroll di dasar layar */}
           <div
             aria-hidden="true"
@@ -518,6 +545,44 @@ export function PortalIntro({
             />
           </div>
       </div>
-    </div>
+
+      {/* Kontainer Scroll Internal: menggerakkan animasi tanpa menggeser window.scrollY sehingga navbar browser HP tetap konsisten */}
+      <div
+        ref={scrollContainerRef}
+        data-portal-scroll="true"
+        tabIndex={0}
+        aria-label="Scroll ke bawah untuk masuk ke katalog MIG Apparel"
+        className={`fixed inset-0 z-[45] overflow-x-hidden overscroll-y-contain no-scrollbar focus:outline-none ${
+          isReady ? 'overflow-y-auto' : 'overflow-y-hidden'
+        }`}
+      >
+        <div className="w-full h-[260%]" aria-hidden="true" />
+      </div>
+
+      {/* Tombol Lewati berada di atas kontainer scroll (z-50), sedangkan area petunjuk tetap tembus sentuh/scroll */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-6 md:bottom-8 z-50 flex justify-center px-4">
+        <div
+          ref={uiHintBottomRef}
+          className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 will-change-[transform,opacity]"
+        >
+          <div className="pointer-events-none inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white shadow-sm">
+            <ChevronDown className="w-4 h-4 text-amber-200 animate-bounce shrink-0" />
+            <span className="text-[12.5px] sm:text-[13px] font-medium whitespace-nowrap">
+              Scroll ke bawah untuk masuk
+            </span>
+          </div>
+
+          <button
+            ref={skipBtnRef}
+            type="button"
+            onClick={finishIntro}
+            className="pointer-events-auto press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-[12.5px] sm:text-[13px] font-semibold whitespace-nowrap cursor-pointer shadow-sm"
+          >
+            <span>Lewati</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+          </button>
+        </div>
+      </div>
+    </>
   );
 }
