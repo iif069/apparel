@@ -37,6 +37,73 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
 }
 
 /**
+ * Menggerakkan teks 3D dalam ruang kedalaman:
+ * - Bila `enterStart > 0`, teks muncul dari kejauhan (sedikit kecil & buram),
+ *   menjadi tajam saat memasuki fokus kamera, lalu membesar ke arah kamera &
+ *   kembali buram (depth-of-field) sebelum melewati layar.
+ */
+function applySequentialDepthText(
+  el: HTMLElement | null,
+  progress: number,
+  enterStart: number,
+  focusStart: number,
+  exitEnd: number,
+  side: -1 | 0 | 1,
+  isDesktop: boolean
+) {
+  if (!el) return;
+
+  if (progress < enterStart || progress > exitEnd) {
+    el.style.opacity = '0';
+    el.style.filter = 'none';
+    return;
+  }
+
+  // Fase masuk dari jauh menuju bidang fokus (untuk teks ke-2 dan ke-3)
+  let enterScaleOffset = 0;
+  let enterBlur = 0;
+  let enterOpacity = 1;
+  if (focusStart > enterStart && progress < focusStart) {
+    const enterT = smoothstep(enterStart, focusStart, progress);
+    enterScaleOffset = -0.22 * (1 - enterT);
+    enterBlur = 5.5 * (1 - enterT);
+    enterOpacity = enterT;
+  }
+
+  // Fase melintas mendekati lensa lalu keluar ke pinggir / atas layar
+  const passStart = focusStart;
+  const passT = progress <= passStart ? 0 : clamp01((progress - passStart) / Math.max(0.01, exitEnd - passStart));
+  const depthCurve = 0.34 * passT + 0.66 * passT * passT;
+
+  const xShift = side === 0 ? 0 : side * depthCurve * (isDesktop ? 235 : 140);
+  const yShift =
+    side === 0
+      ? -depthCurve * (isDesktop ? 56 : 48)
+      : side * depthCurve * (isDesktop ? 42 : 34);
+
+  const maxScaleBoost = side === 0 ? (isDesktop ? 0.65 : 0.55) : isDesktop ? 1.55 : 1.1;
+  const scale = 1 + enterScaleOffset + depthCurve * maxScaleBoost;
+  const tiltY = side === 0 ? 0 : -side * (8 + depthCurve * 14);
+  const tiltX = side === 0 ? depthCurve * 10 : 0;
+
+  const exitBlur = Math.pow(smoothstep(0.24, 0.94, passT), 1.55) * (isDesktop ? 12 : 9.5);
+  const totalBlur = Math.max(enterBlur, exitBlur);
+  const exitOpacity = 1 - smoothstep(0.54, 0.95, passT);
+  const opacity = enterOpacity * exitOpacity;
+
+  el.style.transform =
+    side === 0
+      ? `perspective(900px) translate3d(0, ${yShift.toFixed(1)}px, 0) rotateX(${tiltX.toFixed(
+          1
+        )}deg) scale(${scale.toFixed(3)})`
+      : `perspective(900px) translate3d(${xShift.toFixed(1)}px, ${yShift.toFixed(
+          1
+        )}px, 0) rotateY(${tiltY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+  el.style.filter = totalBlur > 0.08 ? `blur(${totalBlur.toFixed(2)}px)` : 'none';
+  el.style.opacity = opacity.toFixed(3);
+}
+
+/**
  * Adegan pembuka interaktif berbasis scroll-scrubbing:
  * Pengunjung memulai dari ruang gerbang malam Ramadan dengan dua lentera hangat,
  * lalu men-scroll ke bawah untuk maju menembus pintu kayu menuju dunia padang rumput
@@ -56,6 +123,9 @@ export function PortalIntro({
   const stageRevealRef = useRef<HTMLDivElement>(null);
   const uiHintTopRef = useRef<HTMLDivElement>(null);
   const uiHintBottomRef = useRef<HTMLDivElement>(null);
+  const leftCalloutRef = useRef<HTMLDivElement>(null);
+  const rightCalloutRef = useRef<HTMLDivElement>(null);
+  const doorwayTitleRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -74,13 +144,24 @@ export function PortalIntro({
     onCompleteRef.current();
   }, []);
 
-  // Reset scroll ke 0 tepat pada frame penguncian agar tinggi spacer runtuh tanpa lompatan visual
+  // Reset scroll ke 0 tepat pada frame penguncian & samakan warna dasar halaman saat portal aktif agar bebas kilas putih
   useLayoutEffect(() => {
     if (!isActive) {
       if (window.scrollY > 0) {
         window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
       }
+      return;
     }
+
+    const prevHtmlBg = document.documentElement.style.backgroundColor;
+    const prevBodyBg = document.body.style.backgroundColor;
+    document.documentElement.style.backgroundColor = '#050811';
+    document.body.style.backgroundColor = '#050811';
+
+    return () => {
+      document.documentElement.style.backgroundColor = prevHtmlBg;
+      document.body.style.backgroundColor = prevBodyBg;
+    };
   }, [isActive]);
 
   // Kunci scroll saat preloader masih menutup layar supaya posisi awal tetap tepat di frame 0
@@ -138,7 +219,11 @@ export function PortalIntro({
       const stageReveal = stageRevealRef.current;
       const hintTop = uiHintTopRef.current;
       const hintBottom = uiHintBottomRef.current;
+      const leftCallout = leftCalloutRef.current;
+      const rightCallout = rightCalloutRef.current;
+      const doorwayTitle = doorwayTitleRef.current;
       const progressBar = progressBarRef.current;
+      const isDesktop = window.innerWidth >= 768;
 
       // 1. Seek video halus ke timestamp sesuai progress scroll (0 .. 0.90 -> 0 .. 3.92s)
       if (video && video.readyState >= 1) {
@@ -164,14 +249,18 @@ export function PortalIntro({
         if (isPortraitAsset) {
           video.style.objectPosition = '50% 50%';
         } else {
-          const isDesktop = window.innerWidth >= 768;
           video.style.objectPosition = isDesktop
             ? `50% ${(50 - 8 * panMix).toFixed(2)}%`
             : `${(50 + 12 * panMix).toFixed(2)}% 50%`;
         }
       }
 
-      // 2. Fade-out petunjuk overlay awal setelah mulai masuk pintu (p: 0.04 .. 0.26)
+      // 2. Efek teks 3D bergantian satu per satu: kiri lebih dulu -> kanan -> ucapan selamat datang di atas pintu
+      applySequentialDepthText(leftCallout, p, 0, 0, 0.35, -1, isDesktop);
+      applySequentialDepthText(rightCallout, p, 0.16, 0.28, 0.56, 1, isDesktop);
+      applySequentialDepthText(doorwayTitle, p, 0.42, 0.54, 0.81, 0, isDesktop);
+
+      // 3. Fade-out petunjuk overlay awal setelah mulai masuk pintu (p: 0.04 .. 0.26)
       const hintOpacity = 1 - smoothstep(0.04, 0.26, p);
       if (hintTop) {
         hintTop.style.opacity = hintOpacity.toFixed(3);
@@ -276,29 +365,29 @@ export function PortalIntro({
   }
 
   return (
-    <div ref={trackRef} className="relative w-full h-[260svh]">
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
-        {/* Panggung MIG Apparel siap di lapisan bawah (terungkap saat pintu terbuka penuh) */}
-        <div
-          ref={stageRevealRef}
-          className="relative w-full h-full will-change-transform origin-center"
-          style={{ transform: 'scale(0.985)' }}
-        >
-          {children}
-        </div>
+    <div ref={trackRef} className="relative w-full h-[260svh] bg-[#050811]">
+      {/* Panggung MIG Apparel siap di lapisan bawah (fixed agar bebas celah putih saat toolbar HP bergerak) */}
+      <div
+        ref={stageRevealRef}
+        className="fixed inset-0 z-0 overflow-hidden bg-[#64a2d3] will-change-transform origin-center"
+        style={{ transform: 'scale(0.985)' }}
+      >
+        {children}
+      </div>
 
-        {/* Lapisan Portal Video Interaktif (Scroll-Scrubbing) */}
-        <div
-          ref={portalLayerRef}
-          className="absolute inset-0 z-40 bg-[#050811] select-none will-change-[opacity]"
-        >
+      {/* Lapisan Portal Video Interaktif (UI ikut fixed inset-0; media video membentang 100lvh agar langsung penuh saat navbar HP hilang) */}
+      <div
+        ref={portalLayerRef}
+        className="fixed inset-0 z-40 overflow-hidden bg-[#050811] select-none will-change-[opacity]"
+      >
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[100vh] min-h-[100lvh] overflow-hidden">
           {/* Poster Frame 0 di bawah video agar selalu tajam sejak milidetik pertama */}
           {posterSrc && (
             <img
               src={posterSrc}
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+              className="w-full h-full object-cover object-center pointer-events-none select-none"
             />
           )}
 
@@ -316,6 +405,7 @@ export function PortalIntro({
               className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
             />
           )}
+        </div>
 
           {/* Vignette tipis atas-bawah agar label editorial terbaca tanpa menyentuh pintu tengah */}
           <div
@@ -326,6 +416,54 @@ export function PortalIntro({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/65 to-transparent"
           />
+
+          {/* Teks 3D Samping Mengapit Gerbang (Kiri agak atas & Kanan agak bawah, mendekat & blur saat di-scroll) */}
+          <div
+            ref={leftCalloutRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-5 md:left-[7%] lg:left-[10%] top-[27%] md:top-[28%] z-[6] flex flex-col text-left origin-center will-change-[transform,opacity,filter]"
+          >
+            <span className="font-serif italic text-[22px] sm:text-[26px] md:text-3xl xl:text-4xl leading-tight text-[#FFF7E8] drop-shadow-[0_3px_18px_rgba(0,0,0,0.88)]">
+              Sambut
+            </span>
+            <span className="font-sans font-black text-[19px] sm:text-[22px] md:text-2xl xl:text-3xl tracking-[0.06em] text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.92)]">
+              RAMADAN
+            </span>
+          </div>
+
+          <div
+            ref={rightCalloutRef}
+            aria-hidden="true"
+            style={{ opacity: 0 }}
+            className="pointer-events-none absolute right-5 md:right-[7%] lg:right-[10%] top-[73%] md:top-[52%] z-[6] flex flex-col text-right origin-center will-change-[transform,opacity,filter]"
+          >
+            <span className="font-serif italic text-[22px] sm:text-[26px] md:text-3xl xl:text-4xl leading-tight text-[#FFF7E8] drop-shadow-[0_3px_18px_rgba(0,0,0,0.88)]">
+              Koleksi
+            </span>
+            <span className="font-sans font-black text-[19px] sm:text-[22px] md:text-2xl xl:text-3xl tracking-[0.06em] text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.92)]">
+              LEBARAN
+            </span>
+          </div>
+
+          {/* Teks Sinematik di Atas Pintu Gerbang (Muncul setelah kedua sisi melintas, tepat sebelum masuk ke rak) */}
+          <div className="pointer-events-none absolute inset-x-0 top-[21%] md:top-[4%] z-[6] flex justify-center px-5">
+            <div
+              ref={doorwayTitleRef}
+              aria-hidden="true"
+              style={{ opacity: 0 }}
+              className="flex flex-col items-center text-center origin-center will-change-[transform,opacity,filter]"
+            >
+              <span className="font-serif italic text-[20px] sm:text-[24px] md:text-[28px] leading-snug text-[#FFF3DB] drop-shadow-[0_3px_18px_rgba(0,0,0,0.9)]">
+                Selamat Datang di
+              </span>
+              <span className="font-sans font-black text-[24px] sm:text-[28px] md:text-[34px] tracking-[0.12em] text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+                MIG APPAREL
+              </span>
+              <span className="mt-1 text-[10.5px] sm:text-[11.5px] font-semibold tracking-[0.22em] uppercase text-amber-100/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                Katalog Interaktif Edisi Lebaran
+              </span>
+            </div>
+          </div>
 
           {/* Identitas atas minimal (memudar halus saat mulai scroll) */}
           <div className="pointer-events-none absolute inset-x-0 top-5 md:top-7 z-10 flex justify-center px-4">
@@ -379,7 +517,6 @@ export function PortalIntro({
               style={{ transform: 'scaleX(0)' }}
             />
           </div>
-        </div>
       </div>
     </div>
   );

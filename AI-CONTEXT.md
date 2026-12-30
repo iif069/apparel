@@ -26,6 +26,55 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-30 (07:10 WIB) — Hilangkan Celah Putih Saat Navbar Browser HP Menyusut
+* **Perintah Pengguna**:
+  * *"saat aku coba di browser kan biasanya suka ada navbar bawaan browser ya, pas di scroll baru hilang, nah pas hilang video openingnya gak langsung penuh, ada putih dulu. kalau dari awal di hp hp layar penuh bisa gak, jadi navbar bawaan browser gk ada"*
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Mengganti pembungkus `sticky top-0 h-[100dvh]` menjadi `fixed inset-0` (`stageRevealRef` & `portalLayerRef`), merentangkan media `<video>` + poster pembuka setinggi layar maksimal `100lvh` (`h-[100vh] h-[100lvh] min-h-full`) agar saat toolbar browser HP bergeser hilang tidak muncul jeda putih sama sekali, serta menyetel warna latar sementara `html` & `body` ke `#050811` selama adegan portal aktif (tombol & petunjuk tetap memakai `fixed inset-0` agar aman di atas toolbar).
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), dan uji Chrome headless (`desktop` `1280×800` & `mobile` `390×844`, `0` runtime error, `0px` horizontal overflow).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
+### 2026-12-30 (07:00 WIB) — Koreografi Teks 3D Berurutan (Kiri → Kanan → Selamat Datang di Atas Pintu)
+* **Perintah Pengguna**:
+  * *"teks nya jangan bareng satu2, misal sisi kiri lebih dulu, terus kanan, terus di atas pintu dikasih teks juga, ucapan selamat datang di website atau ucapan apa gitu di atasnya biar lebih cinematic"*
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Mengganti helper menjadi `applySequentialDepthText` dengan koreografi 3 tahap berurutan saat scroll:
+    1. **`Sambut RAMADAN`** (kiri agak atas, `0.00` → `0.35`): muncul sejak awal, mendekat ke kiri, membesar & memburam.
+    2. **`Koleksi LEBARAN`** (kanan agak bawah, `0.16` → `0.56`): muncul dari kejauhan menuju fokus (`0.28`), lalu melintas membesar & memburam ke kanan.
+    3. **`Selamat Datang di MIG APPAREL · Katalog Interaktif Edisi Lebaran`** (terpusat di atas lengkungan pintu, `0.42` → `0.81`): masuk ke fokus tepat di atas gerbang yang terbuka lalu melintas ke atas sebelum menyatu ke padang rumput & rak.
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui catatan koreografi teks 3D berurutan pada Bagian 2 poin 9.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), dan uji visual Chrome headless (`desktop` `1280×800` & `mobile` `390×844`) memverifikasi tiap fase teks berurutan (`0%`, `30%`, `56%`, `83%`, dan terkunci `100%`).
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
+### 2026-12-30 (06:28 WIB) — Konsep Poster Teaser "COMING SOON" MIG Apparel
+* **Perintah Pengguna**:
+  * *"tolong buatkan konsep kayak gini pakai warna brand mig, siluet nya ganti jadi sikuet gantungan baju di rak, baju yang tengah terbuka, tulisan nya coming soon"* + *"kiirim hasilnya kesini"*
+* **Perubahan Dilakukan**:
+  * [`concepts/coming-soon-mig-concept.png`](./concepts/coming-soon-mig-concept.png) *(baru, `2160×2880`)* & [`concepts/coming-soon-mig-vector.png`](./concepts/coming-soon-mig-vector.png) *(baru, alternatif vektor `2160×2700`)*: Membuat konsep poster teaser **COMING SOON** dengan palet brand **MIG Digital Printing / MIG Apparel** (`#7B29BA`, `#551C7D`, `#F4EBFA`, hitam studio, putih), emblem monogram `MIG` resmi dari `public/logo.svg`, grid perspektif ungu di atas, judul `COMING SOON` + lencana `3D`, dan panggung 5 panel ungu bercahaya dengan rak gantungan horizontal berisi 4 siluet baju tampak samping + 1 siluet baju tengah terbuka menghadap depan di atas lantai pantul (*glossy*). Tidak mengubah kode aplikasi (`src/`).
+* **Verifikasi & Status Git**:
+  * `npm run lint` dan `npm run build` lulus (`0` error), serta inspeksi visual kedua PNG resolusi penuh.
+  * Status Git: **Belum di-commit / belum di-push**.
+
+---
+
+### 2026-12-30 (06:25 WIB) — Tambah Teks 3D Scroll-Parallax "Sambut RAMADAN" & "Koleksi LEBARAN" di Video Pembuka
+* **Perintah Pengguna**:
+  * *"apakah bisa ditambah teks di opening video nya? kayak teks di samping nya pas di scroll jadi makin dekat, makin blur, jadi kek efek 3d gitu"* → memilih teks **`Sambut RAMADAN`** (kiri agak atas) dan **`Koleksi LEBARAN`** (kanan agak bawah) yang meluncur mendekat ke pinggir, membesar, dan memburam saat di-scroll.
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Menambahkan `applyDepthCallout` dan dua layer tipografi `Sambut RAMADAN` (`leftCalloutRef`) & `Koleksi LEBARAN` (`rightCalloutRef`) dengan perspektif 3D (`perspective(900px)`, `rotateY`, `scale`, pergeseran X/Y menjauh dari pusat gerbang, dan `filter: blur(...)` progresif pada 60fps di `requestAnimationFrame`).
+  * [`AGENTS.md`](./AGENTS.md): Mencatat efek teks 3D pembuka pada Bagian 2 poin 9.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), dan uji visual Chrome headless pada `out/` (`desktop` `1280×800` & `mobile` `390×844`) di posisi awal, `25%` scroll (efek 3D membesar & blur), `55%` scroll, dan saat mengunci di rak.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
 ### 2026-12-30 — Tambah Video Portal Khusus Portrait HP (`1080×1920`)
 * **Perintah Pengguna**:
   * *"buat khusus buat hp juga biar maksimal hehe"* → memasang video hasil Google Flow versi `9:16` (`Camera_moves_down_garden_path_92e91a82_1080p.mp4`) sebagai video & poster khusus layar HP (`< 768px`).
