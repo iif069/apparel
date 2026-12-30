@@ -26,6 +26,20 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-30 (13:20 WIB) — Ganti Scroll Native ke Gestur Virtual (`touch-action: none`) Agar Navbar Browser HP Benar-Benar Tidak Pernah Hilang
+* **Perintah Pengguna**:
+  * *"sama aja. navbar bawaan browser masih bisa jadi layar penuh"*
+* **Akar Masalah**:
+  * Pada Chrome Android, kontainer `overflow-y: auto` yang memenuhi layar tetap meneruskan *compositor scroll gesture* ke *BrowserControlsOffsetManager* sehingga address bar tetap tersembunyi ketika diusap ke atas.
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Menghapus total kontainer `overflow-y: auto` dan menggantinya dengan permukaan gestur non-scrollable (`[data-portal-scroll]`, `touch-action: none`, serta `preventDefault()` non-pasif pada `wheel` dan `touchmove`) lengkap dengan fisika momentum inersia jari (`velocityRef`) serta dukungan tombol panah/spasi keyboard. Karena tidak ada *native vertical scroll* sama sekali di seluruh halaman, Chrome Android & Safari iOS menjaga navbar bawaan browser tetap diam konsisten sepanjang portal.
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui penjelasan mekanisme gestur virtual pada Bagian 2 poin 9.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), dan uji Chrome headless dengan simulasi *wheel* desktop & *touch swipe* (`Input.dispatchTouchEvent`) mobile mengonfirmasi `scrollHeight === innerHeight`, `window.scrollY === 0`, progres video & 3 fase teks berjalan mulus, serta penguncian rak dan tombol `Lewati` lulus.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`push`).
+
+---
+
 ### 2026-12-30 (10:20 WIB) — Jaga Navbar Bawaan Browser HP Tetap Konsisten Saat Di-scroll
 * **Perintah Pengguna**:
   * *"oh ya, inikan website ini klo di scroll jadi mode bersih yang di browser, gimana kalau mau di scroll pun navbar bawaan browser gk usah hilang, jadi biar konsisten"*

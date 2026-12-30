@@ -118,7 +118,7 @@ export function PortalIntro({
   onComplete,
   children,
 }: PortalIntroProps) {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const gestureSurfaceRef = useRef<HTMLDivElement>(null);
   const portalLayerRef = useRef<HTMLDivElement>(null);
   const stageRevealRef = useRef<HTMLDivElement>(null);
   const uiHintTopRef = useRef<HTMLDivElement>(null);
@@ -135,6 +135,10 @@ export function PortalIntro({
   onCompleteRef.current = onComplete;
   const targetProgressRef = useRef(0);
   const visualProgressRef = useRef(0);
+  const velocityRef = useRef(0);
+  const isTouchingRef = useRef(false);
+  const lastTouchYRef = useRef(0);
+  const lastTouchTimeRef = useRef(0);
   const lastIssuedTimeRef = useRef(-1);
   const pendingSeekTimeRef = useRef<number | null>(null);
   const isPrimedRef = useRef(false);
@@ -196,12 +200,12 @@ export function PortalIntro({
     };
   }, [isActive]);
 
-  // Kunci kontainer scroll internal di posisi 0 saat preloader masih menutup layar
+  // Reset progress saat preloader masih menutup layar
   useEffect(() => {
     if (!isActive || isReady) return;
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTop = 0;
-    }
+    targetProgressRef.current = 0;
+    visualProgressRef.current = 0;
+    velocityRef.current = 0;
   }, [isActive, isReady]);
 
   // Pancing decoder video di iOS/Android pada sentuhan pertama bila belum siap seek
@@ -236,6 +240,8 @@ export function PortalIntro({
     hasCompletedRef.current = false;
     targetProgressRef.current = 0;
     visualProgressRef.current = 0;
+    velocityRef.current = 0;
+    isTouchingRef.current = false;
     lastIssuedTimeRef.current = -1;
     pendingSeekTimeRef.current = null;
 
@@ -323,37 +329,95 @@ export function PortalIntro({
       }
     };
 
-    const readScrollTarget = () => {
-      if (!isReady) {
-        targetProgressRef.current = 0;
-        return;
+    const getVirtualScrollDistance = () => Math.max(920, window.innerHeight * 1.45);
+
+    const handleWheel = (e: WheelEvent) => {
+      if (!isReady) return;
+      e.preventDefault();
+      primeVideoDecoder();
+      velocityRef.current = 0;
+
+      let deltaPx = e.deltaY;
+      if (e.deltaMode === 1) deltaPx *= 32;
+      else if (e.deltaMode === 2) deltaPx *= window.innerHeight;
+
+      const deltaP = deltaPx / getVirtualScrollDistance();
+      targetProgressRef.current = clamp01(targetProgressRef.current + deltaP);
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (!isReady || e.touches.length === 0) return;
+      primeVideoDecoder();
+      isTouchingRef.current = true;
+      velocityRef.current = 0;
+      lastTouchYRef.current = e.touches[0].clientY;
+      lastTouchTimeRef.current = performance.now();
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!isReady || e.touches.length === 0) return;
+      // Penting: cegah native compositor scroll agar Chrome/Safari HP tidak menyembunyikan navbar bawaan browser
+      if (e.cancelable) e.preventDefault();
+
+      const now = performance.now();
+      const y = e.touches[0].clientY;
+      const dy = lastTouchYRef.current - y;
+      const dt = Math.max(4, now - lastTouchTimeRef.current);
+
+      const deltaP = dy / getVirtualScrollDistance();
+      targetProgressRef.current = clamp01(targetProgressRef.current + deltaP);
+
+      const instantVelocity = deltaP / dt;
+      velocityRef.current = velocityRef.current * 0.45 + instantVelocity * 0.55;
+
+      lastTouchYRef.current = y;
+      lastTouchTimeRef.current = now;
+    };
+
+    const handleTouchEnd = () => {
+      isTouchingRef.current = false;
+      if (performance.now() - lastTouchTimeRef.current > 90) {
+        velocityRef.current = 0;
       }
-      const scroller = scrollContainerRef.current;
-      if (!scroller) return;
-      const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
-      targetProgressRef.current = clamp01(scroller.scrollTop / maxScroll);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isReady) return;
-      const scroller = scrollContainerRef.current;
-      if (!scroller || document.activeElement === scroller) return;
-      const step = Math.round(scroller.clientHeight * 0.25);
-      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      velocityRef.current = 0;
+      if (e.key === 'ArrowDown') {
         e.preventDefault();
-        scroller.scrollBy({ top: e.key === 'ArrowDown' ? step : step * 2, behavior: 'smooth' });
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        targetProgressRef.current = clamp01(targetProgressRef.current + 0.12);
+      } else if (e.key === 'PageDown' || e.key === ' ') {
         e.preventDefault();
-        scroller.scrollBy({ top: -(e.key === 'ArrowUp' ? step : step * 2), behavior: 'smooth' });
+        targetProgressRef.current = clamp01(targetProgressRef.current + 0.25);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        targetProgressRef.current = clamp01(targetProgressRef.current - 0.12);
+      } else if (e.key === 'PageUp') {
+        e.preventDefault();
+        targetProgressRef.current = clamp01(targetProgressRef.current - 0.25);
       } else if (e.key === 'End') {
         e.preventDefault();
-        scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+        targetProgressRef.current = 1;
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        targetProgressRef.current = 0;
       }
     };
 
     const tick = (now: number) => {
       const dt = Math.min(64, Math.max(8, now - lastTimestamp));
       lastTimestamp = now;
+
+      // Teruskan momentum inersia halus setelah jari dilepas
+      if (isReady && !isTouchingRef.current && Math.abs(velocityRef.current) > 0.00001) {
+        const nextTarget = clamp01(targetProgressRef.current + velocityRef.current * dt);
+        targetProgressRef.current = nextTarget;
+        velocityRef.current *= Math.exp(-dt * 0.006);
+        if (nextTarget <= 0 || nextTarget >= 1) {
+          velocityRef.current = 0;
+        }
+      }
 
       const raw = targetProgressRef.current;
       const cur = visualProgressRef.current;
@@ -385,29 +449,29 @@ export function PortalIntro({
     };
 
     const videoEl = videoRef.current;
-    const scrollerEl = scrollContainerRef.current;
+    const surfaceEl = gestureSurfaceRef.current;
     videoEl?.addEventListener('seeked', handleSeeked);
     videoEl?.addEventListener('loadeddata', handleLoadedData);
-    scrollerEl?.addEventListener('scroll', readScrollTarget, { passive: true });
-    window.addEventListener('resize', readScrollTarget, { passive: true });
+    surfaceEl?.addEventListener('wheel', handleWheel, { passive: false });
+    surfaceEl?.addEventListener('touchstart', handleTouchStart, { passive: true });
+    surfaceEl?.addEventListener('touchmove', handleTouchMove, { passive: false });
+    surfaceEl?.addEventListener('touchend', handleTouchEnd, { passive: true });
+    surfaceEl?.addEventListener('touchcancel', handleTouchEnd, { passive: true });
     window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('touchstart', primeVideoDecoder, { passive: true, once: true });
-    window.addEventListener('wheel', primeVideoDecoder, { passive: true, once: true });
 
-    readScrollTarget();
     applyVisualFrame(0);
-
     rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);
       videoEl?.removeEventListener('seeked', handleSeeked);
       videoEl?.removeEventListener('loadeddata', handleLoadedData);
-      scrollerEl?.removeEventListener('scroll', readScrollTarget);
-      window.removeEventListener('resize', readScrollTarget);
+      surfaceEl?.removeEventListener('wheel', handleWheel);
+      surfaceEl?.removeEventListener('touchstart', handleTouchStart);
+      surfaceEl?.removeEventListener('touchmove', handleTouchMove);
+      surfaceEl?.removeEventListener('touchend', handleTouchEnd);
+      surfaceEl?.removeEventListener('touchcancel', handleTouchEnd);
       window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('touchstart', primeVideoDecoder);
-      window.removeEventListener('wheel', primeVideoDecoder);
     };
   }, [isActive, isReady, isPortraitAsset, finishIntro, primeVideoDecoder]);
 
@@ -546,18 +610,15 @@ export function PortalIntro({
           </div>
       </div>
 
-      {/* Kontainer Scroll Internal: menggerakkan animasi tanpa menggeser window.scrollY sehingga navbar browser HP tetap konsisten */}
+      {/* Permukaan Gestur Tanpa Overflow Vertikal: menangkap wheel & touch (touch-action: none) agar browser HP tidak memicu mode fullscreen/hilangkan navbar */}
       <div
-        ref={scrollContainerRef}
+        ref={gestureSurfaceRef}
         data-portal-scroll="true"
         tabIndex={0}
-        aria-label="Scroll ke bawah untuk masuk ke katalog MIG Apparel"
-        className={`fixed inset-0 z-[45] overflow-x-hidden overscroll-y-contain no-scrollbar focus:outline-none ${
-          isReady ? 'overflow-y-auto' : 'overflow-y-hidden'
-        }`}
-      >
-        <div className="w-full h-[260%]" aria-hidden="true" />
-      </div>
+        aria-label="Geser atau scroll ke bawah untuk masuk ke katalog MIG Apparel"
+        style={{ touchAction: 'none' }}
+        className="fixed inset-0 z-[45] select-none focus:outline-none"
+      />
 
       {/* Tombol Lewati berada di atas kontainer scroll (z-50), sedangkan area petunjuk tetap tembus sentuh/scroll */}
       <div className="pointer-events-none fixed inset-x-0 bottom-6 md:bottom-8 z-50 flex justify-center px-4">
