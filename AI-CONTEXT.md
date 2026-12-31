@@ -26,6 +26,58 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2026-12-31 (09:10 WIB) — Ganti Ikon Panah Scroll di Atas Pintu dengan Animasi Lottie Kustom & Push ke `main`
+* **Perintah Pengguna**:
+  * *"https://lottie.host/b66af65a-20fe-4c67-ba4f-8e8a9ebdab45/mMxBPP0gAn.json pakai animasi yang ini unntuk panah nya, terus push"*
+* **Perubahan Dilakukan**:
+  * [`src/data/scrollArrowLottie.json`](./src/data/scrollArrowLottie.json): Menyimpan aset animasi Lottie (`9,8 KB`, `72×72` garis putih kapsul + panah turun) secara lokal agar instan tanpa latensi jaringan eksternal.
+  * [`package.json`](./package.json) & `package-lock.json`: Menambahkan dependensi `lottie-web`.
+  * [`src/components/LottieScrollHint.tsx`](./src/components/LottieScrollHint.tsx): Komponen ringan pemutar SVG Lottie (`lottie-web/build/player/lottie_light` dimuat dinamis khusus sisi klien), otomatis mulai memutar dari awal saat preloader selesai dan berhenti di frame puncak (`40`) bila pengguna mengaktifkan `prefers-reduced-motion: reduce`.
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx) & [`src/app/globals.css`](./src/app/globals.css): Mengganti SVG statis sebelumnya di atas pintu gerbang (`Scroll`) dengan `LottieScrollHint` serta membersihkan keyframe CSS lama yang tidak terpakai.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), serta uji Chrome headless (`1280×800` & `390×844`, `0` runtime error).
+  * Status Git: Commit & push ke `origin/main` sesuai instruksi pengguna.
+
+---
+
+### 2026-12-30 (16:10 WIB) — Pakai Animasi Scroll Tema Undangan (Zamrud) di Atas Pintu & Pindah `Sambut RAMADAN` ke Kiri Bawah HP
+* **Perintah Pengguna**:
+  * *"pakai animasi scroll yang dari apa lupa namanya, ada di tema undangan, jadi buat diatam pintuh, dibawahnya teks scroll, terus yang sambut ramadan kalau di hp jadi di kiri bawah"* (merujuk tema **Zamrud** di `Kasir-MIG-DIGITAL-PRINTING\apps\undangan\src\components\ScrollHint.jsx`).
+* **Perubahan Dilakukan**:
+  * [`src/app/globals.css`](./src/app/globals.css): Menambahkan keyframe & kelas `.animate-scroll-wheel` serta `.animate-scroll-arrow` (ikon tetikus dengan roda turun + panah chevron berkedip) identik dengan `ScrollHint` tema Zamrud serta dukungan `prefers-reduced-motion: reduce`.
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx):
+    * Memasang ikon animasi `ScrollHint` beserta teks **`Scroll`** tepat di bawahnya di posisi **atas pintu gerbang** (`top-[26%] md:top-[18%]`, memudar saat mulai scroll agar tidak bertumpukan dengan judul di atas pintu), menyederhanakan bar bawah menjadi tombol **`Lewati →`** yang bersih.
+    * Memindahkan posisi **`Sambut RAMADAN`** khusus layar HP ke **kiri bawah** (`top-[73%] md:top-[28%]`) dengan arah gerak keluar yang menjauhi pusat pintu (`yDir`) serta menyempurnakan `origin-left`/`origin-right` & kurva geser horizontal khusus HP agar teks samping tetap terbaca utuh sebelum memudar keluar.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint`, `npm run build` (`0` error), serta uji visual Chrome headless (`desktop` `1280×800` & `mobile` `390×844`, `0` runtime error, `0px` horizontal overflow).
+  * Status Git: **Belum di-commit / belum di-push** (menunggu verifikasi pengguna).
+
+---
+
+### 2026-12-30 (16:02 WIB) — Aset PNG Gantungan Baju Tampak Depan & Samping (Siluet + Foto Jersey Koko)
+* **Perintah Pengguna**:
+  * *"minta foto gantungan baju tampak depan dan samping"* (disertai screenshot Figma `Frame 1481` desain *Coming soon* bertema Ramadan di samping referensi `coming-soon-mig-vector.png`).
+* **Perubahan Dilakukan**:
+  * [`concepts/gantungan-baju/siluet-gantungan-depan.png`](./concepts/gantungan-baju/siluet-gantungan-depan.png) (`1416×1850`), [`siluet-gantungan-samping-kiri.png`](./concepts/gantungan-baju/siluet-gantungan-samping-kiri.png) (`550×1850`), & [`siluet-gantungan-samping-kanan.png`](./concepts/gantungan-baju/siluet-gantungan-samping-kanan.png) (`550×1850`): Siluet gelap PNG RGBA transparan dengan kait lengkung seragam, lubang hanger berlubang transparan pada tampak depan, serta profil lengan pendek menyamping & keliman bawah sejajar 1:1 untuk ditempel di 5 panel `Frame 1481`.
+  * [`concepts/gantungan-baju/foto-jersey-koko-depan.png`](./concepts/gantungan-baju/foto-jersey-koko-depan.png) (`896×1200`), [`foto-jersey-koko-samping-kiri.png`](./concepts/gantungan-baju/foto-jersey-koko-samping-kiri.png) (`369×1200`), & [`foto-jersey-koko-samping-kanan.png`](./concepts/gantungan-baju/foto-jersey-koko-samping-kanan.png) (`369×1200`): Alternatif foto produk asli **Jersey Koko Ungu** berlatar transparan PNG dengan tinggi kait dan keliman yang diselaraskan 1:1. Tidak mengubah kode aplikasi (`src/`).
+* **Verifikasi & Status Git**:
+  * Inspeksi visual penuh dan simulasi rak 5 panel ungu memverifikasi tepi halus dan kelurusan kait/keliman, serta `npm run lint` dan `npm run build` lulus (`0` error).
+  * Status Git: **Belum di-commit / belum di-push**.
+
+---
+
+### 2026-12-30 (14:35 WIB) — Mockup Combo Laptop + HP Versi Sejajar di Samping
+* **Perintah Pengguna**:
+  * *"boleh minta mockup yang itu gak, tapi hp nya jangan dibawah tapi disamping aja"* (disertai screenshot Figma `Frame 1480` yang memperlihatkan `mockup-combo-laptop-hp-koko` menutupi kartu fitur di bawahnya).
+* **Perubahan Dilakukan**:
+  * [`concepts/mockup-combo-laptop-hp-koko-samping.png`](./concepts/mockup-combo-laptop-hp-koko-samping.png) *(baru, `2517×1316` RGBA transparan)*: Membuat ulang mockup combo MacBook + iPhone tema *Jersey Koko · Padang Rumput Siang* dengan iPhone dipindah ke samping kanan sejajar garis dasar alas MacBook (jarak `22px` di samping bingkai layar MacBook, tidak menjorok ke bawah maupun menutupi layar laptop).
+  * [`concepts/mockup-combo-laptop-hp-koko-samping-terpisah.png`](./concepts/mockup-combo-laptop-hp-koko-samping-terpisah.png) *(baru, `2692×1316` RGBA transparan)*: Alternatif terpisah penuh di sebelah kanan luar ujung alas MacBook (tanpa tumpang-tindih sama sekali dengan bingkai maupun alas laptop). Tidak mengubah kode aplikasi (`src/`).
+* **Verifikasi & Status Git**:
+  * Inspeksi visual penuh dan detail *zoom* sambungan/status bar mengonfirmasi zero crop layar, bayangan menyatu halus, serta `npm run lint` dan `npm run build` lulus (`0` error).
+  * Status Git: **Belum di-commit / belum di-push**.
+
+---
+
 ### 2026-12-30 (13:20 WIB) — Ganti Scroll Native ke Gestur Virtual (`touch-action: none`) Agar Navbar Browser HP Benar-Benar Tidak Pernah Hilang
 * **Perintah Pengguna**:
   * *"sama aja. navbar bawaan browser masih bisa jadi layar penuh"*
