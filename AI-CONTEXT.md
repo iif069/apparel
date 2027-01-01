@@ -26,6 +26,23 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2027-01-01 (18:01 WIB) — Hapus Teks Selamat Datang & Tombol Lewati, Tengahkan Animasi Scroll, & Jaga Awal Masuk Selalu ke Jersey Koko
+* **Perintah Pengguna**:
+  * *"Hapus bagian teks yang selamat datang, terus yang di opening cta lewati hapus aja, bagian yang animasi scroll taruh agak tengahan dikit jangan terlalu atas. Terus pas pertama masuk ke katalog apparel nya langsung ke Jersey koko"* (disertai 2 screenshot Samsung Browser yang memperlihatkan `Lewati`, `Selamat Datang di MIG APPAREL`, ikon `Scroll` terlalu atas, dan tab `Kaos` akibat `?cat=kaos` menempel saat reload).
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx):
+    * Menghapus total blok teks 3D **`Selamat Datang di MIG APPAREL · Katalog Interaktif Edisi Lebaran`** (`doorwayTitleRef`), menjaga `Sambut RAMADAN` dan `Koleksi LEBARAN` di sisi kiri-kanan tetap halus lalu membuka langsung ke panggung rak tanpa teks penghalang.
+    * Menghapus tombol CTA **`Lewati →`** (`skipBtnRef` / `uiHintBottomRef`) di bagian bawah layar pembuka.
+    * Memindahkan posisi animasi Lottie **`Scroll`** lebih ke tengah (`top-[34%] md:top-[31%] -translate-y-1/2`, dari sebelumnya `top-[15%]`) sehingga pas berada di ruang ungu tengah-atas pintu tanpa mengenai ibu jari kiri maupun gagang emas.
+  * [`src/app/page.tsx`](./src/app/page.tsx) & [`src/lib/preloadCatalog.ts`](./src/lib/preloadCatalog.ts): Menghentikan penulisan `?cat=` / `?sub=` ke URL lewat `window.history.replaceState` saat berpindah tab (dan membersihkan query param kategori jika ada), serta menyelaraskan fallback kategori ke `'jersey'` agar ketika halaman dimuat ulang selalu masuk ke **Jersey → Jersey Koko** (`01 / 07`, *Jersey Koko Ungu*).
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui Bagian 2 poin 4 dan poin 9.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, 4/4 halaman statis, `Exporting (2/2)`) lulus dengan `0` error.
+  * Uji visual & interaksi Chrome headless CDP pada `out/` untuk mobile (`390×844` sentuh) & desktop (`1280×800` wheel) memverifikasi posisi `Scroll` di tengah-atas (`34%` mobile / `31%` desktop) tanpa bertumpuk dengan gagang/jari, `Lewati` & `Selamat Datang` hilang bersih, langsung masuk ke **Jersey Koko** (`01 / 07`), klik `Kaos` tetap menjaga URL bersih sehingga reload kembali masuk ke **Jersey Koko**, `0` runtime error, `window.scrollY === 0`, dan `0px` horizontal overflow.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2027-01-01 (16:33 WIB) — Ganti Opening Website ke Pintu Ganda Ungu MIG Tertutup -> Terbuka 3D Saat Di-scroll
 * **Perintah Pengguna**:
   * *"kayaknya yang di website juga pas openingnya samain deh, pakai pintu ungu ini, awalnya tertutup pas di scrol jadi terbuka, bisa gak?"*

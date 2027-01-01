@@ -20,7 +20,6 @@ import { getWhatsAppUrl } from '@/config/store';
 import {
   resolveCategoryFromParam,
   resolveSubCategoryFromParams,
-  toPublicCategorySlug,
   trackCategoryView,
   trackWhatsAppClick,
 } from '@/lib/analytics';
@@ -275,7 +274,7 @@ export default function HomePage() {
 
   // Siapkan data kategori yang sedang tampil (digabung dengan kustomisasi & sub-kategori aktif)
   const categoryIds = Object.keys(INITIAL_CATEGORIES) as CategoryId[];
-  const baseCategory = INITIAL_CATEGORIES[displayedCategory] || INITIAL_CATEGORIES.kaos;
+  const baseCategory = INITIAL_CATEGORIES[displayedCategory] || INITIAL_CATEGORIES.jersey;
   const customCat = customCategories[displayedCategory] || {};
   const activeSubMeta =
     baseCategory.subCategories?.find((sub) => sub.id === displayedSubCategory) ||
@@ -352,17 +351,19 @@ export default function HomePage() {
     setCurrentCategory(id);
     playSound('slide');
 
-    // Sinkronkan URL (?cat=kaos|jersey|kemeja) agar link per kategori mudah disalin & dilacak
+    // Jaga URL tetap bersih dari parameter kategori agar ketika halaman dimuat ulang selalu masuk ke Jersey Koko
     try {
       const nextUrl = new URL(window.location.href);
-      nextUrl.searchParams.set('cat', toPublicCategorySlug(id));
-      if (id === 'jersey') {
-        nextUrl.searchParams.set('sub', currentSubCategory);
-      } else {
+      if (
+        nextUrl.searchParams.has('cat') ||
+        nextUrl.searchParams.has('sub') ||
+        nextUrl.searchParams.has('kategori')
+      ) {
+        nextUrl.searchParams.delete('cat');
         nextUrl.searchParams.delete('sub');
+        nextUrl.searchParams.delete('kategori');
+        window.history.replaceState(window.history.state, '', nextUrl.toString());
       }
-      nextUrl.searchParams.delete('kategori');
-      window.history.replaceState(window.history.state, '', nextUrl.toString());
     } catch {
       // Abaikan jika History API dibatasi
     }
@@ -389,9 +390,16 @@ export default function HomePage() {
 
     try {
       const nextUrl = new URL(window.location.href);
-      nextUrl.searchParams.set('cat', toPublicCategorySlug(currentCategory));
-      nextUrl.searchParams.set('sub', subId);
-      window.history.replaceState(window.history.state, '', nextUrl.toString());
+      if (
+        nextUrl.searchParams.has('cat') ||
+        nextUrl.searchParams.has('sub') ||
+        nextUrl.searchParams.has('kategori')
+      ) {
+        nextUrl.searchParams.delete('cat');
+        nextUrl.searchParams.delete('sub');
+        nextUrl.searchParams.delete('kategori');
+        window.history.replaceState(window.history.state, '', nextUrl.toString());
+      }
     } catch {
       // Abaikan jika History API dibatasi
     }

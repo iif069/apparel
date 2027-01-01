@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useLayoutEffect, useRef, useCallback } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { LottieScrollHint } from '@/components/LottieScrollHint';
 
 interface PortalIntroProps {
@@ -9,7 +8,7 @@ interface PortalIntroProps {
   isActive: boolean;
   /** True setelah aset katalog & pintu pembuka siap ditampilkan (preloader selesai) */
   isReady: boolean;
-  /** Dipanggil sekali saat pintu terbuka penuh atau tombol Lewati ditekan */
+  /** Dipanggil sekali saat pintu terbuka penuh */
   onComplete: () => void;
   children: React.ReactNode;
 }
@@ -38,7 +37,7 @@ function applySequentialDepthText(
   enterStart: number,
   focusStart: number,
   exitEnd: number,
-  side: -1 | 0 | 1,
+  side: -1 | 1,
   yDir: -1 | 1,
   isDesktop: boolean
 ) {
@@ -66,30 +65,21 @@ function applySequentialDepthText(
   const depthCurve = 0.34 * passT + 0.66 * passT * passT;
 
   const xCurve = isDesktop ? depthCurve : Math.pow(depthCurve, 1.45);
-  const xShift = side === 0 ? 0 : side * xCurve * (isDesktop ? 235 : 115);
-  const yShift =
-    side === 0
-      ? yDir * depthCurve * (isDesktop ? 56 : 48)
-      : yDir * depthCurve * (isDesktop ? 42 : 34);
+  const xShift = side * xCurve * (isDesktop ? 235 : 115);
+  const yShift = yDir * depthCurve * (isDesktop ? 42 : 34);
 
-  const maxScaleBoost = side === 0 ? (isDesktop ? 0.65 : 0.55) : isDesktop ? 1.55 : 1.1;
+  const maxScaleBoost = isDesktop ? 1.55 : 1.1;
   const scale = 1 + enterScaleOffset + depthCurve * maxScaleBoost;
-  const tiltY = side === 0 ? 0 : -side * (8 + depthCurve * 14);
-  const tiltX = side === 0 ? depthCurve * 10 : 0;
+  const tiltY = -side * (8 + depthCurve * 14);
 
   const exitBlur = Math.pow(smoothstep(0.24, 0.94, passT), 1.55) * (isDesktop ? 12 : 9.5);
   const totalBlur = Math.max(enterBlur, exitBlur);
   const exitOpacity = 1 - smoothstep(0.54, 0.95, passT);
   const opacity = enterOpacity * exitOpacity;
 
-  el.style.transform =
-    side === 0
-      ? `perspective(900px) translate3d(0, ${yShift.toFixed(1)}px, 0) rotateX(${tiltX.toFixed(
-          1
-        )}deg) scale(${scale.toFixed(3)})`
-      : `perspective(900px) translate3d(${xShift.toFixed(1)}px, ${yShift.toFixed(
-          1
-        )}px, 0) rotateY(${tiltY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+  el.style.transform = `perspective(900px) translate3d(${xShift.toFixed(1)}px, ${yShift.toFixed(
+    1
+  )}px, 0) rotateY(${tiltY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
   el.style.filter = totalBlur > 0.08 ? `blur(${totalBlur.toFixed(2)}px)` : 'none';
   el.style.opacity = opacity.toFixed(3);
 }
@@ -118,11 +108,8 @@ export function PortalIntro({
   const crackGlowRef = useRef<HTMLDivElement>(null);
   const uiHintTopRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
-  const uiHintBottomRef = useRef<HTMLDivElement>(null);
-  const skipBtnRef = useRef<HTMLButtonElement>(null);
   const leftCalloutRef = useRef<HTMLDivElement>(null);
   const rightCalloutRef = useRef<HTMLDivElement>(null);
-  const doorwayTitleRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   const hasCompletedRef = useRef(false);
@@ -225,11 +212,8 @@ export function PortalIntro({
       const crackGlow = crackGlowRef.current;
       const hintTop = uiHintTopRef.current;
       const scrollHint = scrollHintRef.current;
-      const hintBottom = uiHintBottomRef.current;
-      const skipBtn = skipBtnRef.current;
       const leftCallout = leftCalloutRef.current;
       const rightCallout = rightCalloutRef.current;
-      const doorwayTitle = doorwayTitleRef.current;
       const progressBar = progressBarRef.current;
       const isDesktop = window.innerWidth >= 768;
 
@@ -273,9 +257,8 @@ export function PortalIntro({
       // 2. Efek teks 3D berurutan muncul setelah celah pintu terbuka
       applySequentialDepthText(leftCallout, p, 0.08, 0.18, 0.44, -1, isDesktop ? -1 : 1, isDesktop);
       applySequentialDepthText(rightCallout, p, 0.26, 0.36, 0.64, 1, 1, isDesktop);
-      applySequentialDepthText(doorwayTitle, p, 0.50, 0.60, 0.86, 0, -1, isDesktop);
 
-      // 3. Fade-out badge atas, animasi scroll Lottie, & tombol Lewati
+      // 3. Fade-out badge atas & animasi scroll Lottie saat mulai digeser
       const hintOpacity = 1 - smoothstep(0.03, 0.22, p);
       if (hintTop) {
         hintTop.style.opacity = hintOpacity.toFixed(3);
@@ -284,15 +267,6 @@ export function PortalIntro({
       if (scrollHint) {
         scrollHint.style.opacity = hintOpacity.toFixed(3);
         scrollHint.style.transform = `translate3d(0, ${(-12 * (1 - hintOpacity)).toFixed(1)}px, 0)`;
-      }
-      const skipOpacity = 1 - smoothstep(0.84, 0.97, p);
-      if (hintBottom) {
-        hintBottom.style.opacity = skipOpacity.toFixed(3);
-        hintBottom.style.transform = `translate3d(0, ${(14 * (1 - skipOpacity)).toFixed(1)}px, 0)`;
-      }
-      if (skipBtn) {
-        skipBtn.style.pointerEvents = skipOpacity > 0.15 ? 'auto' : 'none';
-        skipBtn.tabIndex = skipOpacity > 0.15 ? 0 : -1;
       }
 
       // 4. Progress hairline di dasar layar
@@ -589,26 +563,6 @@ export function PortalIntro({
           </span>
         </div>
 
-        {/* Teks Sinematik di Atas Celah Pintu Sebelum Masuk ke Rak */}
-        <div className="pointer-events-none absolute inset-x-0 top-[21%] md:top-[8%] z-[6] flex justify-center px-5">
-          <div
-            ref={doorwayTitleRef}
-            aria-hidden="true"
-            style={{ opacity: 0 }}
-            className="flex flex-col items-center text-center origin-center will-change-[transform,opacity,filter]"
-          >
-            <span className="font-serif italic text-[20px] sm:text-[24px] md:text-[28px] leading-snug text-[#FFF3DB] drop-shadow-[0_3px_18px_rgba(0,0,0,0.9)]">
-              Selamat Datang di
-            </span>
-            <span className="font-sans font-black text-[24px] sm:text-[28px] md:text-[34px] tracking-[0.12em] text-white leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-              MIG APPAREL
-            </span>
-            <span className="mt-1 text-[10.5px] sm:text-[11.5px] font-semibold tracking-[0.22em] uppercase text-amber-100/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-              Katalog Interaktif Edisi Lebaran
-            </span>
-          </div>
-        </div>
-
         {/* Identitas atas minimal (memudar halus saat mulai scroll) */}
         <div className="pointer-events-none absolute inset-x-0 top-5 md:top-7 z-10 flex justify-center px-4">
           <div
@@ -626,8 +580,8 @@ export function PortalIntro({
           </div>
         </div>
 
-        {/* Animasi Lottie Panah Scroll di Bagian Atas Tengah Pintu + Teks "Scroll" */}
-        <div className="pointer-events-none absolute inset-x-0 top-[15%] md:top-[15%] z-10 flex justify-center px-4">
+        {/* Animasi Lottie Panah Scroll di Bagian Tengah-Atas Pintu + Teks "Scroll" */}
+        <div className="pointer-events-none absolute inset-x-0 top-[34%] md:top-[31%] -translate-y-1/2 z-10 flex justify-center px-4">
           <div
             ref={scrollHintRef}
             aria-hidden="true"
@@ -665,25 +619,6 @@ export function PortalIntro({
         style={{ touchAction: 'none' }}
         className="fixed inset-0 z-[45] select-none focus:outline-none"
       />
-
-      {/* Tombol Lewati berada di atas permukaan gestur (z-50) */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-6 md:bottom-8 z-50 flex justify-center px-4">
-        <div
-          ref={uiHintBottomRef}
-          className="flex items-center justify-center will-change-[transform,opacity]"
-        >
-          <button
-            ref={skipBtnRef}
-            type="button"
-            data-portal-skip="true"
-            onClick={finishIntro}
-            className="pointer-events-auto press inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#1a0630]/75 hover:bg-[#1a0630]/90 backdrop-blur-md border border-white/25 text-white text-[12.5px] sm:text-[13px] font-semibold whitespace-nowrap cursor-pointer shadow-sm"
-          >
-            <span>Lewati</span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-          </button>
-        </div>
-      </div>
     </>
   );
 }

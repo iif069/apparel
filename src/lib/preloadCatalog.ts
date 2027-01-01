@@ -40,7 +40,7 @@ const SCENIC_NIGHT_BG_URLS = ['/bg/night.webp'];
  */
 export function collectCatalogImageUrls(
   categories: Record<CategoryId, CategoryData>,
-  primaryCategory: CategoryId = 'kaos'
+  primaryCategory: CategoryId = 'jersey'
 ): string[] {
   const urls: string[] = [];
   const seen = new Set<string>();
