@@ -23,6 +23,9 @@ function collectItemUrls(
   }
 }
 
+// Aset pintu ungu pembuka intro (ringan .webp ~60 KB total agar langsung siap sebelum preloader menutup)
+export const INTRO_DOOR_URLS = ['/intro/door-left.webp', '/intro/door-right.webp'];
+
 // Aset latar pemandangan menyatu versi siang
 const SCENIC_BG_URLS = ['/bg/day.webp'];
 
@@ -86,12 +89,18 @@ export function collectCatalogImageUrls(
 export function collectSplitCatalogImageUrls(
   categories: Record<CategoryId, CategoryData>,
   primaryCategory: CategoryId = 'jersey',
-  primarySubCategory?: string
+  primarySubCategory?: string,
+  includeIntroDoors = false
 ): { primary: string[]; secondary: string[] } {
   const primary: string[] = [];
   const secondary: string[] = [];
   const seen = new Set<string>();
 
+  if (includeIntroDoors) {
+    for (const doorUrl of INTRO_DOOR_URLS) {
+      pushUnique(primary, seen, doorUrl);
+    }
+  }
   pushUnique(primary, seen, '/logo.svg');
   for (const bgUrl of SCENIC_BG_URLS) {
     pushUnique(primary, seen, bgUrl);

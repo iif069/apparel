@@ -15,8 +15,6 @@ import { ScenicBackground } from '@/components/ScenicBackground';
 import {
   collectSplitCatalogImageUrls,
   preloadAllCatalogImages,
-  preloadIntroPortalMedia,
-  revokeIntroPortalUrl,
 } from '@/lib/preloadCatalog';
 import { getWhatsAppUrl } from '@/config/store';
 import {
@@ -41,10 +39,6 @@ export default function HomePage() {
   const [preloadProgress, setPreloadProgress] = useState({ loaded: 0, total: 0 });
   const [isCatalogReady, setIsCatalogReady] = useState(false);
   const [hasEnteredPortal, setHasEnteredPortal] = useState(false);
-  const [isPortraitPortal, setIsPortraitPortal] = useState(false);
-  const [portalVideoSrc, setPortalVideoSrc] = useState('');
-  const [portalPosterSrc, setPortalPosterSrc] = useState('');
-  const portalBlobUrlRef = useRef<string | null>(null);
 
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const enterRafRef = useRef<number | null>(null);
@@ -157,17 +151,6 @@ export default function HomePage() {
       setHasEnteredPortal(true);
     }
 
-    const useMobileIntro = window.innerWidth < 768;
-    const introVideoUrl = useMobileIntro ? '/intro/portal-mobile.mp4' : '/intro/portal.mp4';
-    const introPosterUrl = useMobileIntro
-      ? '/intro/portal-mobile-poster.webp'
-      : '/intro/portal-poster.webp';
-
-    if (!shouldSkipIntro) {
-      setIsPortraitPortal(useMobileIntro);
-      setPortalPosterSrc(introPosterUrl);
-    }
-
     // Catat kunjungan kategori awal ke analitik
     const initCatData = INITIAL_CATEGORIES[initialCat] || INITIAL_CATEGORIES.jersey;
     const initLabel =
@@ -176,54 +159,24 @@ export default function HomePage() {
         : initCatData.tabLabel;
     trackCategoryView(initialCat, initLabel);
 
-    // Preload gambar utama + video portal intro secara paralel agar scroll-scrubbing mulus sejak awal
+    // Preload gambar utama + aset pintu ungu pembuka secara paralel agar siap instan tanpa kedip
     let cancelled = false;
     const { primary, secondary } = collectSplitCatalogImageUrls(
       INITIAL_CATEGORIES,
       initialCat,
-      initialCat === 'jersey' ? initialSub : undefined
+      initialCat === 'jersey' ? initialSub : undefined,
+      !shouldSkipIntro
     );
-    const videoSteps = shouldSkipIntro ? 0 : 4;
-    const totalSteps = primary.length + videoSteps;
-    let loadedImages = 0;
-    let loadedVideoSteps = 0;
+    const totalSteps = primary.length;
 
-    const syncProgress = () => {
+    setPreloadProgress({ loaded: 0, total: totalSteps });
+
+    preloadAllCatalogImages(primary, (loaded) => {
       if (!cancelled) {
-        setPreloadProgress({
-          loaded: Math.min(totalSteps, loadedImages + loadedVideoSteps),
-          total: totalSteps,
-        });
+        setPreloadProgress({ loaded: Math.min(totalSteps, loaded), total: totalSteps });
       }
-    };
-
-    syncProgress();
-
-    const imagesPromise = preloadAllCatalogImages(primary, (loaded) => {
-      loadedImages = loaded;
-      syncProgress();
-    });
-
-    const portalPromise = shouldSkipIntro
-      ? Promise.resolve<string | null>(null)
-      : preloadIntroPortalMedia(introVideoUrl, introPosterUrl, (fraction) => {
-          loadedVideoSteps = Math.round(fraction * videoSteps);
-          syncProgress();
-        });
-
-    Promise.all([imagesPromise, portalPromise]).then(([, blobUrl]) => {
-      if (cancelled) {
-        revokeIntroPortalUrl(blobUrl);
-        return;
-      }
-      if (!shouldSkipIntro) {
-        if (blobUrl) {
-          portalBlobUrlRef.current = blobUrl;
-          setPortalVideoSrc(blobUrl);
-        } else {
-          setPortalVideoSrc(introVideoUrl);
-        }
-      }
+    }).then(() => {
+      if (cancelled) return;
       requestAnimationFrame(() => {
         if (!cancelled) {
           setIsCatalogReady(true);
@@ -236,8 +189,6 @@ export default function HomePage() {
 
     return () => {
       cancelled = true;
-      revokeIntroPortalUrl(portalBlobUrlRef.current);
-      portalBlobUrlRef.current = null;
     };
   }, []);
 
@@ -515,13 +466,9 @@ export default function HomePage() {
     setIsCustomModalOpen(false);
   };
 
-  // Lepas Blob URL video dari memori setelah portal mengunci di tampilan rak
+  // Kunci tampilan rak setelah pintu gerbang pembuka terbuka penuh
   const handleCompletePortal = useCallback(() => {
     setHasEnteredPortal(true);
-    setTimeout(() => {
-      revokeIntroPortalUrl(portalBlobUrlRef.current);
-      portalBlobUrlRef.current = null;
-    }, 150);
   }, []);
 
   return (
@@ -535,9 +482,6 @@ export default function HomePage() {
       <PortalIntro
         isActive={!hasEnteredPortal}
         isReady={isCatalogReady}
-        videoSrc={portalVideoSrc}
-        posterSrc={portalPosterSrc}
-        isPortraitAsset={isPortraitPortal}
         onComplete={handleCompletePortal}
       >
         <main

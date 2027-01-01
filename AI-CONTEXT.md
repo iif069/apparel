@@ -26,6 +26,60 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2027-01-01 (16:33 WIB) — Ganti Opening Website ke Pintu Ganda Ungu MIG Tertutup -> Terbuka 3D Saat Di-scroll
+* **Perintah Pengguna**:
+  * *"kayaknya yang di website juga pas openingnya samain deh, pakai pintu ungu ini, awalnya tertutup pas di scrol jadi terbuka, bisa gak?"*
+* **Perubahan Dilakukan**:
+  * [`public/intro/door-left.webp`](./public/intro/door-left.webp) (`300×1536`, `32,4 KB`) & [`public/intro/door-right.webp`](./public/intro/door-right.webp) (`300×1536`, `26,7 KB`) *(baru)*: Membelah dan memperpanjang bagian dalam daun pintu ungu MIG secara halus di belakang ibu jari kiri dan tuas emas kanan (lengkap dengan bayangan kontak alami) agar kedua pintu bertemu rapat tanpa celah dan tanpa tabrakan gagang saat posisi awal tertutup.
+  * [`src/lib/preloadCatalog.ts`](./src/lib/preloadCatalog.ts) & [`src/app/page.tsx`](./src/app/page.tsx): Menambahkan `INTRO_DOOR_URLS` ke daftar preload prioritas utama `collectSplitCatalogImageUrls` saat portal aktif (menggantikan preload video `~8 MB` sehingga waktu muat awal jauh lebih ringan dan instan tanpa video seeking).
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Merombak lapisan visual portal dari pemutar video menjadi dua daun pintu ganda ungu MIG yang tertutup rapat saat `p = 0` (di desktop dibingkai kusen & dinding studio ungu gelap arsitektural), lalu terbuka ke samping (`translate3d` + ayunan 3D `perspective rotateY`) dengan kilau celah sinar hangat, penerangan panggung padang rumput `day.webp` + zoom masuk bertahap, teks kedalaman 3D berurutan (`Sambut RAMADAN` → `Koleksi LEBARAN` → `Selamat Datang di MIG APPAREL`), animasi Lottie `Scroll`, tombol `Lewati →`, dan penguncian otomatis di rak — tetap menjaga `window.scrollY === 0` (`touch-action: none`) agar navbar bawaan browser HP diam konsisten.
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui dokumentasi Bagian 2 poin 9.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, 4/4 halaman statis, `Exporting (2/2)`) lulus dengan `0` error.
+  * Uji visual & interaksi Chrome headless CDP pada `out/` untuk mobile (`390×844` dengan `Input.dispatchTouchEvent` usap jari) dan desktop (`1280×800` dengan `mouseWheel`) memverifikasi pintu tertutup rapat di `0%`, celah terbuka di `20%–75%`, terkunci di rak pada `100%`, tombol `Lewati →` langsung membuka rak, `window.scrollY === 0`, dan `0px` horizontal overflow.
+  * Status Git: Commit & push ke `origin/main` sesuai instruksi pengguna.
+
+---
+
+### 2027-01-01 (15:18 WIB) — Versi Bersih Latar Padang Rumput + Rak Baju Saja (Tanpa UI) untuk Figma `Frame 1559`
+* **Perintah Pengguna**:
+  * *"kayaknya mending hanya bagian bg sama bajunya aja gasih? soalnya kan nanti juga bakal di tambah judul lagi"* (disertai screenshot Figma `Frame 1559`).
+* **Perubahan Dilakukan**:
+  * [`concepts/bg-dan-baju-mobile.png`](./concepts/bg-dan-baju-mobile.png) *(baru, `1170×2532` PNG)*: Latar [`day.webp`](./public/bg/day.webp) framing mobile (`object-[62%_center]`) dipadukan dengan rel kawat chrome dan 5 produk `Jersey Koko` asli (`06-side`, `04-side`, hero tengah `01-front`, `02-side`, `03-side`) lengkap dengan kait perak `HangerHookSVG` tanpa satu pun header, tombol UI, watermark, maupun pill—menyisakan ruang langit luas di atas untuk judul dan padang rumput di bawah untuk footer/CTA.
+  * [`concepts/rak-baju-mobile-transparan.png`](./concepts/rak-baju-mobile-transparan.png) *(baru, `1170×1080` PNG RGBA transparan)*: Layer terpisah hanya rel chrome + kait + 5 baju gantung berlatar transparan dengan bayangan lembut bebas potongan agar bisa digeser atau diletakkan di depan teks/latar terpisah di Figma. Tidak mengubah kode aplikasi (`src/`).
+* **Verifikasi & Status Git**:
+  * Inspeksi visual penuh, simulasi komposisi di balik [`pintu-mig-ungu.png`](./concepts/pintu-mig-ungu.png), dan pengecekan bayangan transparan pada [`rak-baju-mobile-transparan.png`](./concepts/rak-baju-mobile-transparan.png) mengonfirmasi tidak ada tepi terpotong.
+  * `npm run lint` (`✔ No ESLint warnings or errors`) dan `npm run build` (`✓ Compiled successfully`, `Exporting (2/2)`) lulus dengan `0` error.
+  * Status Git: **Belum di-commit / belum di-push**.
+
+---
+
+### 2027-01-01 (15:10 WIB) — Mockup HP & Tangkapan Layar Versi Mobile MIG Apparel (Siap Figma)
+* **Perintah Pengguna**:
+  * *"minta gambar yang versi mobile untuk aku taruh di tengah nya"* (disertai screenshot Figma `Frame 1559` dengan celah pintu ungu terbuka di bagian tengah).
+* **Perubahan Dilakukan**:
+  * [`concepts/mockup-hp-mig-apparel.png`](./concepts/mockup-hp-mig-apparel.png) *(baru, `1560×3080` PNG RGBA transparan)*: Mockup iPhone Pro bertangkai titanium gelap & bilah status iOS (`9:41`, Dynamic Island) yang menampilkan antarmuka website **MIG Apparel** versi mobile aktif (`Jersey Koko` di latar `day.webp`, tombol WhatsApp custom, pil `Jersey Koko | Jersey Olahraga`, dock `Kaos | Jersey | Kemeja`, dan kartu `Jersey Koko Ungu · Lihat detail →`) lengkap dengan bayangan lembut berlatar transparan penuh (`edge alpha = 0`) agar langsung pas diletakkan di tengah celah pintu `Frame 1559`.
+  * [`concepts/layar-hp-mig-apparel.png`](./concepts/layar-hp-mig-apparel.png) *(baru, `1170×2532` PNG Retina 3x)*: Tangkapan layar penuh tanpa bingkai HP langsung dari hasil build `out/?skipIntro=1` (`390×844` DPR 3) apabila ingin ditempatkan langsung di dalam frame mockup sendiri di Figma. Tidak mengubah kode aplikasi (`src/`).
+* **Verifikasi & Status Git**:
+  * Inspeksi visual memastikan rasio `390×844 @3x` simetris tanpa terpotong, bilah status selaras tanpa menutupi `Topbar`, dan seluruh 4 sisi luar `mockup-hp-mig-apparel.png` ber-alpha `0` (bayangan tidak terpotong).
+  * `npm run lint` (`✔ No ESLint warnings or errors`) dan `npm run build` (`✓ Compiled successfully`, `Exporting (2/2)`) lulus dengan `0` error.
+  * Status Git: **Belum di-commit / belum di-push**.
+
+---
+
+### 2027-01-01 (10:55 WIB) — Poster Promo Pintu Terbuka "MIG Apparel" + Aset Pintu Ungu MIG
+* **Perintah Pengguna**:
+  * *"butkan desain seperti referensi gambar 1, untuk website apparel, pintu gambar 2 ganti jadi warna brand mig"* (memilih hasil poster PNG resolusi tinggi + aset pintu ungu MIG terpisah siap Figma, rak gantungan 3D & produk asli MIG Apparel, serta judul *KATALOG INTERAKTIF / MIG APPAREL*).
+* **Perubahan Dilakukan**:
+  * [`concepts/pintu-mig-ungu.png`](./concepts/pintu-mig-ungu.png) *(baru, `1024×1536` PNG RGBA transparan tengah)*: Mengubah warna daun pintu marun pada gambar referensi ke palet ungu brand MIG (`#7B29BA` / `#551C7D`), menjaga warna kulit tangan dan gagang kuningan emas tetap utuh tanpa semburat ungu, serta melubangi celah tengah hitam secara presisi dengan tepi anti-alias bersih untuk langsung masuk Figma.
+  * [`concepts/poster-pintu-mig-apparel.png`](./concepts/poster-pintu-mig-apparel.png) *(baru, `2160×2700` PNG rasio 4:5)*: Merangkai poster promosi berkonsep pintu terbuka seperti referensi dengan bingkai pintu ungu MIG di kiri-kanan, header logo resmi [`logo.svg`](./public/logo.svg) (`MIG Apparel · MIG Digital Printing`), latar taman bermandikan cahaya matahari & dedaunan atas, judul 3D tebal `KATALOG INTERAKTIF · MIG 3D APPAREL`, panggung rel kawat chrome berisi 7 produk asli `public/products/` (`kaos-03-side`, `jersey-sport-01-side`, `kemeja-06-side`, hero depan `jersey-koko-01-front` dengan tag `-8°` `Custom 3D · Rp 115rb`, `kaos-04-side`, `jersey-koko-04-side`, dan `kaos-01-side`), rumput depan, kartu CTA `BEBAS CUSTOM • PESAN VIA WHATSAPP`, serta strip footer `+62 895-1040-5562` & `mig-apparel.pages.dev`. Tidak mengubah kode aplikasi (`src/`).
+* **Verifikasi & Status Git**:
+  * Inspeksi visual penuh dan zoom pada area tangan, gagang emas, kait krom, tipografi, serta rumput depan mengonfirmasi tepi bersih tanpa halo.
+  * `npm run lint` (`✔ No ESLint warnings or errors`) dan `npm run build` (`✓ Compiled successfully`, 4/4 halaman statis) lulus dengan `0` error.
+  * Status Git: **Belum di-commit / belum di-push**.
+
+---
+
 ### 2026-12-31 (09:10 WIB) — Ganti Ikon Panah Scroll di Atas Pintu dengan Animasi Lottie Kustom & Push ke `main`
 * **Perintah Pengguna**:
   * *"https://lottie.host/b66af65a-20fe-4c67-ba4f-8e8a9ebdab45/mMxBPP0gAn.json pakai animasi yang ini unntuk panah nya, terus push"*
