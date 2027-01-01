@@ -580,8 +580,8 @@ export function PortalIntro({
           </div>
         </div>
 
-        {/* Animasi Lottie Panah Scroll di Bagian Tengah-Atas Pintu + Teks "Scroll" */}
-        <div className="pointer-events-none absolute inset-x-0 top-[34%] md:top-[31%] -translate-y-1/2 z-10 flex justify-center px-4">
+        {/* Animasi Lottie Panah Scroll di Dekat Lubang Kunci Tengah Pintu + Teks "Scroll" */}
+        <div className="pointer-events-none absolute inset-x-0 top-[65%] md:top-[64%] -translate-y-1/2 z-10 flex justify-center px-4">
           <div
             ref={scrollHintRef}
             aria-hidden="true"

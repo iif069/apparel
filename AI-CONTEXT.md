@@ -26,6 +26,19 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2027-01-01 (18:43 WIB) — Pindahkan Animasi Scroll ke Dekat Lubang Kunci Pintu
+* **Perintah Pengguna**:
+  * *"Kurang bawah, coba dekat lubang kunci"* (disertai screenshot Samsung Browser yang memperlihatkan posisi sebelumnya masih sedikit menyentuh tepi ibu jari).
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Memindahkan wrapper animasi Lottie **`Scroll`** ke posisi sejajar dekat lubang kunci pintu (`top-[65%] md:top-[64%] -translate-y-1/2`) sehingga berada tepat di ruang ungu bersih di antara lubang kunci kiri dan kanan tanpa menyentuh jari maupun tuas gagang.
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui koordinat posisi animasi Lottie `Scroll` di Bagian 2 poin 9.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, 4/4 halaman statis, `Exporting (2/2)`) lulus dengan `0` error.
+  * Uji visual Chrome headless CDP pada `out/` untuk viewport rasio Samsung Browser (`390×720`), mobile penuh (`390×844`), dan desktop (`1280×800`) mengonfirmasi ikon & teks `SCROLL` berada presisi di antara kedua lubang kunci tanpa bertumpuk dengan ibu jari maupun gagang, dengan `0` runtime error dan `0px` horizontal overflow.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2027-01-01 (18:01 WIB) — Hapus Teks Selamat Datang & Tombol Lewati, Tengahkan Animasi Scroll, & Jaga Awal Masuk Selalu ke Jersey Koko
 * **Perintah Pengguna**:
   * *"Hapus bagian teks yang selamat datang, terus yang di opening cta lewati hapus aja, bagian yang animasi scroll taruh agak tengahan dikit jangan terlalu atas. Terus pas pertama masuk ke katalog apparel nya langsung ke Jersey koko"* (disertai 2 screenshot Samsung Browser yang memperlihatkan `Lewati`, `Selamat Datang di MIG APPAREL`, ikon `Scroll` terlalu atas, dan tab `Kaos` akibat `?cat=kaos` menempel saat reload).
