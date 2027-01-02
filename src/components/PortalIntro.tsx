@@ -284,7 +284,7 @@ export function PortalIntro({
       }
 
       // 5. Terangi panggung & gerakkan paralaks 3 lapis (dolly-zoom):
-      //    - Latar belakang (ScenicBackground): 110% -> 100% (selalu penuh bebas garis hitam)
+      //    - Latar belakang (ScenicBackground): 120% -> 100% (selalu penuh bebas garis hitam)
       //    - Rak baju tengah (HangerRack): 92% -> 100% (maju mendekati kamera)
       if (interiorShade) {
         const shadeAlpha = 0.62 * (1 - smoothstep(0.04, 0.34, p));
@@ -292,7 +292,7 @@ export function PortalIntro({
       }
 
       const depthMix = smoothstep(0.02, 0.92, p);
-      const bgScale = 1.1 - 0.1 * depthMix;
+      const bgScale = 1.2 - 0.2 * depthMix;
       const rackScale = 0.92 + 0.08 * depthMix;
 
       if (bgLayer) {
@@ -450,7 +450,7 @@ export function PortalIntro({
         className="fixed inset-0 z-0 overflow-hidden bg-[#64a2d3]"
         style={
           {
-            '--portal-bg-scale': '1.1',
+            '--portal-bg-scale': '1.2',
             '--portal-rack-scale': '0.92',
           } as React.CSSProperties
         }

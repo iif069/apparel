@@ -27,7 +27,7 @@ export function ScenicBackground({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 z-0 overflow-hidden ${className}`}
     >
-      {/* Pembungkus skala paralaks portal pembuka (110% -> 100%) agar bebas celah tepi */}
+      {/* Pembungkus skala paralaks portal pembuka (120% -> 100%) agar bebas celah tepi */}
       <div
         data-portal-bg={enablePortalParallax ? 'true' : undefined}
         className={`absolute inset-0 origin-center ${

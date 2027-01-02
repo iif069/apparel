@@ -26,6 +26,19 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2027-01-02 (09:10 WIB) — Tingkatkan Rentang Paralaks Latar Menjadi 120% → 100%
+* **Perintah Pengguna**:
+  * *"Coba bg jadi dari 120"*
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Mengubah nilai awal `--portal-bg-scale` dan kurva `bgScale` di `applyVisualFrame` dari `110% → 100%` menjadi `120% → 100%` (`1.2 - 0.2 * depthMix`) agar efek kedalaman (*dolly-zoom*) berlawanan arah dengan rak tengah (`92% → 100%`) dan pintu depan (`100% → 106%`) terasa lebih dramatis.
+  * [`src/components/ScenicBackground.tsx`](./src/components/ScenicBackground.tsx) & [`AGENTS.md`](./AGENTS.md): Memperbarui komentar dan dokumentasi rentang skala paralaks latar menjadi `120% → 100%`.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, 4/4 halaman statis, `Exporting (2/2)`) lulus dengan `0` error.
+  * Uji visual Playwright Chrome headless pada `out/` untuk mobile (`390×720`) & desktop (`1280×800`) memverifikasi transisi skala aktual (`bg`: `1.20 → 1.1544 → 1.0422 → unlocked`; `rack`: `0.92 → 0.9382 → 0.9831 → unlocked`), bebas garis hitam atas-bawah, `window.scrollY === 0`, `0px` horizontal overflow, dan `0` runtime error.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2027-01-02 (07:40 WIB) — Tambah Efek Paralaks 3 Lapis saat Pintu Terbuka (Latar 110% → 100%, Rak 92% → 100%)
 * **Perintah Pengguna**:
   * *"Kalau mau ada efek paralax gimana ya"* → *"Yang poin 1 coba, tapi bg nya dibuat dari 110 ke 100"*
