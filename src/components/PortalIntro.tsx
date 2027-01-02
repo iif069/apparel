@@ -97,6 +97,7 @@ export function PortalIntro({
   children,
 }: PortalIntroProps) {
   const gestureSurfaceRef = useRef<HTMLDivElement>(null);
+  const stageHostRef = useRef<HTMLDivElement>(null);
   const portalLayerRef = useRef<HTMLDivElement>(null);
   const interiorShadeRef = useRef<HTMLDivElement>(null);
   const leftHalfRef = useRef<HTMLDivElement>(null);
@@ -198,6 +199,9 @@ export function PortalIntro({
 
     let rafId = 0;
     let lastTimestamp = performance.now();
+    const stageHost = stageHostRef.current;
+    let bgLayer = stageHost?.querySelector<HTMLElement>('[data-portal-bg="true"]') ?? null;
+    let rackLayer = stageHost?.querySelector<HTMLElement>('[data-portal-rack="true"]') ?? null;
 
     const applyVisualFrame = (p: number) => {
       const portalLayer = portalLayerRef.current;
@@ -214,6 +218,13 @@ export function PortalIntro({
       const rightCallout = rightCalloutRef.current;
       const progressBar = progressBarRef.current;
       const isDesktop = window.innerWidth >= 768;
+
+      if (!bgLayer && stageHostRef.current) {
+        bgLayer = stageHostRef.current.querySelector<HTMLElement>('[data-portal-bg="true"]');
+      }
+      if (!rackLayer && stageHostRef.current) {
+        rackLayer = stageHostRef.current.querySelector<HTMLElement>('[data-portal-rack="true"]');
+      }
 
       // 1. Bukaan kedua daun pintu ungu dari tertutup penuh (p=0) -> terbuka penuh ke samping (p=0.88)
       // Kurva ease-out ringan agar celah cahaya dan produk langsung terlihat sejak awal geser
@@ -272,10 +283,23 @@ export function PortalIntro({
         progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
       }
 
-      // 5. Terangi panggung padang rumput segera saat celah pintu terbuka
+      // 5. Terangi panggung & gerakkan paralaks 3 lapis (dolly-zoom):
+      //    - Latar belakang (ScenicBackground): 110% -> 100% (selalu penuh bebas garis hitam)
+      //    - Rak baju tengah (HangerRack): 92% -> 100% (maju mendekati kamera)
       if (interiorShade) {
         const shadeAlpha = 0.62 * (1 - smoothstep(0.04, 0.34, p));
         interiorShade.style.opacity = shadeAlpha.toFixed(3);
+      }
+
+      const depthMix = smoothstep(0.02, 0.92, p);
+      const bgScale = 1.1 - 0.1 * depthMix;
+      const rackScale = 0.92 + 0.08 * depthMix;
+
+      if (bgLayer) {
+        bgLayer.style.transform = `scale(${bgScale.toFixed(4)})`;
+      }
+      if (rackLayer) {
+        rackLayer.style.transform = `scale(${rackScale.toFixed(4)})`;
       }
 
       if (portalLayer) {
@@ -403,6 +427,8 @@ export function PortalIntro({
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (bgLayer) bgLayer.style.transform = '';
+      if (rackLayer) rackLayer.style.transform = '';
       surfaceEl?.removeEventListener('wheel', handleWheel);
       surfaceEl?.removeEventListener('touchstart', handleTouchStart);
       surfaceEl?.removeEventListener('touchmove', handleTouchMove);
@@ -418,8 +444,17 @@ export function PortalIntro({
 
   return (
     <>
-      {/* Panggung MIG Apparel siap ukuran penuh 100% di lapisan bawah */}
-      <div className="fixed inset-0 z-0 overflow-hidden bg-[#64a2d3]">
+      {/* Panggung MIG Apparel siap ukuran penuh 100% di lapisan bawah dengan paralaks latar & rak */}
+      <div
+        ref={stageHostRef}
+        className="fixed inset-0 z-0 overflow-hidden bg-[#64a2d3]"
+        style={
+          {
+            '--portal-bg-scale': '1.1',
+            '--portal-rack-scale': '0.92',
+          } as React.CSSProperties
+        }
+      >
         {children}
       </div>
 

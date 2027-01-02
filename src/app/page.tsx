@@ -502,7 +502,11 @@ export default function HomePage() {
           <h1 className="sr-only">MIG Apparel — Katalog Gantungan Interaktif Edisi Ramadan &amp; Lebaran</h1>
 
           {/* Latar Pemandangan Menyatu Versi Siang & Malam (Membentang hingga belakang Topbar kaca, ikut parallax halus di HP) */}
-          <ScenicBackground isNight={isFlashActive} enableRackPan />
+          <ScenicBackground
+            isNight={isFlashActive}
+            enableRackPan
+            enablePortalParallax={!hasEnteredPortal}
+          />
 
           {/* 1. Bar Atas (Header Toko & Kategori) */}
           <Topbar
@@ -532,6 +536,7 @@ export default function HomePage() {
             customPhotos={customPhotos}
             isFlashActive={isFlashActive}
             onToggleFlash={handleToggleFlash}
+            enablePortalParallax={!hasEnteredPortal}
             onPlaySound={playSound}
           />
         </main>

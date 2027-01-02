@@ -26,6 +26,21 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2027-01-02 (07:40 WIB) — Tambah Efek Paralaks 3 Lapis saat Pintu Terbuka (Latar 110% → 100%, Rak 92% → 100%)
+* **Perintah Pengguna**:
+  * *"Kalau mau ada efek paralax gimana ya"* → *"Yang poin 1 coba, tapi bg nya dibuat dari 110 ke 100"*
+* **Perubahan Dilakukan**:
+  * [`src/components/ScenicBackground.tsx`](./src/components/ScenicBackground.tsx): Menambahkan prop `enablePortalParallax` dengan pembungkus `data-portal-bg="true"` (`scale(var(--portal-bg-scale, 1))`) di dalam kontainer `overflow-hidden` sehingga tetap bekerja terpisah dari `--rack-pan` mobile dan tidak memengaruhi `DetailStage`.
+  * [`src/components/HangerRack.tsx`](./src/components/HangerRack.tsx): Menambahkan prop `enablePortalParallax` dengan `data-portal-rack="true"` (`scale(var(--portal-rack-scale, 1))`) pada area panggung rak tengah (watermark, rel chrome, baju, pill sub-kategori & petunjuk) serta melebarkan rel kawat chrome (`-left-[12%] -right-[12%]`) agar ujung rel tidak terpotong di dalam layar saat rak berskala `92%`.
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx) & [`src/app/page.tsx`](./src/app/page.tsx): Menghubungkan `enablePortalParallax={!hasEnteredPortal}` dan menggerakkan paralaks 3 lapis berlawanan kedalaman (*dolly-zoom*) pada `requestAnimationFrame`: latar belakang padang rumput `110% → 100%` (selalu penuh bebas garis hitam), rak baju tengah `92% → 100%`, pintu ungu depan `100% → 106%` sambil berayun, sementara `Topbar` dan dock bawah tetap menempel penuh `100%` di tepi layar.
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui Bagian 2 poin 9 dengan rincian efek paralaks 3 lapis tersebut.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, 4/4 halaman statis, `Exporting (2/2)`) lulus dengan `0` error.
+  * Uji visual Playwright Chrome headless pada `out/` untuk mobile (`390×720`) & desktop (`1280×800`) memverifikasi transisi skala aktual (`bg`: `1.10 → 1.0769 → 1.0212 → unlocked`; `rack`: `0.92 → 0.9384 → 0.9830 → unlocked`), `Topbar` dan rumput bawah tetap menempel penuh tanpa garis hitam, ujung rel chrome tersambung penuh, `window.scrollY === 0`, `0px` horizontal overflow, dan `0` runtime error.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2027-01-02 (07:20 WIB) — Tampilkan Isi Portal Ukuran Penuh 100% & Hilangkan Garis Hitam Atas-Bawah
 * **Perintah Pengguna**:
   * *"Kenapa isinya kecil dulu ya, ada hitam nya atas bawah"* (disertai screenshot Samsung Browser; memilih opsi untuk langsung tampil ukuran penuh 100% sejak awal tanpa mengecil dulu).

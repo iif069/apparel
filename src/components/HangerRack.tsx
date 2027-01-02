@@ -24,6 +24,7 @@ interface HangerRackProps {
   customPhotos: Record<string, CustomPhotoData>;
   isFlashActive?: boolean;
   onToggleFlash?: () => void;
+  enablePortalParallax?: boolean;
   onPlaySound: (type: 'slide' | 'open' | 'click' | 'flip' | 'sway') => void;
 }
 
@@ -50,6 +51,7 @@ export function HangerRack({
   customPhotos,
   isFlashActive = false,
   onToggleFlash,
+  enablePortalParallax = false,
   onPlaySound,
 }: HangerRackProps) {
   const rackListRef = useRef<HTMLDivElement>(null);
@@ -340,7 +342,17 @@ export function HangerRack({
       </div>
 
       {/* 2. PANGGUNG TENGAH: WATERMARK, CALLOUT, PIPA CHROME, RAK BAJU, BUNGA DEPAN, KONTROL & PETUNJUK */}
-      <div className="relative w-full flex-1 flex flex-col justify-center my-auto min-h-0">
+      <div
+        data-portal-rack={enablePortalParallax ? 'true' : undefined}
+        className={`relative w-full flex-1 flex flex-col justify-center my-auto min-h-0 origin-center ${
+          enablePortalParallax ? 'will-change-transform' : ''
+        }`}
+        style={
+          enablePortalParallax
+            ? { transform: 'scale(var(--portal-rack-scale, 1))' }
+            : undefined
+        }
+      >
         {/* Tipografi Raksasa "APPAREL" lembut di langit belakang bukit & baju */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex flex-col justify-center items-center overflow-hidden z-[2]">
           <div className="flex flex-col items-center select-none transform -translate-y-16 md:-translate-y-20">
@@ -415,7 +427,7 @@ export function HangerRack({
           {/* Panggung Rak Baju (z-10) */}
           <div className="relative w-full z-10">
             {/* Batang Kawat Chrome Horizontal (Tepat menembus lengkung kait hanger di y=6px + pt-3) */}
-            <div className="absolute top-[17px] md:top-[18px] left-0 right-0 h-[7px] md:h-[8px] z-0 shadow-sm pointer-events-none overflow-hidden bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a]">
+            <div className="absolute top-[17px] md:top-[18px] -left-[12%] -right-[12%] h-[7px] md:h-[8px] z-0 shadow-sm pointer-events-none overflow-hidden bg-gradient-to-b from-[#d6d4de] via-white via-28% to-[#1c1b1a]">
               <div
                 className={`absolute inset-0 bg-gradient-to-b from-[#4a5772] via-[#94a3b8] via-28% to-[#090d16] will-change-[opacity] transition-opacity duration-[540ms] ease-in-out motion-reduce:transition-none ${
                   isFlashActive ? 'opacity-100' : 'opacity-0'
