@@ -26,6 +26,21 @@ File ini menyimpan ringkasan konteks terbaru, preferensi desain pengguna, serta 
 
 ## Riwayat Perintah & Perubahan (Terbaru di Atas)
 
+### 2027-01-02 (07:20 WIB) — Tampilkan Isi Portal Ukuran Penuh 100% & Hilangkan Garis Hitam Atas-Bawah
+* **Perintah Pengguna**:
+  * *"Kenapa isinya kecil dulu ya, ada hitam nya atas bawah"* (disertai screenshot Samsung Browser; memilih opsi untuk langsung tampil ukuran penuh 100% sejak awal tanpa mengecil dulu).
+* **Akar Masalah**:
+  * Pembungkus `stageRevealRef` (`fixed inset-0`) pada [`PortalIntro.tsx`](./src/components/PortalIntro.tsx) memulai animasi dari `transform: scale(0.93)` dengan `origin-center`, sehingga menyusutkan tinggi panggung ~3,5% di atas & bawah dan memperlihatkan latar gelap `#18062c` (ditambah vignette atas-bawah penuh) sebagai garis hitam di atas header & bawah rumput.
+* **Perubahan Dilakukan**:
+  * [`src/components/PortalIntro.tsx`](./src/components/PortalIntro.tsx): Menghapus `stageRevealRef` serta `transform: scale(0.93 -> 1.0)` agar panggung katalog di balik pintu langsung tampil 100% ukuran penuh (`fixed inset-0`, `transform: none`) sejak awal, dan memindahkan *vignette* tipis atas-bawah ke dalam panel pintu kiri & kanan (`leftDoorPanelRef`, `rightDoorPanelRef`) supaya celah terbuka tetap cerah bebas bayangan gelap atas-bawah.
+  * [`AGENTS.md`](./AGENTS.md): Memperbarui catatan Bagian 2 poin 9 bahwa panggung di balik pintu langsung tampil ukuran penuh 100%.
+* **Verifikasi & Status Git**:
+  * `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), dan `npm run build` (`✓ Compiled successfully`, 4/4 halaman statis, `Exporting (2/2)`) lulus dengan `0` error.
+  * Uji visual Playwright Chrome headless pada `out/` untuk mobile rasio Samsung Browser (`390×720`) & desktop (`1280×800`) di kondisi tertutup, terbuka sebagian, hingga terkunci penuh mengonfirmasi `transform: none`, dimensi panggung `100%` menyentuh tepi atas & bawah tanpa garis hitam, `window.scrollY === 0`, `0px` horizontal overflow, dan `0` runtime error.
+  * Status Git: **Sudah di-commit dan di-push ke `origin/main`** atas instruksi pengguna (`Push`).
+
+---
+
 ### 2027-01-01 (18:43 WIB) — Pindahkan Animasi Scroll ke Dekat Lubang Kunci Pintu
 * **Perintah Pengguna**:
   * *"Kurang bawah, coba dekat lubang kunci"* (disertai screenshot Samsung Browser yang memperlihatkan posisi sebelumnya masih sedikit menyentuh tepi ibu jari).

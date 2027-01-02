@@ -98,7 +98,6 @@ export function PortalIntro({
 }: PortalIntroProps) {
   const gestureSurfaceRef = useRef<HTMLDivElement>(null);
   const portalLayerRef = useRef<HTMLDivElement>(null);
-  const stageRevealRef = useRef<HTMLDivElement>(null);
   const interiorShadeRef = useRef<HTMLDivElement>(null);
   const leftHalfRef = useRef<HTMLDivElement>(null);
   const rightHalfRef = useRef<HTMLDivElement>(null);
@@ -202,7 +201,6 @@ export function PortalIntro({
 
     const applyVisualFrame = (p: number) => {
       const portalLayer = portalLayerRef.current;
-      const stageReveal = stageRevealRef.current;
       const interiorShade = interiorShadeRef.current;
       const leftHalf = leftHalfRef.current;
       const rightHalf = rightHalfRef.current;
@@ -274,16 +272,10 @@ export function PortalIntro({
         progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
       }
 
-      // 5. Terangi panggung padang rumput segera saat celah terbuka & majukan perspektif menuju rak
+      // 5. Terangi panggung padang rumput segera saat celah pintu terbuka
       if (interiorShade) {
         const shadeAlpha = 0.62 * (1 - smoothstep(0.04, 0.34, p));
         interiorShade.style.opacity = shadeAlpha.toFixed(3);
-      }
-
-      if (stageReveal) {
-        const revealMix = smoothstep(0.06, 0.94, p);
-        const scale = 0.93 + 0.07 * revealMix;
-        stageReveal.style.transform = `scale(${scale.toFixed(4)})`;
       }
 
       if (portalLayer) {
@@ -426,12 +418,8 @@ export function PortalIntro({
 
   return (
     <>
-      {/* Panggung MIG Apparel siap di lapisan bawah (memaju & menerang saat pintu terbuka) */}
-      <div
-        ref={stageRevealRef}
-        className="fixed inset-0 z-0 overflow-hidden bg-[#64a2d3] will-change-transform origin-center"
-        style={{ transform: 'scale(0.93)' }}
-      >
+      {/* Panggung MIG Apparel siap ukuran penuh 100% di lapisan bawah */}
+      <div className="fixed inset-0 z-0 overflow-hidden bg-[#64a2d3]">
         {children}
       </div>
 
@@ -484,6 +472,15 @@ export function PortalIntro({
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 right-0 w-1.5 bg-gradient-to-l from-black/45 to-transparent"
             />
+            {/* Vignette tipis atas-bawah menempel pada panel pintu kiri */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 to-transparent"
+            />
           </div>
         </div>
 
@@ -506,6 +503,15 @@ export function PortalIntro({
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-gradient-to-r from-black/45 to-transparent"
             />
+            {/* Vignette tipis atas-bawah menempel pada panel pintu kanan */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 to-transparent"
+            />
           </div>
 
           <div
@@ -522,16 +528,6 @@ export function PortalIntro({
           ref={seamShadowRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[3px] bg-black/55 blur-[0.5px] will-change-[opacity]"
-        />
-
-        {/* Vignette tipis atas-bawah agar badge identitas & teks 3D terbaca tajam */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 to-transparent"
         />
 
         {/* Teks 3D Samping Mengapit Gerbang Saat Pintu Mulai Terbuka */}
